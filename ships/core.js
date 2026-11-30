@@ -74,7 +74,7 @@ function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-labe
 const VIEWS={home:{t:'Ships Ahoy!',ico:'i-anchor',help:'Ahoy, sailor! Tap a picture to play. Tap the speaker any time to hear me talk.'}};
 let CUR='home';document.body.dataset.view='home';
 function registerView(id,cfg){VIEWS[id]=cfg}
-function go(id){if(!VIEWS[id])return;stopSpeak();closeModal(true);
+let lastGo=0;function go(id){if(!VIEWS[id])return;lastGo=Date.now();stopSpeak();closeModal(true);
   if(VIEWS[CUR]&&VIEWS[CUR].leave)VIEWS[CUR].leave();
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));CUR=id;
   document.body.dataset.view=id;$('#tbTitle').textContent=VIEWS[id].t;$('#tbIco use').setAttribute('href','#'+VIEWS[id].ico);
@@ -90,10 +90,12 @@ $$('.tile').forEach(t=>onTap(t,()=>{SFX.tap();go(t.dataset.go)}));
 /* ---------- modal / toast / confetti ---------- */
 function openModal(html,cls=''){const m=$('#modal');$('#modalCard').className='modal-card '+cls;$('#modalCard').innerHTML=html;m.classList.add('open');m.setAttribute('aria-hidden','false');
   $$('.mx',m).forEach(b=>onTap(b,()=>closeModal()));return $('#modalCard')}
-function closeModal(quiet){const m=$('#modal');if(!m.classList.contains('open'))return;m.classList.remove('open');m.setAttribute('aria-hidden','true');if(!quiet)stopSpeak();if(closeModal.cb){const f=closeModal.cb;closeModal.cb=null;f()}}
+function closeModal(quiet){const m=$('#modal');if(!m.classList.contains('open'))return;lastGo=Date.now();m.classList.remove('open');m.setAttribute('aria-hidden','true');if(!quiet)stopSpeak();if(closeModal.cb){const f=closeModal.cb;closeModal.cb=null;f()}}
 $('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeModal()});
 let toastT=0;function toast(html,ms=2200){const t=$('#toast');t.innerHTML=html;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
 function confetti(n=70){const box=$('#confetti');const cols=['#f2c94c','#eb5757','#2d9cdb','#27ae60','#fff','#f2994a'];for(let i=0;i<n;i++){const s=document.createElement('i');s.style.left=rnd(0,100)+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=rnd(0,.5)+'s';s.style.animationDuration=rnd(1.6,2.8)+'s';s.style.setProperty('--dx',rnd(-80,80)+'px');s.style.setProperty('--r',rnd(-720,720)+'deg');box.appendChild(s);setTimeout(()=>s.remove(),3600)}}
 
 /* ---------- credits ---------- */
 onTap($('#creditsBtn'),()=>openModal(`<button class="mx" aria-label="Close"><svg><use href="#i-close"/></svg></button><div class="credits"><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tiff?)$/i,'')}</b> \u2014 ${c.artist||'Unknown'}. ${c.license}${c.licurl?` (<a href="${c.licurl}" target="_blank" rel="noopener">license</a>)`:''}. <a href="${c.page}" target="_blank" rel="noopener">Source</a>${c.note?'. '+c.note:''}</li>`).join('')}<li>Drawings of the ship parts, the tank, the clay and the sailing sea are drawn by this app. Sounds are made in the browser. Read-aloud uses your device's voice. Fonts: Fraunces and Nunito (SIL Open Font License).</li></ul></div>`,'wide'));
+
+$('#sisterLink').addEventListener('click',e=>{if(Date.now()-lastGo<700){e.preventDefault();return}SFX.tap()});
