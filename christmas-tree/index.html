@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1f15">
+<title>O Christmas Tree!</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12.5" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 5l1.5-2.5h5L16 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2l4 5h-2.2l4 5h-2.3l4.5 6H4l4.5-6H6.2l4-5H8z" fill="currentColor"/><rect x="10.6" y="18" width="2.8" height="4" rx=".6" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 2l1.6 3.4 2.6-1-.4 3.6 3.7-.6-1.6 3.2 3.1 1.4-3.6 1.6.8 2.4-3.6-.4L15 18l-2.4-1.4V22h-1.2v-5.4L9 18l-.6-3.4-3.6.4.8-2.4L2 11l3.1-1.4L3.5 6.4l3.7.6-.4-3.6 2.6 1z" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="currentColor"/><rect x="2" y="6.5" width="20" height="4" rx="1" fill="currentColor"/><path d="M12 6.5V21" stroke="#000" stroke-opacity=".35" stroke-width="2.4"/><path d="M12 6.5C10 2 6 2.5 7 5s5 1.5 5 1.5zM12 6.5C14 2 18 2.5 17 5s-5 1.5-5 1.5z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c3.5-1.5 7-1.2 10 1v14c-3-2.2-6.5-2.5-10-1zM22 5c-3.5-1.5-7-1.2-10 1v14c3-2.2 6.5-2.5 10-1z" fill="currentColor"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 22V11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 12C12 6 8 4 3 4c0 5 3 8 9 8zM12 10c0-4.5 3-7 8-7 0 4.5-3 7-8 7z" fill="currentColor"/><path d="M6 22h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M12 1.5c2.2 2.6 2.6 4.4 2.6 5.4a2.6 2.6 0 01-5.2 0c0-1 .4-2.8 2.6-5.4z" fill="currentColor"/><rect x="8.5" y="10" width="7" height="12" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" fill="currentColor"/><circle cx="7.5" cy="11.5" r="3.4" fill="currentColor"/><circle cx="16.5" cy="11.5" r="3.4" fill="currentColor"/><circle cx="9.5" cy="16" r="3.4" fill="currentColor"/><circle cx="14.5" cy="16" r="3.4" fill="currentColor"/><circle cx="12" cy="12.6" r="2.4" fill="#ffd34d"/></symbol>
+  <symbol id="i-maple" viewBox="0 0 24 24"><path d="M12 1.5l1.7 3.8 2.5-1.2-.6 4.3 3.9-1-1.4 3.4 3.4 1.3-4.6 2.6.9 2.3-4.6-.6.3 5.6h-3l.3-5.6-4.6.6.9-2.3-4.6-2.6 3.4-1.3L4.9 7.4l3.9 1-.6-4.3 2.5 1.2z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+<div id="app">
+  <header class="topbar">
+    <button class="tb-btn home" id="homeBtn" aria-label="Home"><svg><use href="#i-home"/></svg></button>
+    <div class="tb-title"><svg class="tb-ico" id="tbIco"><use href="#i-tree"/></svg><span id="tbTitle">O Christmas Tree!</span></div>
+    <div class="tb-extra" id="tbExtra"></div>
+    <button class="tb-btn" id="helpBtn" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+  </header>
+
+  <!-- HOME -->
+  <main class="view on" id="v-home">
+    <div class="hero" style="background-image:url(assets/hero.jpg)"></div>
+    <div class="snowfall" id="homeSnow"></div>
+    <div class="home-inner">
+      <div class="home-head">
+        <div class="kicker">An evergreen Christmas</div>
+        <h1>O Christmas Tree!</h1>
+        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+      </div>
+      <div class="tiles">
+        <button class="tile" data-go="trim"><span class="tile-img" style="background-image:url(assets/t-trim.jpg)"></span><span class="tile-badge"><svg><use href="#i-star"/></svg></span><b>Trim the Tree</b></button>
+        <button class="tile" data-go="green"><span class="tile-img" style="background-image:url(assets/t-green.jpg)"></span><span class="tile-badge"><svg><use href="#i-snow"/></svg></span><b>Ever Green</b></button>
+        <button class="tile" data-go="give"><span class="tile-img" style="background-image:url(assets/t-give.jpg)"></span><span class="tile-badge"><svg><use href="#i-gift"/></svg></span><b>The Giving Tree</b></button>
+        <button class="tile" data-go="story"><span class="tile-img" style="background-image:url(assets/t-story.jpg)"></span><span class="tile-badge"><svg><use href="#i-book"/></svg></span><b>Tree Story</b></button>
+        <button class="tile" data-go="grow"><span class="tile-img" style="background-image:url(assets/t-grow.jpg)"></span><span class="tile-badge"><svg><use href="#i-sprout"/></svg></span><b>Grow a Fir</b></button>
+        <button class="tile" data-go="light"><span class="tile-img" style="background-image:url(assets/t-light.jpg)"></span><span class="tile-badge"><svg><use href="#i-candle"/></svg></span><b>The Light</b></button>
+      </div>
+      <button class="credits-link" id="creditsBtn">Picture credits</button>
+    </div>
+  </main>
+
+  <!-- TRIM THE TREE -->
+  <main class="view" id="v-trim">
+    <section class="tr-stage" id="trStage">
+      <svg class="tr-room" id="trRoom" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg>
+      <svg class="tr-tree" id="trTree" preserveAspectRatio="xMidYMax meet"></svg>
+      <div class="tr-card" id="trCard"></div>
+    </section>
+    <nav class="tr-tray" id="trTray"></nav>
+  </main>
+
+  <!-- EVER GREEN -->
+  <main class="view" id="v-green">
+    <section class="eg-stage" id="egStage"><svg id="egSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg><div class="eg-snow snowfall" id="egSnow"></div>
+      <div class="eg-label l" id="egLabL">Maple</div><div class="eg-label r" id="egLabR">Fir</div>
+    </section>
+    <nav class="eg-bar" id="egBar"></nav>
+  </main>
+
+  <!-- GIVING TREE -->
+  <main class="view" id="v-give">
+    <section class="gv-stage" id="gvStage"><svg id="gvSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg></section>
+    <div class="gv-shelf" id="gvShelf"></div>
+  </main>
+
+  <!-- STORY -->
+  <main class="view" id="v-story">
+    <section class="st-stage" id="stStage"></section>
+    <button class="st-arrow prev" id="stPrev" aria-label="Back"><svg><use href="#i-left"/></svg></button>
+    <button class="st-arrow next" id="stNext" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+    <div class="st-dots" id="stDots"></div>
+  </main>
+
+  <!-- GROW -->
+  <main class="view" id="v-grow">
+    <section class="gr-stage" id="grStage"><svg id="grSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg><div class="snowfall" id="grSnow"></div></section>
+    <nav class="gr-bar" id="grBar"></nav>
+  </main>
+
+  <!-- THE LIGHT -->
+  <main class="view" id="v-light">
+    <section class="lt-stage" id="ltStage">
+      <div class="lt-paint" id="ltPaint"></div><div class="lt-dark" id="ltDark"></div>
+      <div class="lt-words" id="ltWords"></div>
+      <div class="lt-candles" id="ltCandles"></div>
+    </section>
+  </main>
+
+  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+</div>
+<script src="credits.js"></script>
+<script src="core.js"></script>
+<script src="sfx.js"></script>
+<script src="treeart.js"></script>
+<script src="trim.js"></script>
+<script src="green.js"></script>
+<script src="give.js"></script>
+<script src="story.js"></script>
+<script src="grow.js"></script>
+<script src="light.js"></script>
+</body>
+</html>
