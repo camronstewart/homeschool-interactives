@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1a2e">
+<title>Crossing the Delaware</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%B5%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+<symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12.5" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 5l1.5-2.5h5L16 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c3.5-1.5 7-1.2 10 1v14c-3-2.2-6.5-2.5-10-1zM22 5c-3.5-1.5-7-1.2-10 1v14c3-2.2 6.5-2.5 10-1z" fill="currentColor"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-candle" viewBox="0 0 24 24"><path d="M12 1.5c2.2 2.6 2.6 4.4 2.6 5.4a2.6 2.6 0 01-5.2 0c0-1 .4-2.8 2.6-5.4z" fill="currentColor"/><rect x="8.5" y="10" width="7" height="12" rx="1.2" fill="currentColor"/></symbol>
+<symbol id="i-flag" viewBox="0 0 48 48"><path d="M8 4v42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 6h28l-6 9 6 9H10z" fill="currentColor"/></symbol>
+<symbol id="i-boat" viewBox="0 0 24 24"><path d="M1.5 13h21l-3 5.5H4.5z" fill="currentColor"/><path d="M6 12.5V9M10 12.5V7M14 12.5V7M18 12.5V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="7.5" r="1.6" fill="currentColor"/><circle cx="10" cy="5.5" r="1.6" fill="currentColor"/><circle cx="14" cy="5.5" r="1.6" fill="currentColor"/><circle cx="18" cy="7.5" r="1.6" fill="currentColor"/><path d="M3 21.5c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 3-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-paint" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 17l5-6 3.5 4 2.5-3 4 5z" fill="currentColor"/><circle cx="16.5" cy="8.5" r="2" fill="currentColor"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 9h12a3 3 0 10-3-3M2 14h17a3 3 0 11-3 3M2 19h7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 6.5V12l3.8 2.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 018.5 4a8.5 8.5 0 1011.5 11.5z" fill="currentColor"/></symbol>
+<symbol id="i-sleet" viewBox="0 0 24 24"><path d="M6 15a4.5 4.5 0 01.6-9A6 6 0 0118 7.5a3.8 3.8 0 01-.5 7.5z" fill="currentColor"/><path d="M8 17.5l-1 3M12.5 17.5l-1 3M17 17.5l-1 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-ice" viewBox="0 0 24 24"><path d="M3 15l4-6 5 1 3-4 6 7-3 6H6z" fill="currentColor"/><path d="M7 9l2 6 6-5M15 6l1 8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><path d="M7 1.5h4l2 6h-4zM17 1.5h-4l-2 6h4z" fill="currentColor" opacity=".7"/><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M12 10.5l1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z" fill="#fff" opacity=".85"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.3A4.8 4.8 0 0112 6.6a4.8 4.8 0 018.5 3.1C20.5 15.7 12 21 12 21z" fill="currentColor"/></symbol>
+<symbol id="i-hat" viewBox="0 0 24 24"><path d="M1.5 15.5C5 12 7 7 12 7s7 5 10.5 8.5C18 18.5 6 18.5 1.5 15.5z" fill="currentColor"/><path d="M5 14.5c4 1.6 10 1.6 14 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-horse" viewBox="0 0 24 24"><path d="M5 22v-6c0-3 1-5 3-6.5L7 5l3 2.5 2-4 1 4c3 1 6 3 7.5 6l-2 1.5-3-2.5-1 3.5V22h-2.5v-5.5H8V22z" fill="currentColor"/></symbol>
+<symbol id="i-cannon" viewBox="0 0 24 24"><path d="M2 9.5l15-4 1.5 5-15 4z" fill="currentColor"/><circle cx="10" cy="16.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="16.5" r="1.3" fill="currentColor"/><path d="M18.5 6.5l2.5-.5.5 2.5-2.5.7" fill="currentColor"/></symbol>
+<symbol id="i-soldier" viewBox="0 0 24 24"><path d="M5 6.5L12 2l7 4.5-2 1.5H7z" fill="currentColor"/><circle cx="12" cy="10.5" r="3" fill="currentColor"/><path d="M6 22v-5.5C6 14.6 8.5 14 12 14s6 .6 6 2.5V22z" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+<div id="app">
+  <header class="topbar">
+    <button class="tb-btn home" id="homeBtn" aria-label="Home"><svg><use href="#i-home"/></svg></button>
+    <div class="tb-title"><svg class="tb-ico" id="tbIco"><use href="#i-boat"/></svg><span id="tbTitle">Crossing the Delaware</span></div>
+    <div class="tb-extra" id="tbExtra"></div>
+    <button class="tb-btn" id="helpBtn" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+  </header>
+
+  <!-- HOME -->
+  <main class="view on" id="v-home">
+    <div class="hero" style="background-image:url(assets/hero.jpg)"></div>
+    <div class="snowfall" id="homeSnow"></div>
+    <div class="home-inner">
+      <div class="home-head">
+        <div class="kicker">Christmas night, 1776</div>
+        <h1>Crossing the Delaware</h1>
+        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+      </div>
+      <div class="tiles">
+        <button class="tile" data-go="paint"><span class="tile-img" style="background-image:url(assets/t-paint.jpg)"></span><span class="tile-badge"><svg><use href="#i-paint"/></svg></span><b>The Painting</b></button>
+        <button class="tile" data-go="river"><span class="tile-img" style="background-image:url(assets/t-river.jpg)"></span><span class="tile-badge"><svg><use href="#i-boat"/></svg></span><b>Cross the River</b></button>
+        <button class="tile" data-go="boat"><span class="tile-img" style="background-image:url(assets/t-boat.jpg)"></span><span class="tile-badge"><svg><use href="#i-ice"/></svg></span><b>The Durham Boat</b></button>
+        <button class="tile" data-go="night"><span class="tile-img" style="background-image:url(assets/t-night.jpg)"></span><span class="tile-badge"><svg><use href="#i-clock"/></svg></span><b>The Long Night</b></button>
+        <button class="tile" data-go="story"><span class="tile-img" style="background-image:url(assets/t-story.jpg)"></span><span class="tile-badge"><svg><use href="#i-book"/></svg></span><b>The Story</b></button>
+        <button class="tile" data-go="leader"><span class="tile-img" style="background-image:url(assets/t-leader.jpg)"></span><span class="tile-badge"><svg><use href="#i-medal"/></svg></span><b>The Leader</b></button>
+      </div>
+      <div class="gw-more"><span>More George Washington</span><a href="../george-map/">Young George's Map</a><a href="../valley-forge/">Valley Forge</a></div>
+      <button class="credits-link" id="creditsBtn">Picture credits</button>
+    </div>
+  </main>
+
+  <!-- THE PAINTING -->
+  <main class="view" id="v-paint">
+    <section class="pt-stage" id="ptStage"><div class="pt-bg"></div><div class="pt-frame" id="ptFrame"><img id="ptImg" src="assets/leutze.jpg" alt="Washington Crossing the Delaware, by Emanuel Leutze, 1851"><div class="pt-spots" id="ptSpots"></div></div>
+      <div class="pt-card" id="ptCard"></div>
+      <button class="pt-out" id="ptOut" aria-label="See the whole painting"><svg><use href="#i-search"/></svg></button>
+    </section>
+  </main>
+
+  <!-- CROSS THE RIVER -->
+  <main class="view" id="v-river">
+    <section class="rv-stage" id="rvStage"><canvas id="rvCan"></canvas>
+      <div class="rv-hud" id="rvHud"></div>
+      <div class="rv-msg" id="rvMsg"></div>
+    </section>
+  </main>
+
+  <!-- DURHAM BOAT -->
+  <main class="view" id="v-boat">
+    <section class="bt-stage" id="btStage"><svg id="btSvg" viewBox="0 0 1600 1000"></svg><div class="bt-card" id="btCard"></div></section>
+    <nav class="bt-bar" id="btBar"></nav>
+  </main>
+
+  <!-- THE LONG NIGHT -->
+  <main class="view" id="v-night">
+    <section class="nt-stage" id="ntStage"><svg id="ntSvg" viewBox="0 0 1600 1000"></svg><canvas id="ntCan"></canvas><div class="nt-card" id="ntCard"></div></section>
+    <nav class="nt-bar" id="ntBar"></nav>
+  </main>
+
+  <!-- STORY -->
+  <main class="view" id="v-story">
+    <section class="st-stage" id="stStage"></section>
+    <button class="st-arrow prev" id="stPrev" aria-label="Back"><svg><use href="#i-left"/></svg></button>
+    <button class="st-arrow next" id="stNext" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+    <div class="st-dots" id="stDots"></div>
+  </main>
+
+  <!-- LEADER -->
+  <main class="view" id="v-leader">
+    <section class="ld-stage" id="ldStage"><div class="ld-portrait" id="ldPortrait"></div><div class="ld-medals" id="ldMedals"></div></section>
+  </main>
+
+  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+</div>
+<script src="credits.js"></script>
+<script src="core.js"></script>
+<script src="sfx.js"></script>
+<script src="paint.js"></script>
+<script src="river.js"></script>
+<script src="boat.js"></script>
+<script src="night.js"></script>
+<script src="story.js"></script>
+<script src="leader.js"></script>
+</body>
+</html>
