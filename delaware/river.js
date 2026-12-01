@@ -36,6 +36,7 @@ function rvArrive(){RV.run=false;const T=RV_TRIPS[RV.trip];SFX.land();RV.trip++;
  const up=e=>{if(e.pointerId===id){id=null;RV.target=null}};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up)})();
 function rvStep(dt){const {W,H,bl,br,L,u}=RV;const cur=34*u;RV.t+=dt;
  for(const f of RV.floes){f.vx*=.96;f.vy*=.96;f.x+=f.vx*dt;f.y+=(cur*f.sp+f.vy)*dt;f.rot+=f.vr*dt;f.x=clamp(f.x,bl+f.r*.4,W-br-f.r*.4);
+  for(const P of [RV.A,RV.B]){const dx=f.x-P.x,dy=f.y-P.y,d=Math.hypot(dx,dy),m=f.r+L*.7;if(d<m){const k=(m-d)*Math.min(1,dt*6);f.x+=(P===RV.A?1:-1)*k;f.y+=(dy>=0?1:-1)*k*.5}}
   if(f.y-f.r>H+10){Object.assign(f,rvFloe(-f.r-rnd(10,120)))}}
  // floes push each other a little
  for(let i=0;i<RV.floes.length;i++)for(let j=i+1;j<RV.floes.length;j++){const a=RV.floes[i],b=RV.floes[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;if(d<m&&d>0){const p=(m-d)/2/d;a.x-=dx*p;a.y-=dy*p;b.x+=dx*p;b.y+=dy*p}}
@@ -49,7 +50,7 @@ function rvStep(dt){const {W,H,bl,br,L,u}=RV;const cur=34*u;RV.t+=dt;
  B.oar+=dt*(2+sp/40);B.shake=Math.max(0,B.shake-dt*3);
  // collisions: three circles along the hull
  const ca=Math.cos(B.a),sa=Math.sin(B.a),br2=L*.17;
- for(const k of [-.32,0,.32]){const cx=B.x+ca*L*k,cy=B.y+sa*L*k;for(const f of RV.floes){const dx=cx-f.x,dy=cy-f.y,d=Math.hypot(dx,dy),m=f.r*.92+br2;if(d<m&&d>0){const nx=dx/d,ny=dy/d,p=m-d;B.x+=nx*p*.8;B.y+=ny*p*.8;f.x-=nx*p*.2;f.y-=ny*p*.2;
+ for(const k of [-.32,0,.32]){const cx=B.x+ca*L*k,cy=B.y+sa*L*k;for(const f of RV.floes){const dx=cx-f.x,dy=cy-f.y,d=Math.hypot(dx,dy),m=f.r*.92+br2;if(d<m&&d>0){const nx=dx/d,ny=dy/d,p=m-d;B.x+=nx*p*.55;B.y+=ny*p*.55;f.x-=nx*p*.45;f.y-=ny*p*.45;
    const vn=B.vx*nx+B.vy*ny;if(vn<0){B.vx-=1.5*vn*nx;B.vy-=1.5*vn*ny;f.vx-=vn*nx*.5;f.vy-=vn*ny*.5;if(-vn>25&&RV.t-(RV.lastBump||0)>.5){RV.lastBump=RV.t;RV.bumps++;B.shake=1;SFX.bump()}}}}}
  if(sp>15&&Math.random()<dt*30)RV.wake.push({x:B.x-ca*L*.48,y:B.y-sa*L*.48,t:0});RV.wake.forEach(w=>{w.t+=dt;w.y+=cur*dt});RV.wake=RV.wake.filter(w=>w.t<1.6);
  if(RV.run&&Math.hypot(B.x-RV.B.x,B.y-RV.B.y)<L*.75)rvArrive()}
