@@ -17,9 +17,9 @@ const SCAF='<svg class="scaf" viewBox="0 0 800 640" role="img" aria-label="Drawi
  '<rect x="90" y="588" width="620" height="14" fill="#7a6650"/>'+
  '<g font-family="Nunito,sans-serif" font-weight="800" font-size="23" fill="#fff">'+
  '<text x="400" y="30" text-anchor="middle">Wet plaster and paint go here</text>'+
- '<text x="330" y="215" text-anchor="middle" fill="#2a1d16">Wooden scaffold, like a bridge</text>'+
+ '<text x="400" y="300" text-anchor="middle" fill="#2a1d16">Wooden scaffold, like a bridge</text>'+
  '<text x="400" y="530" text-anchor="middle" fill="#2a1d16">The floor below stays open</text>'+
- '<text x="520" y="300" fill="#2a1d16" font-size="19">Michelangelo stands</text><text x="520" y="322" fill="#2a1d16" font-size="19">and leans back</text>'+
+ '<text x="400" y="346" text-anchor="middle" fill="#2a1d16" font-size="19">Michelangelo stands on it and leans back</text>'+
  '</g></svg>';
 const PAGES=[
  {img:'assets/portrait.jpg',t:'Meet Michelangelo',yr:'1475',p:['Michelangelo Buonarroti was born in Italy in 1475.','More than anything, he loved to carve statues out of marble. He thought of himself as a sculptor.']},
