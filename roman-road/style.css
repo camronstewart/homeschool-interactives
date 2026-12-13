@@ -293,3 +293,14 @@ h1{font-family:var(--serif);font-size:68px;line-height:1;margin:0;font-weight:80
   .tell-card .ti{height:70px}.tell h2{font-size:22px}.tell{gap:8px}.tell-ask{padding:8px 12px}
   .modal-card.photo{height:92vh}.ph-body{padding:6px 12px}.ph-body p{font-size:13px}.ph-body h2{font-size:18px}
 }
+
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+ .ml-panel{flex-basis:300px;gap:7px;padding:8px 12px}
+ .ml-panel p{font-size:13px;line-height:1.3}
+ .ml-panel h3{font-size:18px}
+ .ml-break{min-height:56px;padding:6px}
+ .ml-btns .btn{font-size:14px;padding:7px 8px}
+ .ml-panel .chip{font-size:12px}
+ .pace{font-size:16px;min-height:20px}
+ .fs{padding:12px 2px 8px;font-size:20px}
+}
