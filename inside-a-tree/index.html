@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14261a">
+<title>Inside a Tree</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%B3%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12.5" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 5l1.5-2.5h5L16 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2l4 5h-2.2l4 5h-2.3l4.5 6H4l4.5-6H6.2l4-5H8z" fill="currentColor"/><rect x="10.6" y="18" width="2.8" height="4" rx=".6" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 2l1.6 3.4 2.6-1-.4 3.6 3.7-.6-1.6 3.2 3.1 1.4-3.6 1.6.8 2.4-3.6-.4L15 18l-2.4-1.4V22h-1.2v-5.4L9 18l-.6-3.4-3.6.4.8-2.4L2 11l3.1-1.4L3.5 6.4l3.7.6-.4-3.6 2.6 1z" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="currentColor"/><rect x="2" y="6.5" width="20" height="4" rx="1" fill="currentColor"/><path d="M12 6.5V21" stroke="#000" stroke-opacity=".35" stroke-width="2.4"/><path d="M12 6.5C10 2 6 2.5 7 5s5 1.5 5 1.5zM12 6.5C14 2 18 2.5 17 5s-5 1.5-5 1.5z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c3.5-1.5 7-1.2 10 1v14c-3-2.2-6.5-2.5-10-1zM22 5c-3.5-1.5-7-1.2-10 1v14c3-2.2 6.5-2.5 10-1z" fill="currentColor"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 22V11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 12C12 6 8 4 3 4c0 5 3 8 9 8zM12 10c0-4.5 3-7 8-7 0 4.5-3 7-8 7z" fill="currentColor"/><path d="M6 22h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M12 1.5c2.2 2.6 2.6 4.4 2.6 5.4a2.6 2.6 0 01-5.2 0c0-1 .4-2.8 2.6-5.4z" fill="currentColor"/><rect x="8.5" y="10" width="7" height="12" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" fill="currentColor"/><circle cx="7.5" cy="11.5" r="3.4" fill="currentColor"/><circle cx="16.5" cy="11.5" r="3.4" fill="currentColor"/><circle cx="9.5" cy="16" r="3.4" fill="currentColor"/><circle cx="14.5" cy="16" r="3.4" fill="currentColor"/><circle cx="12" cy="12.6" r="2.4" fill="#ffd34d"/></symbol>
+  <symbol id="i-maple" viewBox="0 0 24 24"><path d="M12 1.5l1.7 3.8 2.5-1.2-.6 4.3 3.9-1-1.4 3.4 3.4 1.3-4.6 2.6.9 2.3-4.6-.6.3 5.6h-3l.3-5.6-4.6.6.9-2.3-4.6-2.6 3.4-1.3L4.9 7.4l3.9 1-.6-4.3 2.5 1.2z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5C8 8 5.5 11.3 5.5 14.8a6.5 6.5 0 0013 0C18.5 11.3 16 8 12 2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.6-9.96A6.5 6.5 0 0118.8 9.6 4.2 4.2 0 0118 18z" fill="currentColor"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14a4.4 4.4 0 01-.5-8.8A5.8 5.8 0 0117.6 6.6 3.7 3.7 0 0117 14z" fill="currentColor"/><path d="M8 17l-1.2 3M12.5 17l-1.2 3M17 17l-1.2 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-root" viewBox="0 0 24 24"><path d="M12 2v8M12 10c-1 3-4 4-7 6M12 10c1 3 4 4 7 6M12 10v5c0 2-1 4-3 6M12 15c1 2 3 3 4 6M5 16l-2 1M19 16l2 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-sugar" viewBox="0 0 24 24"><path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6z" fill="currentColor"/><path d="M12 11.2L4 6.6M12 11.2l8-4.6M12 11.2v9.2" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-hour" viewBox="0 0 24 24"><path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-wagon" viewBox="0 0 24 24"><path d="M3 15V9c0-3 4-5 9-5s9 2 9 5v6z" fill="currentColor"/><circle cx="7" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pine" viewBox="0 0 24 24"><path d="M12 2l3 5h-2l4 5h-2.5l4.5 6H5l4.5-6H7l4-5H9z" fill="currentColor"/><rect x="11" y="18" width="2" height="4" fill="currentColor"/></symbol>
+  <symbol id="i-hat" viewBox="0 0 24 24"><path d="M2 15c4 1 16 1 20 0l-3-2H5z" fill="currentColor"/><path d="M5 13L8 5c2 1 6 1 8 0l3 8z" fill="currentColor"/></symbol>
+  <symbol id="i-peel" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 10c2 1 3 3 2 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-o2" viewBox="0 0 24 24"><circle cx="8" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="17" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+<div id="app">
+  <header class="topbar">
+    <button class="tb-btn home" id="homeBtn" aria-label="Home"><svg><use href="#i-home"/></svg></button>
+    <div class="tb-title"><svg class="tb-ico" id="tbIco"><use href="#i-tree"/></svg><span id="tbTitle">Inside a Tree</span></div>
+    <div class="tb-extra" id="tbExtra"></div>
+    <button class="tb-btn" id="helpBtn" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+  </header>
+
+  <main class="view on" id="v-home">
+    <div class="hero" style="background-image:url(assets/hero2.jpg)"></div>
+    <div class="leaffall" id="homeLeaves"></div>
+    <div class="home-inner">
+      <div class="home-head">
+        <div class="kicker">Plants and trees</div>
+        <h1>Inside a Tree</h1>
+        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+      </div>
+      <div class="tiles">
+        <button class="tile" data-go="meet"><span class="tile-img" style="background-image:url(assets/t-meet.jpg)"></span><span class="tile-badge"><svg><use href="#i-layers"/></svg></span><b>Meet the Tree</b></button>
+        <button class="tile" data-go="rings"><span class="tile-img" style="background-image:url(assets/t-rings.jpg)"></span><span class="tile-badge"><svg><use href="#i-ring"/></svg></span><b>Count the Rings</b></button>
+        <button class="tile" data-go="roots"><span class="tile-img" style="background-image:url(assets/t-roots.jpg)"></span><span class="tile-badge"><svg><use href="#i-drop"/></svg></span><b>Roots Drink</b></button>
+        <button class="tile" data-go="leaves"><span class="tile-img" style="background-image:url(assets/t-leaves.jpg)"></span><span class="tile-badge"><svg><use href="#i-sun"/></svg></span><b>Leaves Make Food</b></button>
+        <button class="tile" data-go="seasons"><span class="tile-img" style="background-image:url(assets/t-seasons.jpg)"></span><span class="tile-badge"><svg><use href="#i-maple"/></svg></span><b>A Tree's Year</b></button>
+        <button class="tile" data-go="age"><span class="tile-img" style="background-image:url(assets/t-age.jpg)"></span><span class="tile-badge"><svg><use href="#i-hour"/></svg></span><b>As Old As…</b></button>
+      </div>
+      <button class="credits-link" id="creditsBtn">Photo credits</button>
+      <a class="xlink" id="xlinkCT" href="../christmas-tree/"><svg><use href="#i-tree"/></svg>O Christmas Tree!</a>
+    </div>
+  </main>
+
+  <main class="view col" id="v-meet">
+    <section class="stage">
+      <div class="mt-left"><svg id="mtSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="mt-real" id="mtReal"><div class="ph" id="mtPh"><img src="assets/logreal.jpg" alt="A real cut log"></div></div>
+      </div>
+      <div class="mt-right"><div class="mt-list" id="mtList"></div><div class="mt-info" id="mtInfo"></div></div>
+    </section>
+    <nav class="bar" id="mtBar"></nav>
+  </main>
+
+  <main class="view col" id="v-rings">
+    <section class="stage">
+      <div class="rg-wrap"><div class="rg-box" id="rgBox"><div class="tbl"></div><canvas id="rgCanvas"></canvas><canvas id="rgOver"></canvas></div></div>
+      <div class="rg-side" id="rgSide"></div>
+    </section>
+    <nav class="bar" id="rgBar"></nav>
+  </main>
+
+  <main class="view col" id="v-roots">
+    <section class="stage"><svg class="fsvg" id="rtSvg" viewBox="0 0 1600 1000"></svg><div class="say" id="rtSay"></div><div class="meter" id="rtMeter"><svg style="color:#7cc4f2"><use href="#i-drop"/></svg><span>0</span></div></section>
+    <nav class="bar" id="rtBar"></nav>
+  </main>
+
+  <main class="view col" id="v-leaves">
+    <section class="stage"><svg class="fsvg" id="lfSvg" viewBox="0 0 1600 1000"></svg><div class="say" id="lfSay"></div><div class="meter" id="lfMeter"><svg style="color:#f2c94c"><use href="#i-sugar"/></svg><span>0</span></div></section>
+    <nav class="bar" id="lfBar"></nav>
+  </main>
+
+  <main class="view col" id="v-seasons">
+    <section class="stage"><svg class="fsvg" id="ssSvg" viewBox="0 0 1600 1000"></svg><div class="say" id="ssSay"></div><div class="ss-slice" id="ssSliceBox"><b id="ssSliceLbl">Inside the trunk</b><canvas id="ssSlice"></canvas></div></section>
+    <nav class="bar ss-bar" id="ssBar"></nav>
+  </main>
+
+  <main class="view col" id="v-age">
+    <section class="stage">
+      <div class="ag-left"><div class="ag-box" id="agBox"><canvas id="agCanvas"></canvas><div class="ag-big" id="agBig"></div></div></div>
+      <div class="ag-right"><div class="ag-grid" id="agGrid"></div><div class="ag-say" id="agSay"></div><div class="ag-line" id="agLine"></div></div>
+    </section>
+  </main>
+
+  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+</div>
+<script src="credits.js"></script>
+<script src="core.js"></script>
+<script src="sfx.js"></script>
+<script src="wood.js"></script>
+<script src="meet.js"></script>
+<script src="rings.js"></script>
+<script src="roots.js"></script>
+<script src="leaves.js"></script>
+<script src="seasons.js"></script>
+<script src="age.js"></script>
+<script>window.__ready=true</script>
+</body>
+</html>
