@@ -4,7 +4,7 @@ const ROOTS=(()=>{
  const svg=$('#rtSvg');const GY=560,TX=800;
  const RP=[[[TX,GY],[700,615],[560,668],[410,690]],[[TX,GY],[730,660],[650,780],[610,870]],[[TX,GY],[812,680],[792,820],[806,930]],[[TX,GY],[885,650],[975,770],[1015,866]],[[TX,GY],[915,606],[1065,652],[1200,676]],[[TX,GY],[655,585],[505,603],[350,594]]];
  const BR=[[[TX,300],[700,190]],[[TX,300],[905,180]],[[TX,300],[790,110]],[[TX,330],[640,260]],[[TX,330],[965,255]]];
- let moist=0,count=0,parts=[],drops=[],vapor=[],raf=0,stage=0,raining=0,soak=[];
+ let rLast=0,moist=0,count=0,parts=[],drops=[],vapor=[],raf=0,stage=0,raining=0,soak=[];
  const rr=(a,b)=>a+Math.random()*(b-a);
  function build(){let h='<defs><linearGradient id="rtSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb6e0"/><stop offset="1" stop-color="#d9ecf5"/></linearGradient>'+
   '<linearGradient id="rtSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a2e"/><stop offset=".45" stop-color="#5a3c24"/><stop offset="1" stop-color="#3e2816"/></linearGradient>'+
@@ -48,16 +48,16 @@ const ROOTS=(()=>{
   if(stage<2){stage=2;say('Slurp! Tiny root hairs soak up the water. Watch it travel up through the sapwood, all the way to the leaves.')}
   if(moist<=0){$$('.rt-tip .gl',svg).forEach(g=>{g.setAttribute('opacity','0');g.parentNode.classList.remove('tapme')});$('#rtCloud').classList.add('tapme');setTimeout(()=>{if(CUR==='roots'&&moist<=0)toast('Thirsty! Tap the cloud for more rain.')},1800)}}
  function drinkAll(){if(moist<=0){rain();return}RP.forEach((_,i)=>setTimeout(()=>drink(i),i*160))}
- function tick(){if(CUR!=='roots')return;
+ function tick(now){if(CUR!=='roots')return;const dt=Math.min(30,rLast?(now-rLast)/16.67:1);rLast=now;
   if(raining)for(let k=0;k<3;k++)drops.push({x:rr(230,450),y:150,v:rr(9,13)});
-  let h='';drops=drops.filter(d=>{d.y+=d.v;if(d.y>GY)return false;h+='<path d="M'+d.x.toFixed(0)+' '+d.y.toFixed(0)+'l-3 16" stroke="#5aa9df" stroke-width="4" stroke-linecap="round"/>';return true});$('#rtRain').innerHTML=h;
+  let h='';drops=drops.filter(d=>{d.y+=d.v*dt;if(d.y>GY)return false;h+='<path d="M'+d.x.toFixed(0)+' '+d.y.toFixed(0)+'l-3 16" stroke="#5aa9df" stroke-width="4" stroke-linecap="round"/>';return true});$('#rtRain').innerHTML=h;
   $('#rtWet').setAttribute('opacity',(moist*.35).toFixed(2));
   $('#rtSoak').innerHTML=moist>0?soak.slice(0,Math.ceil(soak.length*moist)).map(p=>'<circle cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" r="7" fill="#5aa9df" opacity=".85"/>').join(''):'';
-  let ph='';parts=parts.filter(p=>{p.t+=p.sp;if(p.t<0)return true;if(p.t>=1){count++;$('#rtMeter span').textContent=count;vapor.push({x:p.pts[p.pts.length-1][0]+rr(-40,40),y:p.pts[p.pts.length-1][1]-20,a:1});SFX.drip();
+  let ph='';parts=parts.filter(p=>{p.t+=p.sp*dt;if(p.t<0)return true;if(p.t>=1){count++;$('#rtMeter span').textContent=count;vapor.push({x:p.pts[p.pts.length-1][0]+rr(-40,40),y:p.pts[p.pts.length-1][1]-20,a:1});SFX.drip();
     if(count===5)say('Psst! Most of the water floats out of tiny holes in the leaves as invisible water vapor. As it leaves, it pulls more water up behind it, like sipping through a straw!');
     if(count===30)say('Wow! A big tree can drink a lot. A large oak can move about 40,000 gallons of water in a year. That could fill about two backyard swimming pools!');
     return false}const [x,y]=along(p.pts,p.t);ph+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="#3d93c9" stroke="#fff" stroke-width="2.5"/>';return true});$('#rtParts').innerHTML=ph;
-  let vh='';vapor=vapor.filter(v=>{v.y-=1.6;v.a-=.012;if(v.a<=0)return false;vh+='<circle cx="'+v.x.toFixed(0)+'" cy="'+v.y.toFixed(0)+'" r="'+(18+(1-v.a)*30).toFixed(0)+'" fill="#fff" opacity="'+(v.a*.45).toFixed(2)+'"/>';return true});$('#rtVap').innerHTML=vh;
+  let vh='';vapor=vapor.filter(v=>{v.y-=1.6*dt;v.a-=.012*dt;if(v.a<=0)return false;vh+='<circle cx="'+v.x.toFixed(0)+'" cy="'+v.y.toFixed(0)+'" r="'+(18+(1-v.a)*30).toFixed(0)+'" fill="#fff" opacity="'+(v.a*.45).toFixed(2)+'"/>';return true});$('#rtVap').innerHTML=vh;
   raf=requestAnimationFrame(tick)}
  function photo(kind){SFX.tap();const P={hairs:{t:'Root hairs',img:'roothair.jpg',p:'These are tiny seedlings. See the white fuzz on their roots? Those are root hairs, much thinner than the hair on your head. Plants have huge numbers of them near their root tips. They soak up water and the minerals in it, the way a sponge soaks up water.'},
    spread:{t:'Roots spread out',img:'roots.jpg',p:'Here a river washed the dirt away so we can see a tree\u2019s roots. Most tree roots grow in the top part of the soil, where they can find water and air. They spread out wide, often much wider than the branches above. Roots also hold the tree steady in the wind.'}}[kind];
@@ -66,5 +66,5 @@ const ROOTS=(()=>{
  onTap($('#rtRainB'),rain);onTap($('#rtDrinkB'),drinkAll);onTap($('#rtHairB'),()=>photo('hairs'));onTap($('#rtSpreadB'),()=>photo('spread'));
  build();
  registerView('roots',{t:'Roots Drink',ico:'i-drop',help:'Roots grow under the ground. They drink water for the whole tree. Tap the rain cloud to water the soil, then tap the glowing root tips to drink.',
-  enter(){fitSVG(svg,300,1300);if(!stage)say('Roots grow under the ground and drink water for the whole tree. Tap the rain cloud to water the soil.',false);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},leave(){cancelAnimationFrame(raf)},fit(){fitSVG(svg,300,1300)}});
+  enter(){rLast=0;fitSVG(svg,300,1300);if(!stage)say('Roots grow under the ground and drink water for the whole tree. Tap the rain cloud to water the soil.',false);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},leave(){cancelAnimationFrame(raf)},fit(){fitSVG(svg,300,1300)}});
  return{rain,drink,drinkAll,photo,get count(){return count},get moist(){return moist}}})();

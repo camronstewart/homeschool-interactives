@@ -1,14 +1,5 @@
 [
  {
-  "file": "hero.jpg",
-  "title": "Zion National Park - Cottonwood tree.jpg",
-  "artist": "P. Hughes",
-  "license": "CC BY 4.0",
-  "licurl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Zion_National_Park_-_Cottonwood_tree.jpg",
-  "note": ""
- },
- {
   "file": "hero2.jpg",
   "title": "Big bristlecone pine Pinus longaeva.jpg",
   "artist": "Dcrjsr",
@@ -78,15 +69,6 @@
   "license": "CC BY-SA 4.0",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lepidium_sativum_2018-05-11_1879.jpg",
-  "note": ""
- },
- {
-  "file": "leaf1.jpg",
-  "title": "Starr-100412-2421-Vaccinium calycinum-backlit leaf and veins-Waikamoi-Maui (24397784864).jpg",
-  "artist": "Forest and Kim Starr",
-  "license": "CC BY 3.0 us",
-  "licurl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Starr-100412-2421-Vaccinium_calycinum-backlit_leaf_and_veins-Waikamoi-Maui_(24397784864).jpg",
   "note": ""
  },
  {

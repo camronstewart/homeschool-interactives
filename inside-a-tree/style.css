@@ -297,3 +297,5 @@ h1{font-size:78px;letter-spacing:-.5px}
  .mt-info{flex:none}
  .ss-slice b{left:auto;right:0;transform:none;top:-26px;font-size:11px}
 }
+
+@media (max-height:500px){.pcard .pimg img{max-height:26vh}.modal-card.wide .pcard{gap:8px}}

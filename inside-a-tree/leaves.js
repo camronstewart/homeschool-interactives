@@ -1,7 +1,7 @@
 'use strict';
 /* LEAVES MAKE FOOD */
 const LEAVES=(()=>{
- const svg=$('#lfSvg');let on={sun:false,air:false,water:false},sugar=0,raf=0,parts=[],t0=0,lastMake=0,told={};
+ const svg=$('#lfSvg');let on={sun:false,air:false,water:false},sugar=0,raf=0,parts=[],t0=0,lastMake=0,told={},lastT=0;
  const rr=(a,b)=>a+Math.random()*(b-a);
  // leaf in local coords: stem at 0,0, tip at 0,-600; placed with transform
  const LT='translate(820 820) rotate(-28)';
@@ -53,7 +53,7 @@ const LEAVES=(()=>{
  function nextWord(){const m=!on.sun?' Now tap the sun.':!on.air?' Now tap the air swirl.':!on.water?' Now tap the water drop.':'';return m}
  function upd(){$('#lfDark').setAttribute('opacity',on.sun?0:.0);$$('.lfGap',svg).forEach(g=>g.setAttribute('ry',on.air?9:2));$$('#lfBar .bb[data-k]').forEach(b=>b.classList.toggle('on',on[b.dataset.k]))}
  let night=false;function setNight(n){night=n;$('#lfDark').setAttribute('opacity',n?.85:0);$('#lfStars').setAttribute('opacity',n?1:0);if(n&&on.sun){on.sun=false;upd();say(TX.sun[1])}else if(!n){say('Good morning! Tap the sun to wake up the leaf.')}$('#lfNightB').classList.toggle('on',n);$('#lfSunB').style.opacity=n?.15:1}
- function tick(now){if(CUR!=='leaves')return;const dt=1;
+ function tick(now){if(CUR!=='leaves')return;const dt=Math.min(30,lastT?(now-lastT)/16.67:1);lastT=now;
   // spawn
   if(on.sun&&!night&&Math.random()<.25)parts.push({k:'sun',x:rr(250,420),y:rr(120,240),tx:rr(600,1000),ty:rr(300,700),t:0,sp:rr(.012,.02)});
   if(on.air&&Math.random()<.18){const d=[[-150,-170],[-90,-300],[140,-210],[100,-380],[-60,-460]][Math.random()*5|0];const [tx,ty]=lp(d[0],d[1]);parts.push({k:'air',x:rr(160,260),y:rr(560,660),tx,ty,t:0,sp:rr(.008,.012)})}
@@ -76,6 +76,6 @@ const LEAVES=(()=>{
  onTap($('#lfNightB'),()=>{SFX.tap();setNight(!night)});onTap($('#lfWordsB'),words);
  build();
  registerView('leaves',{t:'Leaves Make Food',ico:'i-sun',help:"Leaves are the tree's kitchen! To make food, a leaf needs three things: sunlight, air, and water. Tap the sun, the air swirl, and the water drop.",
-  enter(){fit();if(!told.start){told.start=1;say("Leaves are the tree's kitchen! To make food, a leaf needs three things. Tap the sun, the air swirl, and the water drop.",false)}cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},leave(){cancelAnimationFrame(raf)},fit});
+  enter(){fit();lastT=0;if(!told.start){told.start=1;say("Leaves are the tree's kitchen! To make food, a leaf needs three things. Tap the sun, the air swirl, and the water drop.",false)}cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},leave(){cancelAnimationFrame(raf)},fit});
  function fit(){const r=svg.getBoundingClientRect();if(!r.width)return;const a=r.width/r.height;if(a<1.25){const W=1600,H=W/a;svg.setAttribute('viewBox','0 '+(560-H/2).toFixed(0)+' '+W+' '+H.toFixed(0));svg.setAttribute('preserveAspectRatio','xMidYMid meet')}else fitSVG(svg,0,1600)}
  return{toggle,setNight,words,get sugar(){return sugar},on}})();
