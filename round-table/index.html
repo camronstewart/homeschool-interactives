@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1226">
+<title>The Round Table</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%23c9a24a%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22%236b3f1d%22/%3E%3Cpath d=%22M50 28l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z%22 fill=%22%23f3d27a%22/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+ <defs>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="5.5" fill="currentColor" opacity=".55"/><circle cx="12" cy="2.6" r="1.8" fill="currentColor"/><circle cx="21.4" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="21.4" r="1.8" fill="currentColor"/><circle cx="2.6" cy="12" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 11H4.8z" fill="currentColor"/><circle cx="3" cy="7" r="1.6" fill="currentColor"/><circle cx="21" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="4" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z" fill="currentColor"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 3h10v9H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 12h14v3H5z" fill="currentColor"/><path d="M6.5 15v6M17.5 15v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 012 2v1h-3V5a1 1 0 00-2 0v14a2 2 0 01-2 2H6a2 2 0 01-2-2v-1h3v1a1 1 0 002 0V5a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9h4M10 12h4M10 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21V9h2V6h2v3h2V6h2v3h2V6h2v3h2V6h2v3h2v12z" fill="currentColor"/><path d="M10 21v-5a2 2 0 014 0v5" fill="#1a1226"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M12 1.5l2.2 3V15h-4.4V4.5z" fill="currentColor"/><path d="M6 15.5h12v2H6z" fill="currentColor"/><path d="M11 17.5h2V22h-2z" fill="currentColor"/><circle cx="12" cy="22" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c3.5-1.5 7-1.2 10 1v14c-3-2.2-6.5-2.5-10-1zM22 5c-3.5-1.5-7-1.2-10 1v14c3-2.2 6.5-2.5 10-1z" fill="currentColor"/></symbol>
+  <symbol id="i-dove" viewBox="0 0 24 24"><path d="M3 13c4 0 6-2 7-5 1 2 3 3 6 3l4-2-1 4c-1 4-5 7-9 7-4 0-6-2-7-4z" fill="currentColor"/><path d="M10 8C9 5 10 3 12 2c0 2 1 3 2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+<div id="app">
+  <header class="topbar">
+    <button class="tb-btn home" id="homeBtn" aria-label="Home"><svg><use href="#i-home"/></svg></button>
+    <div class="tb-title"><svg class="tb-ico" id="tbIco"><use href="#i-table"/></svg><span id="tbTitle">The Round Table</span></div>
+    <div class="tb-extra" id="tbExtra"></div>
+    <button class="tb-btn" id="helpBtn" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+  </header>
+
+  <main class="view on" id="v-home">
+    <div class="hero" style="background-image:url(assets/hero.jpg)"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="home-inner">
+      <div class="home-head">
+        <div class="kicker">King Arthur &middot; Legends of the Round Table</div>
+        <h1>The Round Table</h1>
+        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+      </div>
+      <div class="tiles">
+        <button class="tile" data-go="table"><span class="tile-img" style="background-image:url(assets/t-table.jpg)"></span><span class="tile-badge"><svg><use href="#i-table"/></svg></span><b>Meet the Knights</b></button>
+        <button class="tile" data-go="why"><span class="tile-img" style="background-image:url(assets/t-why.jpg);background-position:center 30%"></span><span class="tile-badge"><svg><use href="#i-crown"/></svg></span><b>Why Was It Round?</b></button>
+        <button class="tile" data-go="siege"><span class="tile-img" style="background-image:url(assets/t-siege.jpg)"></span><span class="tile-badge"><svg><use href="#i-seat"/></svg></span><b>The Siege Perilous</b></button>
+        <button class="tile" data-go="oath"><span class="tile-img" style="background-image:url(assets/t-oath.jpg)"></span><span class="tile-badge"><svg><use href="#i-scroll"/></svg></span><b>The Knights' Promise</b></button>
+        <button class="tile" data-go="winch"><span class="tile-img" style="background-image:url(assets/t-winch.jpg)"></span><span class="tile-badge"><svg><use href="#i-castle"/></svg></span><b>A Real Round Table</b></button>
+      </div>
+      <button class="credits-link" id="creditsBtn">Photo credits</button>
+    </div>
+  </main>
+
+  <main class="view col" id="v-table">
+    <section class="stage rt-stage">
+      <div class="hall"></div>
+      <div class="rt-wrap"><div class="rt-box" id="rtBox"></div></div>
+      <div class="rt-side" id="rtSide"></div>
+      <div class="rt-strip" id="rtStrip"></div>
+    </section>
+  </main>
+
+  <main class="view col" id="v-why">
+    <section class="stage why-stage">
+      <div class="hall"></div>
+      <div class="why-left"><div class="why-box" id="whyBox"></div></div>
+      <div class="why-right" id="whyRight"></div>
+    </section>
+    <nav class="bar" id="whyBar"></nav>
+  </main>
+
+  <main class="view col" id="v-siege">
+    <section class="stage siege-stage">
+      <div class="hall"></div>
+      <div class="sg-left"><div class="sg-box" id="sgBox"></div></div>
+      <div class="sg-right" id="sgRight"></div>
+    </section>
+    <nav class="bar" id="sgBar"></nav>
+  </main>
+
+  <main class="view col" id="v-oath">
+    <section class="stage oath-stage">
+      <div class="hall"></div>
+      <div class="scroll" id="scroll"></div>
+    </section>
+    <nav class="bar" id="oathBar"></nav>
+  </main>
+
+  <main class="view col" id="v-winch">
+    <section class="stage winch-stage">
+      <div class="hall"></div>
+      <div class="wc-left"><figure class="wc-fig"><img src="assets/winchester.jpg" alt="The Round Table hanging in the Great Hall at Winchester"><figcaption>The Round Table in the Great Hall, Winchester</figcaption></figure></div>
+      <div class="wc-right" id="wcRight"></div>
+    </section>
+  </main>
+
+  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+</div>
+<script src="credits.js"></script>
+<script src="core.js"></script>
+<script src="data.js"></script>
+<script src="table.js"></script>
+<script src="why.js"></script>
+<script src="siege.js"></script>
+<script src="oath.js"></script>
+<script src="winch.js"></script>
+<script>window.__ready=true</script>
+</body>
+</html>

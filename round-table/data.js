@@ -1,0 +1,35 @@
+'use strict';
+/* Story text is our own simple retelling of the old legends. Sources are listed behind Photo credits. */
+const KNIGHTS=[
+ {id:'arthur',name:'King Arthur',short:'Arthur',img:'assets/k-arthur.jpg',pos:'50% 30%',virtue:'Fairness and courage',color:'#b3263a',
+  story:'The legends say Arthur became king when he pulled a sword from a stone, when no one else could. He gathered the bravest knights in the land to his Round Table. He wanted his kingdom to be fair and safe, so that even the smallest person could ask the king for help.',
+  fact:'In the legends, Arthur\u2019s famous sword is called Excalibur.',snd:'trumpet'},
+ {id:'lancelot',name:'Sir Lancelot',short:'Lancelot',img:'assets/k-lancelot.jpg',pos:'50% 20%',virtue:'Bravery',color:'#2d5fa8',
+  story:'Sir Lancelot of the Lake was said to be the greatest fighter of all the knights. In tournaments he won again and again. He rode out to rescue people in trouble and to stand up for anyone who was treated unfairly.',
+  fact:'Lancelot was the father of Sir Galahad.',snd:'sword'},
+ {id:'gawain',name:'Sir Gawain',short:'Gawain',img:'assets/k-gawain.jpg',pos:'50% 25%',virtue:'Courtesy',color:'#2f7d4f',
+  story:'Sir Gawain was King Arthur\u2019s nephew. Once, at the king\u2019s wedding feast, Gawain made a serious mistake and a lady was hurt. He was sorry. From then on he promised to be courteous, to help ladies, and never to refuse mercy to anyone who asked for it.',
+  fact:'Gawain was the brother of Sir Gareth.',snd:'sword'},
+ {id:'galahad',name:'Sir Galahad',short:'Galahad',img:'assets/k-galahad.jpg',pos:'50% 25%',virtue:'A pure and good heart',color:'#c9a24a',
+  story:'Sir Galahad was Lancelot\u2019s son. He was gentle, honest and brave. On the day he came to Camelot, he sat in the Siege Perilous, the empty seat that no other knight dared to sit in, and he was not harmed. The legends say he was the knight who found the Holy Grail.',
+  fact:'Holy Grail stories tell of knights searching for a holy cup.',snd:'glow'},
+ {id:'percival',name:'Sir Percival',short:'Percival',img:'assets/k-percival.jpg',pos:'50% 30%',virtue:'A humble heart',color:'#7a4fa3',
+  story:'Percival grew up in the wild forest with his mother, far away from castles. One day he saw knights riding through the trees in shining armor, and he thought they must be angels! He went to Arthur\u2019s court and became a knight. He was one of the knights who went looking for the Holy Grail.',
+  fact:'Percival\u2019s father was King Pellinore.',snd:'harp'},
+ {id:'siege',name:'The Siege Perilous',short:'Siege Perilous',img:null,virtue:'The seat kept for one special knight',color:'#e8b84a',seat:true,
+  story:'\u201cSiege\u201d is an old word for a seat. Merlin said that one seat at the Round Table must stay empty. Only one knight in all the world could sit there safely, the knight who would find the Holy Grail. At last young Sir Galahad came, and the empty seat was his.',
+  fact:'Tap \u201cThe Siege Perilous\u201d on the home screen to hear the whole story.',snd:'glow'},
+ {id:'gareth',name:'Sir Gareth',short:'Gareth',img:'assets/k-gareth.jpg',pos:'50% 22%',virtue:'Patience and humility',color:'#c8642a',
+  story:'Gareth came to Arthur\u2019s court without telling anyone his name. He only asked for food and drink for a year. Sir Kay laughed at him, called him Beaumains, which means \u201cFair Hands,\u201d and sent him to work in the kitchen. Gareth worked patiently and never boasted. A year later he set out to rescue a lady, and everyone learned that he was a noble knight, and Gawain\u2019s own brother.',
+  fact:'\u201cBeaumains\u201d is French for \u201cfair hands.\u201d',snd:'wood'},
+ {id:'bedivere',name:'Sir Bedivere',short:'Bedivere',img:'assets/k-bedivere.jpg',pos:'50% 35%',virtue:'Loyalty',color:'#3b6e8f',
+  story:'Sir Bedivere was one of Arthur\u2019s first knights, and he stayed loyal to the very end. After Arthur\u2019s last battle, the wounded king asked Bedivere to throw Excalibur back into the lake. At last Bedivere did, and a hand rose from the water and caught the sword. Bedivere was the last knight to see King Arthur.',
+  fact:'Bedivere\u2019s brother was Sir Lucan.',snd:'harp'},
+ {id:'kay',name:'Sir Kay',short:'Kay',img:'assets/k-kay.jpg',pos:'50% 28%',virtue:'Faithful service',color:'#8a5a2b',
+  story:'Sir Kay grew up with Arthur, because Arthur was raised in Kay\u2019s family. When Arthur became king, Kay\u2019s father asked that Kay be made the king\u2019s seneschal, the steward who ran the castle and looked after feasts and guests. Kay could be sharp with his words, but he served Arthur faithfully.',
+  fact:'A seneschal was the steward in charge of a castle.',snd:'wood'},
+ {id:'tristram',name:'Sir Tristram',short:'Tristram',img:'assets/k-tristram.jpg',pos:'50% 25%',virtue:'Courage',color:'#a33b5a',
+  story:'Sir Tristram of Lyonesse learned to play the harp, and to hunt and hawk, when he was young. When a knight from Ireland came to demand tribute from Cornwall, young Tristram bravely offered to fight him, and he won. He became one of the most famous knights of the Round Table.',
+  fact:'Some stories spell his name Tristan.',snd:'harp'}
+];
+const KNIGHT_ORDER=KNIGHTS.map(k=>k.id);
