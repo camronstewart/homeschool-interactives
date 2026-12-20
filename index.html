@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ee">
 <link rel="icon" href="data:,">
-<title>Homeschool Interactives</title>
+<title>Stewart Homeschooling Resources</title>
 <style>
 :root{
   --paper:#faf6ee; --paper2:#f3ecdf; --card:#fffdf8; --ink:#23201c; --muted:#6d645a;
@@ -171,9 +171,8 @@ footer a{color:inherit}
 </head>
 <body>
 <header class="mast wrap">
-  <p class="eyebrow">The Well-Educated Heart</p>
-  <h1>Homeschool Interactives</h1>
-  <p class="sub">Tap a picture to begin.</p>
+  <h1>Stewart Homeschooling Resources</h1>
+  <p class="sub">Tap a picture to begin. Monthly shelves follow the Well-Educated Heart 12-month rotation.</p>
 </header>
 
 <div class="wrap">
@@ -205,7 +204,7 @@ footer a{color:inherit}
 <main class="wrap" id="shelves"></main>
 
 <section class="year wrap" id="year">
-  <h2>The Well-Educated Heart year</h2>
+  <h2>12-Month Rotation</h2>
   <p class="note" id="yearNote"></p>
   <div class="months" id="months"></div>
 </section>
@@ -347,7 +346,7 @@ function renderPills(){
   FILTERS.push({id:"this", text:"This Month", n: appsFor(NOW.weh).length || null});
   FILTERS.push({id:"anytime", text:"Anytime", n: anytime().length});
   shelfMonths.forEach(w => FILTERS.push({id:"m" + w, text: shortLabel(w), n: appsFor(w).length}));
-  FILTERS.push({id:"year", text:"WEH Year", n:null});
+  FILTERS.push({id:"year", text:"Year Overview", n:null});
   $("#pills").innerHTML = FILTERS.map(f =>
     '<button type="button" class="pill' + (f.id === "year" ? " sep" : "") + '" data-filter="' + f.id + '" aria-pressed="false">' +
     esc(f.text) + (f.n != null ? '<span class="n">' + f.n + '</span>' : '') + '</button>').join("");
@@ -399,7 +398,14 @@ function applyFilter(f, scroll){
     }
   }
   const act = document.querySelector('#pills .pill[aria-pressed="true"]');
-  if (act && act.scrollIntoView) act.scrollIntoView({block:"nearest", inline:"nearest"});
+  // Scroll only the pill strip sideways (never the page) so the active pill is visible on phones.
+  if (act) {
+    const bar = $("#pills");
+    if (bar.scrollWidth > bar.clientWidth) {
+      const left = act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2;
+      bar.scrollTo({left: Math.max(0, left), behavior: "smooth"});
+    }
+  }
   const hash = f === "all" ? "" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : "month-" + f.slice(1));
   history.replaceState(null, "", location.pathname + location.search + hash);
 }
