@@ -348,3 +348,93 @@ function renderPills(){
   shelfMonths.forEach(w => FILTERS.push({id:"m" + w, text: shortLabel(w), n: appsFor(w).length}));
   FILTERS.push({id:"year", text:"Year Overview", n:null});
   $("#pills").innerHTML = FILTERS.map(f =>
+    '<button type="button" class="pill' + (f.id === "year" ? " sep" : "") + '" data-filter="' + f.id + '" aria-pressed="false">' +
+    esc(f.text) + (f.n != null ? '<span class="n">' + f.n + '</span>' : '') + '</button>').join("");
+}
+
+function renderYear(){
+  const order = [1,2,3,4,5,6,7,8,9,10,11,12];
+  $("#yearNote").textContent = "Months follow the rotation from September. Months without apps yet are shown quietly here.";
+  $("#months").innerHTML = order.map(w => {
+    const m = monthInfo(w), n = appsFor(w).length, now = w === NOW.weh;
+    const txt = '<b>' + (n ? '<span class="dot" style="background:' + accent(w) + '"></span>' : '') + 'Month ' + w + '</b>' +
+      '<span class="mn">' + m.name + '</span><small>' + (n ? n + (n === 1 ? ' app' : ' apps') : 'No apps yet') + (now ? ' · this month' : '') + '</small>';
+    const cls = 'mo' + (now ? ' now' : '');
+    return n ? '<button type="button" class="' + cls + '" data-filter="m' + w + '">' + txt + '</button>' : '<div class="' + cls + '">' + txt + '</div>';
+  }).join("");
+}
+
+/* Filtering */
+let current = "all";
+function applyFilter(f, scroll){
+  if (f === "this") f = appsFor(NOW.weh).length ? "m" + NOW.weh : "this-empty";
+  if (f === "year"){
+    applyFilter("all", false);
+    $("#year").scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+  current = f;
+  const shelves = [...document.querySelectorAll(".shelf")];
+  shelves.forEach(s => {
+    let show = true;
+    if (f === "anytime") show = s.id === "anytime";
+    else if (/^m\d+$/.test(f)) show = s.id === "month-" + f.slice(1);
+    else if (f === "this-empty") show = false;
+    s.hidden = !show;
+  });
+  $("#highlights").hidden = f !== "all";
+  document.querySelectorAll("#pills .pill").forEach(p => {
+    const id = p.dataset.filter;
+    const on = id === f || (id === "this" && f === "m" + NOW.weh && current === f && pressedThis) || (id === "all" && f === "all");
+    p.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if (scroll){
+    if (f === "all") window.scrollTo({top:0, behavior:"smooth"});
+    else {
+      // Put the filtered shelf heading just below the sticky pill bar.
+      const first = [...document.querySelectorAll(".shelf")].find(x => !x.hidden) || $(".navbar");
+      const y = first.getBoundingClientRect().top + window.scrollY - $(".navbar").offsetHeight - 10;
+      window.scrollTo({top: Math.max(0, y), behavior:"smooth"});
+    }
+  }
+  const act = document.querySelector('#pills .pill[aria-pressed="true"]');
+  // Scroll only the pill strip sideways (never the page) so the active pill is visible on phones.
+  if (act) {
+    const bar = $("#pills");
+    if (bar.scrollWidth > bar.clientWidth) {
+      const left = act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2;
+      bar.scrollTo({left: Math.max(0, left), behavior: "smooth"});
+    }
+  }
+  const hash = f === "all" ? "" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : "month-" + f.slice(1));
+  history.replaceState(null, "", location.pathname + location.search + hash);
+}
+let pressedThis = false;
+
+function fromHash(){
+  const h = location.hash.replace("#", "");
+  pressedThis = false;
+  if (h === "this-month"){ pressedThis = true; return "this"; }
+  if (h === "anytime") return "anytime";
+  const m = h.match(/^month-(\d+)$/);
+  if (m && shelfMonths.includes(+m[1])) return "m" + m[1];
+  return "all";
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-filter]");
+  if (!t) return;
+  if (t.tagName === "A") e.preventDefault();
+  pressedThis = t.dataset.filter === "this" || t.id === "tmJump" && t.dataset.filter === "m" + NOW.weh;
+  applyFilter(t.dataset.filter, true);
+});
+window.addEventListener("hashchange", () => applyFilter(fromHash(), false));
+
+renderHighlights();
+renderShelves();
+renderPills();
+renderYear();
+applyFilter(fromHash(), false);
+</script>
+</body>
+</html>
