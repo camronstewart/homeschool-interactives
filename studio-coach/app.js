@@ -21,37 +21,37 @@ const AGES={
   {k:'shadow',t:'Light & Shadow'}]}
 };
 const SUBJ={
- owl:{name:'Barn Owl',img:'assets/owl.jpg',ar:'865 / 1300',
+ owl:{name:'Barn Owl',img:'assets/owl.jpg',ar:'865 / 1300',ar2:'0.6654',
   warm:['Look at the owl. Follow the edge of her heart-shaped face with your eyes.','Now look at her whole body. Is it tall or wide? Which way does it tilt?','Find where the light is brightest, and where the wing is darkest.'],
   cues:{
-   look:{luke:'Look at the owl. She has a big round face and a long body. Look before you draw!',
-         ian:'Look first! Find the heart-shaped face, and follow the wing all the way down to the tail.',
-         eliza:'Look closely before you draw. Notice the outline of her body, how big the head is compared with the body, and where the light comes from.'},
-   shapes:{luke:'Draw a big circle for her head, and a long, tilted oval for her body. Draw whisper-light!',
-           ian:'Start with a circle for the head and a long, tilted oval for the body. Keep your pencil whisper-light.',
-           eliza:'Block in a circle for the head and a long, tilted oval for the body. Check the tilt of the body, and draw whisper-light.'},
-   construction:{ian:'Join the head to the body with light lines. Her head is about one head tall, and her body is about two heads tall.',
-                 eliza:'Add light construction lines: the center line down her face, the line across her eyes, and the tilt of her body. Her head is about one head tall, and her body about two heads.'},
-   contour:{luke:'Now trace around the outside of the owl, slowly, like your pencil is a little snail.',
-            ian:'Slowly draw the outline. Then add her two round eyes and her little pointed beak.',
-            eliza:'Draw the contour slowly, letting your eye follow the edge. Then add the heart-shaped face, the two eyes, and the beak.'},
-   shadow:{eliza:'The light comes from the upper left, so her pale front stays light. The wing on the right is the shadow side. Shade it with gentle lines that follow the feathers.'}
+   look:{luke:'Look at the owl! Find her round face, then follow her long body as it leans down to the right, all the way to the branch.',
+         ian:'Look before you draw. Find the point of her heart-shaped face, and follow the dark wing on her right side down to the tip of her tail.',
+         eliza:'Observe before you draw: the tilt of her body from the shoulder down to the tail tip, how the head compares with the body, and where the light comes from. The pale breast on the left is brightest; the wing on the right is darkest.'},
+   shapes:{luke:'Draw a big circle for her round face. Then draw one long egg for her body, leaning down to the right like she is. Whisper-light!',
+           ian:'Start with a circle that fits her round face, from the top of her head down to her chin. Then add one long oval for her body, tilted the same way she leans, down to the right. Keep your pencil whisper-light.',
+           eliza:'With whisper-light ghost lines, block in a circle for the head and one long oval for the body. First find the line of action: it runs from the top of her shoulder down to the tail tip, leaning to the right, so tilt the body oval to match it. Check that the head circle is about half as tall as the body.'},
+   construction:{ian:'Join the shapes with light lines. Draw the center line down the middle of her face, through her beak, and the line across her eyes. Notice her head is about one head tall, and from her chin down to her feet is about two heads.',
+                 eliza:'Add light construction lines: the center line down her face, which leans slightly with her head, and the line across both eyes. Check proportions: her head, from crown to chin, is about one head tall, and from her chin down to her feet is about two heads. Drop a plumb line from her eye: it falls near her foot on the branch.'},
+   contour:{luke:'Now slowly draw around the outside of the owl, like your pencil is a little snail. Go over her round head, down her tummy, and around to her tail.',
+            ian:'Slowly draw the outline: around her head, down her pale breast on the left, and along the wing on the right to her tail. Then add her two round eyes and her little pointed beak.',
+            eliza:'Draw the contour slowly, letting your eye travel along the edge: the crown, the pale breast on the left, and the wing on the right down to the tail tip. Then draw the heart-shaped facial disc, noting how its point leads down to the beak, and place the two eyes on the eye line.'},
+   shadow:{eliza:'The light comes from the upper left, so her pale breast stays light, with only a soft shadow under her chin. The wing on her right is the shadow side: shade it with light parallel hatching that follows the slant of the feathers, and leave the bright breast as clean white paper.'}
   }},
- fox:{name:'Red Fox',img:'assets/fox.jpg',ar:'1330 / 998',
+ fox:{name:'Red Fox',img:'assets/fox.jpg',ar:'1330 / 998',ar2:'1.3327',
   warm:['Look at the fox. Follow the curve of his back with your eyes, from his tail to his ears.','Look at his face. How big is his head compared with his body?','Find the darkest places: his legs, and the underside of his tail.'],
   cues:{
-   look:{luke:'Look at the fox. He has a big bushy tail, a long body, and a round face with pointy ears!',
-         ian:'Look first! Follow his bushy tail, along his back, and up to his pointy ears.',
-         eliza:'Look closely before you draw. Notice his outline, how long his tail is compared with his body, and where the light comes from.'},
-   shapes:{luke:'Draw a long oval for his body, a circle for his head, and a long oval for his tail. Whisper-light!',
-           ian:'Start with a long oval for the body, a circle for the head, and a long tilted oval for the tail. Add triangles for the ears. Draw whisper-light.',
-           eliza:'Block in a long oval for the body, a circle for the head, a long tilted oval for the tail, triangles for the ears, and slim ovals for the legs. Keep your lines whisper-light.'},
-   construction:{ian:'Join the shapes with light lines. Look along his back, and down his tail. His tail is almost as long as his body!',
-                 eliza:'Add light construction lines along his back and down his tail, and a center line on his face. Compare lengths: his tail is almost as long as his body.'},
-   contour:{luke:'Now trace around the outside of the fox, slowly, like your pencil is a little snail.',
-            ian:'Slowly draw the outline, around the ears, the fluffy chest and the legs. Then add his eyes and black nose.',
-            eliza:'Draw the contour slowly. Follow the ears, the fluffy white chest, the legs and the bushy tail, then place the eyes and the nose.'},
-   shadow:{eliza:'The light comes from the upper left. The shadow side is underneath: under his belly, on his legs, and under his tail. Hatch those places gently.'}
+   look:{luke:'Look at the fox! Find his big bushy tail. It starts low on the left and slants up to his back. Then find his round face and pointy ears!',
+         ian:'Look first! Follow his bushy tail from its tip in the snow up to his back, then along his back to his pointy ears. Notice his black legs and paws standing in the snow.',
+         eliza:'Observe before you draw: the slant of the tail from lower left up to the rump, the long oval of the body, and how the legs drop straight down. Compare the tail length, measured along the tail, with the body, and notice where the light comes from.'},
+   shapes:{luke:'Draw a big egg for his body and a circle for his head. Then draw a long oval for his tail that slants up from the snow to his back, like a slide going up! Whisper-light!',
+           ian:'Start with a long oval for the body and a circle for the head. Draw the tail as a long oval that slants up from its tip in the snow to where it joins his back. Add a triangle for each ear, and check where the ears sit on top of the head circle. Then add slim ovals for the legs, and notice how the front legs line up straight under the chest. Whisper-light!',
+           eliza:'With whisper-light ghost lines, block in a long oval for the body and a circle for the head. Draw the tail as a long oval slanting up from lower left to upper right, from its tip to the rump. Add triangles for the ears and slim ovals for the legs. Check proportions: drop a plumb line from the eye, and it falls just beside the front legs; compare the tail, measured along its slant, with the body, and it is almost as long.'},
+   construction:{ian:'Join the shapes with light lines. Follow the curve of his back from his tail to his neck, and the line down the middle of his tail. Draw the center line down his face, between his eyes and through his nose. Measured along its slant, his tail is almost as long as his body!',
+                 eliza:'Add light construction lines: the curve of the spine along his back, the axis down the middle of the tail, and the center line down his face through the nose, with the eye line across it. The plumb line drops from his chest straight down to the front legs. Compare lengths: measured along the tail, it is almost as long as the body, even though it looks shorter across.'},
+   contour:{luke:'Now slowly draw around the outside of the fox, like your pencil is a little snail. Go around his pointy ears, his fluffy chest, his legs, and his big tail.',
+            ian:'Slowly draw the outline: around the ears, down the cheek, around the fluffy white chest, and down each leg to the paw. Then follow the bushy tail, and add his eyes and black nose.',
+            eliza:'Draw the contour slowly, following every change of direction: the ear tips, the cheek, the fluffy white chest, and each leg down to the paw. Show overlapping contours where forms meet: the tail passes behind the hind leg, and the chest fur overlaps the tops of the front legs. Then place the eyes and the nose.'},
+   shadow:{eliza:'The light comes from the upper left, so the top of his back and the tail are lit. The shadow side is underneath: under his belly, on his dark legs, and along the underside of his tail. Shade those places with light parallel hatching, keep the bright back and the white chest as clean paper, and notice the soft shadow the fox casts on the snow below him.'}
   }}
 };
 const CREDITS=[
