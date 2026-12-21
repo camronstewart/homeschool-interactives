@@ -215,6 +215,58 @@ footer a{color:inherit}
 }
 @media (max-width:340px){ .pgrid{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){.pthumb img{transition:none}}
+
+/* Videos */
+.vblock{margin-top:18px}
+.grid[hidden] + .vblock,.pblock[hidden] + .vblock{margin-top:0}
+.vblock[hidden]{display:none}
+.vsub .vn{font-weight:700;letter-spacing:.04em;text-transform:none;opacity:.7}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vcard{display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.vcard:hover,.vcard:focus-visible{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 10px 22px rgba(70,50,20,.10)}
+.vcard:focus-visible,.vclose:focus-visible,.vmodal .pbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vcard .pic{position:relative;display:block;aspect-ratio:16/9;background:#2a2622;border-bottom:1px solid var(--line)}
+.vcard .pic img{width:100%;height:100%;object-fit:cover}
+.vflag{position:absolute;z-index:2;top:9px;left:9px;font:800 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(35,32,28,.82);padding:3px 8px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.18);pointer-events:none}
+.vdur{position:absolute;z-index:2;right:9px;bottom:9px;font:700 11.5px var(--sans);color:#fff;background:rgba(35,32,28,.82);padding:2px 7px;border-radius:6px;pointer-events:none}
+.vplay{position:absolute;z-index:2;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,253,248,.92);box-shadow:0 3px 12px rgba(0,0,0,.28);display:grid;place-items:center;pointer-events:none;transition:transform .15s ease}
+.vplay::after{content:"";display:block;width:0;height:0;margin-left:4px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #23201c}
+.vcard:hover .vplay{transform:scale(1.07)}
+.vcard .txt{display:block;padding:12px 14px 14px}
+.vcard h3{margin:0;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.15}
+.vcard p{margin:4px 0 0;color:#4d463e;font-size:14px;line-height:1.35}
+.vcard .strand{display:inline-block;margin-top:9px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.chip .vmini{display:block;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8a3b32}
+button.chip{font:inherit;color:inherit;cursor:pointer;text-align:left}
+/* Video modal player */
+.vmodal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(20,16,12,.78)}
+.vmodal[hidden]{display:none}
+.vbox{width:min(1040px,100%);max-height:100%;display:flex;flex-direction:column;background:#1d1a17;color:#faf6ee;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.vhead{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px}
+.vhead h2{margin:0;flex:1;min-width:0;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2}
+.vhead .vd{font:600 13px var(--sans);color:#cfc3ad;white-space:nowrap}
+.vclose{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #4a433b;background:#2a2622;color:#faf6ee;font-size:20px;line-height:1;cursor:pointer}
+.vclose:hover{border-color:#faf6ee}
+.vbox video{display:block;width:100%;height:auto;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);aspect-ratio:16/9;background:#000;object-fit:contain}
+.vfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px 12px}
+.vfoot p{margin:0;flex:1 1 200px;min-width:0;font-size:13.5px;color:#d9cfbf}
+.vmodal .pbtn{background:#2a2622;border-color:#4a433b;color:#faf6ee}
+.vmodal .pbtn.open{background:#faf6ee;border-color:#faf6ee;color:#23201c;flex:none}
+body.vlock{overflow:hidden}
+@media (max-width:900px){ .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){
+  .vgrid{gap:10px}
+  .vcard{border-radius:14px}
+  .vcard .txt{padding:10px 10px 11px}
+  .vcard h3{font-size:17px}
+  .vcard p{font-size:12.5px}
+  .vplay{width:42px;height:42px;margin:-21px 0 0 -21px}
+  .vplay::after{border-width:8px 0 8px 14px;margin-left:3px}
+  .vhead h2{font-size:17px}
+  .vbox{border-radius:14px}
+}
+@media (max-height:480px) and (orientation:landscape){ .vbox video{max-height:calc(100dvh - 120px)} .vfoot{padding:6px 12px 8px} }
+@media (prefers-reduced-motion:reduce){.vcard,.vplay{transition:none}}
 </style>
 </head>
 <body>
@@ -265,6 +317,22 @@ footer a{color:inherit}
 <footer class="wrap">
   <p style="margin:0">November and December apps: photos are public domain or Creative Commons; each app lists its credits under "Photo credits". Utah Valley: USGS 3DEP (public domain), Sentinel-2 cloudless by EOX (CC BY-NC-SA 4.0). 3D scans CC BY 4.0 — see <a href="windmill/">Credits</a> in each page and the README.</p>
 </footer>
+
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+  <div class="vbox">
+    <div class="vhead">
+      <h2 id="vmTitle"></h2>
+      <span class="vd" id="vmDur"></span>
+      <button type="button" class="vclose" id="vmClose" aria-label="Close video">✕</button>
+    </div>
+    <video id="vmVideo" controls playsinline webkit-playsinline preload="metadata"></video>
+    <div class="vfoot">
+      <p id="vmSummary"></p>
+      <a class="pbtn open" id="vmOpen" href="#" target="_blank" rel="noopener">Open MP4</a>
+      <a class="pbtn" id="vmDl" href="#" download>Download</a>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ------------------------------------------------------------------
@@ -356,6 +424,18 @@ const PRINTABLES = [
   {slug:"american-heritage-packet", title:"Our American Heritage: Colonial Ancestors", summary:"Grandpa William Bradford, the Mayflower and our colonial ancestors, with stories, coloring pages and family lines.", wehMonth:2, kids:["family"], pages:37, tag:"Family History · October"}
 ];
 
+/* ------------------------------------------------------------------
+   VIDEOS — web MP4s live in videos/, poster frames in videos/thumbs/.
+   wehMonth: shelf the video sits in, same as apps (1–12 = Well-Educated Heart
+   month, null = Anytime). Each video renders inside that shelf.
+------------------------------------------------------------------- */
+const VIDEOS = [
+  {slug:"salt-lake-temple-timelapse", title:"Salt Lake Temple, 1853–1893", summary:"Watch forty years of building pass by as the Salt Lake Temple rises from its first foundation stones to its dedication.", wehMonth:null, duration:"1:48", tag:"Utah History · Anytime"},
+  {slug:"how-rainbows-work", title:"How Do Rainbows Work?", summary:"Follow sunlight into a raindrop to see how light bends, bounces and spreads into the colors of a rainbow.", wehMonth:null, duration:"1:26", tag:"Science · Anytime"},
+  {slug:"why-do-football-players-wear-eye-black", title:"How Does Eye Black Work?", summary:"Find out why football players wear black stripes under their eyes, and try a simple light experiment at home.", wehMonth:null, duration:"1:29", tag:"Science · Anytime"},
+  {slug:"why-is-the-ocean-salty", title:"Why Is the Ocean Salty?", summary:"Follow rain, rivers and rocks to discover where the salt in the ocean comes from.", wehMonth:2, duration:"1:28", tag:"Ocean & Ships · October"}
+];
+
 /* ------------------------------------------------------------------ */
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -375,7 +455,9 @@ function calendarMonth(){
 const NOW = WEH[calendarMonth()];
 const printsFor = w => PRINTABLES.filter(p => p.wehMonth === w);
 const printsAnytime = () => PRINTABLES.filter(p => p.wehMonth == null);
-const monthsWithApps = [...new Set(APPS.concat(PRINTABLES).filter(a => a.wehMonth != null).map(a => a.wehMonth))];
+const vidsFor = w => VIDEOS.filter(v => v.wehMonth === w);
+const vidsAnytime = () => VIDEOS.filter(v => v.wehMonth == null);
+const monthsWithApps = [...new Set(APPS.concat(PRINTABLES, VIDEOS).filter(a => a.wehMonth != null).map(a => a.wehMonth))];
 // Order shelves by the WEH year starting in September: 1,2,3,...12
 const shelfMonths = monthsWithApps.sort((a,b) => b - a); // newest WEH month first
 
@@ -388,20 +470,31 @@ function card(a){
     '<span class="strand">' + esc(a.strand) + '</span></span></a>';
 }
 
-function countText(na, np){
+function countText(na, np, nv){
   const parts = [];
   if (na) parts.push(na + (na === 1 ? ' app' : ' apps'));
+  if (nv) parts.push(nv + (nv === 1 ? ' video' : ' videos'));
   if (np) parts.push(np + (np === 1 ? ' printable' : ' printables'));
   return parts.join(' · ') || '0 apps';
 }
 
-function shelf(id, title, themes, list, prints, acc, isNow){
-  return '<section class="shelf" id="' + id + '" style="--accent:' + acc + '" data-apps="' + list.length + '" data-prints="' + prints.length + '">' +
+function vcard(v){
+  return '<button type="button" class="vcard" data-video="' + v.slug + '" aria-label="Play ' + esc(v.title) + ' (' + v.duration + ')">' +
+    '<span class="pic"><img src="videos/thumbs/' + v.slug + '.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">' +
+    '<span class="vflag">🎬 Video · ' + v.duration + '</span><span class="vplay" aria-hidden="true"></span></span>' +
+    '<span class="txt"><h3>' + esc(v.title) + '</h3><p>' + esc(v.summary) + '</p>' +
+    '<span class="strand">' + esc(v.tag) + '</span></span></button>';
+}
+
+function shelf(id, title, themes, list, prints, vids, acc, isNow){
+  return '<section class="shelf" id="' + id + '" style="--accent:' + acc + '" data-apps="' + list.length + '" data-prints="' + prints.length + '" data-vids="' + vids.length + '">' +
     '<div class="shelf-head"><span class="bar" aria-hidden="true"></span><h2>' + esc(title) + '</h2>' +
     (isNow ? '<span class="badge-now">This month</span>' : '') +
-    '<span class="count" data-count>' + countText(list.length, prints.length) + '</span>' +
+    '<span class="count" data-count>' + countText(list.length, prints.length, vids.length) + '</span>' +
     '<p class="themes">' + esc(themes) + '</p></div>' +
     (list.length ? '<div class="grid">' + list.map(card).join("") + '</div>' : '') +
+    (vids.length ? '<div class="vblock"><p class="psub vsub"><span aria-hidden="true">🎬</span> Videos <span class="vn">· ' + vids.length + '</span></p>' +
+      '<div class="vgrid">' + vids.map(vcard).join("") + '</div></div>' : '') +
     (prints.length ? '<div class="pblock"><p class="psub"><span aria-hidden="true">🖨️</span> Printables &amp; Worksheets</p>' +
       '<div class="pgrid">' + prints.map(pcard).join("") + '</div></div>' : '') +
     '</section>';
@@ -421,13 +514,16 @@ function renderHighlights(){
   $("#tmThemes").textContent = NOW.themes;
   const list = appsFor(NOW.weh);
   const plist = printsFor(NOW.weh);
+  const vlist = vidsFor(NOW.weh);
   const jump = $("#tmJump");
-  if (list.length || plist.length){
+  if (list.length || plist.length || vlist.length){
     $("#tmGrid").innerHTML = list.map(a =>
       '<a class="chip" href="' + a.slug + '" title="' + esc(a.title) + '"><img src="' + a.img + '" alt="" decoding="async"><span>' + esc(a.title) + '</span></a>').join("") +
       plist.map(p =>
-      '<a class="chip pchipcard" href="printables/' + p.slug + '.pdf" target="_blank" rel="noopener" title="' + esc(p.title) + ' (printable PDF)"><img src="printables/thumbs/' + p.slug + '.jpg" alt="" decoding="async" loading="lazy"><span><small class="pmini">Printable</small>' + esc(p.title) + '</span></a>').join("");
-    jump.textContent = "See all " + (list.length + plist.length) + " ↓";
+      '<a class="chip pchipcard" href="printables/' + p.slug + '.pdf" target="_blank" rel="noopener" title="' + esc(p.title) + ' (printable PDF)"><img src="printables/thumbs/' + p.slug + '.jpg" alt="" decoding="async" loading="lazy"><span><small class="pmini">Printable</small>' + esc(p.title) + '</span></a>').join("") +
+      vlist.map(v =>
+      '<button type="button" class="chip vchipcard" data-video="' + v.slug + '" title="' + esc(v.title) + ' (video)"><img src="videos/thumbs/' + v.slug + '.jpg" alt="" decoding="async" loading="lazy"><span><small class="vmini">Video · ' + v.duration + '</small>' + esc(v.title) + '</span></button>').join("");
+    jump.textContent = "See all " + (list.length + plist.length + vlist.length) + " ↓";
     jump.dataset.filter = "m" + NOW.weh;
   } else {
     $("#tmGrid").hidden = true;
@@ -440,10 +536,10 @@ function renderHighlights(){
 }
 
 function renderShelves(){
-  let html = shelf("anytime", "Anytime", "Skill studios and our home in Utah, good in any month", anytime(), printsAnytime(), accent(null), false);
+  let html = shelf("anytime", "Anytime", "Skill studios and our home in Utah, good in any month", anytime(), printsAnytime(), vidsAnytime(), accent(null), false);
   shelfMonths.forEach(w => {
     const m = monthInfo(w);
-    html += shelf("month-" + w, label(w), m.themes, appsFor(w), printsFor(w), accent(w), w === NOW.weh);
+    html += shelf("month-" + w, label(w), m.themes, appsFor(w), printsFor(w), vidsFor(w), accent(w), w === NOW.weh);
   });
   $("#shelves").innerHTML = html;
 }
@@ -451,11 +547,12 @@ function renderShelves(){
 const FILTERS = [];
 function renderPills(){
   FILTERS.length = 0;
-  FILTERS.push({id:"all", text:"All", n:APPS.length + PRINTABLES.length});
-  FILTERS.push({id:"this", text:"This Month", n: (appsFor(NOW.weh).length + printsFor(NOW.weh).length) || null});
-  FILTERS.push({id:"anytime", text:"Anytime", n: anytime().length + printsAnytime().length});
-  shelfMonths.forEach(w => FILTERS.push({id:"m" + w, text: shortLabel(w), n: appsFor(w).length + printsFor(w).length}));
+  FILTERS.push({id:"all", text:"All", n:APPS.length + PRINTABLES.length + VIDEOS.length});
+  FILTERS.push({id:"this", text:"This Month", n: (appsFor(NOW.weh).length + printsFor(NOW.weh).length + vidsFor(NOW.weh).length) || null});
+  FILTERS.push({id:"anytime", text:"Anytime", n: anytime().length + printsAnytime().length + vidsAnytime().length});
+  shelfMonths.forEach(w => FILTERS.push({id:"m" + w, text: shortLabel(w), n: appsFor(w).length + printsFor(w).length + vidsFor(w).length}));
   FILTERS.push({id:"printables", text:"Printables", n:PRINTABLES.length});
+  FILTERS.push({id:"videos", text:"Videos", n:VIDEOS.length});
   FILTERS.push({id:"year", text:"Year Overview", n:null});
   $("#pills").innerHTML = FILTERS.map(f =>
     '<button type="button" class="pill' + (f.id === "year" ? " sep" : "") + '" data-filter="' + f.id + '" aria-pressed="false">' +
@@ -466,9 +563,9 @@ function renderYear(){
   const order = [1,2,3,4,5,6,7,8,9,10,11,12];
   $("#yearNote").textContent = "Months follow the rotation from September. Months without apps yet are shown quietly here.";
   $("#months").innerHTML = order.map(w => {
-    const m = monthInfo(w), na = appsFor(w).length, np = printsFor(w).length, n = na + np, now = w === NOW.weh;
+    const m = monthInfo(w), na = appsFor(w).length, np = printsFor(w).length, nv = vidsFor(w).length, n = na + np + nv, now = w === NOW.weh;
     const txt = '<b>' + (n ? '<span class="dot" style="background:' + accent(w) + '"></span>' : '') + 'Month ' + w + '</b>' +
-      '<span class="mn">' + m.name + '</span><small>' + (n ? countText(na, np) : 'No apps yet') + (now ? ' · this month' : '') + '</small>';
+      '<span class="mn">' + m.name + '</span><small>' + (n ? countText(na, np, nv) : 'No apps yet') + (now ? ' · this month' : '') + '</small>';
     const cls = 'mo' + (now ? ' now' : '');
     return n ? '<button type="button" class="' + cls + '" data-filter="m' + w + '">' + txt + '</button>' : '<div class="' + cls + '">' + txt + '</div>';
   }).join("");
@@ -515,13 +612,14 @@ $("#pchips").addEventListener("click", e => {
 function refreshShelves(){
   const f = current;
   const onlyP = f === "printables";
+  const onlyV = f === "videos";
   document.querySelectorAll("#shelves .shelf").forEach(s => {
     let show = true;
     if (f === "anytime") show = s.id === "anytime";
     else if (/^m\d+$/.test(f)) show = s.id === "month-" + f.slice(1);
     else if (f === "this-empty") show = false;
     const grid = s.querySelector(".grid");
-    if (grid) grid.hidden = onlyP;
+    if (grid) grid.hidden = onlyP || onlyV;
     let shownP = 0;
     s.querySelectorAll(".pcard").forEach(c => {
       const ok = !onlyP || kidFilter === "all" || c.dataset.kids.split(" ").includes(kidFilter);
@@ -529,22 +627,26 @@ function refreshShelves(){
       if (ok) shownP++;
     });
     const pb = s.querySelector(".pblock");
-    if (pb) pb.hidden = shownP === 0;
-    const sub = s.querySelector(".psub");
-    if (sub) sub.hidden = onlyP; // shelf heading already names the month
+    if (pb) pb.hidden = shownP === 0 || onlyV;
+    s.querySelectorAll(".psub:not(.vsub)").forEach(sub => { sub.hidden = onlyP; }); // shelf heading already names the month
+    const vb = s.querySelector(".vblock");
+    const nv = +s.dataset.vids;
+    if (vb) vb.hidden = onlyP || nv === 0;
     if (onlyP && shownP === 0) show = false;
+    if (onlyV && nv === 0) show = false;
     s.hidden = !show;
     const na = +s.dataset.apps, np = +s.dataset.prints;
     s.querySelector("[data-count]").textContent = onlyP
       ? shownP + (shownP === 1 ? " printable" : " printables")
-      : countText(na, np);
+      : onlyV ? nv + (nv === 1 ? " video" : " videos")
+      : countText(na, np, nv);
   });
 }
 
 /* Filtering */
 let current = "all";
 function applyFilter(f, scroll){
-  if (f === "this") f = (appsFor(NOW.weh).length + printsFor(NOW.weh).length) ? "m" + NOW.weh : "this-empty";
+  if (f === "this") f = (appsFor(NOW.weh).length + printsFor(NOW.weh).length + vidsFor(NOW.weh).length) ? "m" + NOW.weh : "this-empty";
   if (f === "year"){
     applyFilter("all", false);
     $("#year").scrollIntoView({behavior:"smooth", block:"start"});
@@ -567,7 +669,7 @@ function applyFilter(f, scroll){
     if (f === "all") window.scrollTo({top:0, behavior:"smooth"});
     else {
       // Put the filtered shelf heading just below the sticky pill bar.
-      const first = (f === "printables" ? $("#pbar") : [...document.querySelectorAll(".shelf")].find(x => !x.hidden)) || $(".navbar");
+      const first = [...document.querySelectorAll(".shelf")].find(x => !x.hidden) || $(".navbar");
       const y = first.getBoundingClientRect().top + window.scrollY - $(".navbar").offsetHeight - 10;
       window.scrollTo({top: Math.max(0, y), behavior:"smooth"});
     }
@@ -581,7 +683,7 @@ function applyFilter(f, scroll){
       bar.scrollTo({left: Math.max(0, left), behavior: "smooth"});
     }
   }
-  const hash = f === "all" ? "" : f === "printables" ? "#printables" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : "month-" + f.slice(1));
+  const hash = f === "all" ? "" : f === "printables" ? "#printables" : f === "videos" ? "#videos" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : "month-" + f.slice(1));
   history.replaceState(null, "", location.pathname + location.search + hash);
 }
 let pressedThis = false;
@@ -592,6 +694,7 @@ function fromHash(){
   if (h === "this-month"){ pressedThis = true; return "this"; }
   if (h === "anytime") return "anytime";
   if (h === "printables") return "printables";
+  if (h === "videos") return "videos";
   const m = h.match(/^month-(\d+)$/);
   if (m && shelfMonths.includes(+m[1])) return "m" + m[1];
   return "all";
@@ -605,6 +708,50 @@ document.addEventListener("click", e => {
   applyFilter(t.dataset.filter, true);
 });
 window.addEventListener("hashchange", () => applyFilter(fromHash(), false));
+
+/* Video modal player */
+const vmodal = $("#vmodal"), vmVideo = $("#vmVideo");
+let vmOpener = null;
+function openVideo(slug, opener){
+  const v = VIDEOS.find(x => x.slug === slug);
+  if (!v) return;
+  const src = "videos/" + v.slug + ".mp4";
+  vmOpener = opener || null;
+  $("#vmTitle").textContent = v.title;
+  $("#vmDur").textContent = v.duration;
+  $("#vmSummary").textContent = v.summary;
+  $("#vmOpen").href = src;
+  $("#vmDl").href = src;
+  $("#vmDl").setAttribute("download", v.slug + ".mp4");
+  vmVideo.poster = "videos/thumbs/" + v.slug + ".jpg";
+  vmVideo.src = src;
+  vmVideo.load();
+  vmodal.hidden = false;
+  document.body.classList.add("vlock");
+  $("#vmClose").focus();
+  const play = vmVideo.play();
+  if (play && play.catch) play.catch(() => {});
+}
+function closeVideo(){
+  if (vmodal.hidden) return;
+  try { vmVideo.pause(); } catch (e) {}
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  try { vmVideo.currentTime = 0; } catch (e) {}
+  vmVideo.removeAttribute("src");
+  vmVideo.load();
+  vmodal.hidden = true;
+  document.body.classList.remove("vlock");
+  if (vmOpener && document.contains(vmOpener)) vmOpener.focus({preventScroll:true});
+  vmOpener = null;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-video]");
+  if (b) { e.preventDefault(); openVideo(b.dataset.video, b); return; }
+  if (e.target === vmodal || e.target.closest("#vmClose")) closeVideo();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !vmodal.hidden) closeVideo();
+});
 
 renderKidChips();
 renderHighlights();
