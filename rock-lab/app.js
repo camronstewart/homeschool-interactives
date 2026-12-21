@@ -253,7 +253,7 @@ function countFound(){$('#foundCount').textContent=`${found.size} of 8 found`}
 $$('.tab').forEach(b=>onTap(b,()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.tab));if(b.dataset.tab==='lab')sizeFx()}));
 
 /* ---------- credits ---------- */onTap(
-$('#creditsBtn'),()=>openModal(`<button class="mx" aria-label="Close">×</button><div class="credits"><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tif)$/i,'')}</b> — ${c.artist}. ${c.license}${c.licurl?` (<a href="${c.licurl}" target="_blank" rel="noopener">license</a>)`:''}. <a href="${c.page}" target="_blank" rel="noopener">Source</a>${c.note?'. '+c.note:''}</li>`).join('')}<li>Sounds are made in the browser. Fonts: Fraunces and Nunito (SIL Open Font License).</li></ul></div>`));
+$('#creditsBtn'),()=>openModal(`<button class="mx" aria-label="Close">×</button><div class="credits"><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tif)$/i,'')}</b> — ${c.artist}. ${c.license}${c.licurl?` (license)`:''}. Source${c.note?'. '+c.note:''}</li>`).join('')}<li>Sounds are made in the browser. Fonts: Fraunces and Nunito (SIL Open Font License).</li></ul></div>`));
 
 buildGuide(); refreshDrawer(); pick('granite');
 window.__ready=true;

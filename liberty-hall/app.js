@@ -415,7 +415,7 @@ function clockPanel(){
 
 /* ---------------- credits ---------------- */
 $('#creditsBtn').addEventListener('click',()=>show(()=>{
-  render(`<div class="credits-list paper"><h2>Pictures &amp; sounds</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpg|jpeg|png|tif)$/i,'')}</b> — ${c.artist}. ${c.license}${c.licurl?` (<a href="${c.licurl}" target="_blank" rel="noopener">license</a>)`:''}. <a href="${c.page}" target="_blank" rel="noopener">Source</a>${c.note?'. '+c.note:''}</li>`).join('')}
+  render(`<div class="credits-list paper"><h2>Pictures &amp; sounds</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpg|jpeg|png|tif)$/i,'')}</b> — ${c.artist}. ${c.license}${c.licurl?` (license)`:''}. Source${c.note?'. '+c.note:''}</li>`).join('')}
   <li>Bell and chime sounds are made in the browser with the Web Audio API. Fonts: IM Fell English (Igino Marini), Nunito, and Homemade Apple, under the SIL Open Font License.</li></ul>
   <p style="font-size:14px">Stories on this page are written for our family homeschool. The words from the Declaration of Independence and the Bible are in the public domain.</p></div>`,'paper')
 }));

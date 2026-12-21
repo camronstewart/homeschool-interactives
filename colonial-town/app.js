@@ -309,7 +309,7 @@ function finale(){SND.chime();setTimeout(SND.chime,400);
   onTap($('.go',card),closeModal);onTap($('.read',card),()=>speak([...$$('.tx p',card)].map(p=>p.textContent).join(' '),$('.read',card)));
   onTap($('.reset',card),()=>{done.clear();LS.set('ct.done',[]);refreshParcels();closeModal()})}
 onTap($('#helpBtn'),intro);
-onTap($('#creditsBtn'),()=>openModal(`<button class="mx" aria-label="Close">×</button><div class="credits"><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tif)$/i,'')}</b> — ${c.artist||'Unknown'}. ${c.license}${c.licurl?` (<a href="${c.licurl}" target="_blank" rel="noopener">license</a>)`:''}. <a href="${c.page}" target="_blank" rel="noopener">Source</a>${c.note?'. '+c.note:''}</li>`).join('')}<li>The village map is drawn in code in the style of 1700s town plans. Liberty Village and the Hale family are made up. Sounds are made in the browser. Fonts: IM Fell (SIL OFL) and Nunito (SIL OFL).</li></ul></div>`));
+onTap($('#creditsBtn'),()=>openModal(`<button class="mx" aria-label="Close">×</button><div class="credits"><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tif)$/i,'')}</b> — ${c.artist||'Unknown'}. ${c.license}${c.licurl?` (license)`:''}. Source${c.note?'. '+c.note:''}</li>`).join('')}<li>The village map is drawn in code in the style of 1700s town plans. Liberty Village and the Hale family are made up. Sounds are made in the browser. Fonts: IM Fell (SIL OFL) and Nunito (SIL OFL).</li></ul></div>`));
 
 drawMap();buildTray();buildNeeds();refreshParcels();
 if(!LS.get('ct.seen',false)){intro();LS.set('ct.seen',true)}

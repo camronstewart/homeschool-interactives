@@ -85,7 +85,7 @@ function go(i){const s=$$('.layer')[i];if(s){J.scrollTo({top:s.offsetTop,behavio
 $$('.layer').forEach((s,i)=>{const n=$('.next .pill',s);if(n)onTap(n,()=>go(n.classList.contains('up')?0:i+1));
   const r=$('.read',s);if(r)onTap(r,()=>{const l=L[i];speak(i===0?$('p',s).textContent:`${l.name}. ${l.text} ${l.utah}${found.has(l.id)?' '+l.find.title+' '+l.find.text:''}`,r)})});
 onTap($('.start'),()=>go(1));
-onTap($('.creditsBtn'),()=>{$('#card').innerHTML=`<button class="mx" aria-label="Close">×</button><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tif)$/i,'')}</b> — ${c.artist||'Unknown'}. ${c.license}${c.licurl?` (<a href="${c.licurl}" target="_blank" rel="noopener">license</a>)`:''}. <a href="${c.page}" target="_blank" rel="noopener">Source</a>${c.note?'. '+c.note:''}</li>`).join('')}<li>Layer textures are drawn in code. Sounds are made in the browser. Depths and temperatures are rounded. Fonts: Fraunces and Nunito (SIL OFL).</li></ul>`;
+onTap($('.creditsBtn'),()=>{$('#card').innerHTML=`<button class="mx" aria-label="Close">×</button><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tif)$/i,'')}</b> — ${c.artist||'Unknown'}. ${c.license}${c.licurl?` (license)`:''}. Source${c.note?'. '+c.note:''}</li>`).join('')}<li>Layer textures are drawn in code. Sounds are made in the browser. Depths and temperatures are rounded. Fonts: Fraunces and Nunito (SIL OFL).</li></ul>`;
   $('#modal').classList.add('open');onTap($('.mx',$('#card')),()=>$('#modal').classList.remove('open'))});
 $('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
 /* scratch spots */

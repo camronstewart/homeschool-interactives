@@ -298,13 +298,13 @@ function updateHotspots(){hsFrame++;const W=innerWidth,H=innerHeight;const br=$(
   el.classList.toggle('near',!!p._lab);el.classList.toggle('occ',!!p._occ)}}
 // ---------------------------------------------------------------- UI: cards, panels, toasts
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2400)}
-function srcHtml(ids){return 'Sources: '+ids.map(i=>`<a href="${SOURCES[i].u}" target="_blank" rel="noopener">${SOURCES[i].t.split(' – ')[0].replace(/^(Wikipedia|Peakbagger|NOAA National Geodetic Survey datasheet LO0769 \(Timpanogos summit mark\))$/,m=>m)}</a>`).join(' · ')}
+function srcHtml(ids){return 'Sources: '+ids.map(i=>`${SOURCES[i].t.split(' – ')[0].replace(/^(Wikipedia|Peakbagger|NOAA National Geodetic Survey datasheet LO0769 \(Timpanogos summit mark\))$/,m=>m)}`).join(' · ')}
 function srcShort(id){const s=SOURCES[id];return s.t.length>46?s.t.slice(0,44)+'…':s.t}
 let cardPOI=null;
 function openCard(p){closePanels();$('credits').classList.remove('on');cardPOI=p;$('cE').textContent=p.e==='▲'?'⛰️':p.e;$('cH').textContent=p.h;$('cB').innerHTML='<p>'+p.t+'</p>';
  const a=$('cA');a.innerHTML='';const b=document.createElement('button');b.className='btn';b.textContent='🎥 Fly there';b.onclick=()=>flyPOI(p);a.appendChild(b);
  if(p.scan){const s=document.createElement('button');s.className='btn o';s.textContent='🌀 Spin the real 3D scan';s.onclick=()=>openViewer(p.scan);a.appendChild(s)}
- $('cS').innerHTML='Sources: '+p.src.map(i=>`<a href="${SOURCES[i].u}" target="_blank" rel="noopener">${srcShort(i)}</a>`).join(' · ');
+ $('cS').innerHTML='Sources: '+p.src.map(i=>`${srcShort(i)}`).join(' · ');
  $('card').classList.add('on');$('card').scrollTop=0;
  const dist=cam.position.distanceTo(new THREE.Vector3(p.x,surfY(p.x,p.z),p.z));if(dist>p.d*3.2)flyPOI(p)}
 function closeCard(){$('card').classList.remove('on');cardPOI=null}
@@ -356,9 +356,9 @@ let lastScale=-1;function updateScale(){const r=cam.position.distanceTo(ctl.targ
  const key=best+'_'+Math.round(best/kmPerPx);if(key===lastScale)return;lastScale=key;$('sbar').style.width=Math.round(best/kmPerPx)+'px';$('stxt').textContent=(best<1?best*1000+' m':best+' km')+' · '+(best*0.621371<1?Math.round(best*3280.84)+' ft':(best*0.621371).toFixed(best<4?1:0)+' mi')}
 // ---------------------------------------------------------------- scan viewer
 const SCANS={
- timp:{f:'assets/timp.glb',t:'Mount Timpanogos',cap:'3D photogrammetry “Mount Timpanogos Early 2017” by <a href="https://sketchfab.com/scottneb" target="_blank" rel="noopener">Scott Nebeker</a> · <a href="https://sketchfab.com/3d-models/mount-timpanogos-early-2017-af5dfd9ef50d4b68bbfcc1ed284985ae" target="_blank" rel="noopener">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · simplified & recompressed',bg:[.78,.85,.93]},
- marker:{f:'assets/marker.glb',t:'Escalante Trail marker, Provo',cap:'3D scan “Escalante Trail No 1” by <a href="https://sketchfab.com/thorsted" target="_blank" rel="noopener">thorsted</a> · <a href="https://sketchfab.com/3d-models/escalante-trail-no-1-f206c02d447e4f14b79f7d84a922c3da" target="_blank" rel="noopener">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · simplified & recompressed',bg:[.80,.86,.92]},
- rock:{f:'assets/rock.glb',t:'Rock art boulder',cap:'3D scan “Archaic Utah Lake Rock Art” by <a href="https://sketchfab.com/rbischoff" target="_blank" rel="noopener">Robert Bischoff</a> · <a href="https://sketchfab.com/3d-models/archaic-utah-lake-rock-art-a2752e7333dd4eee914c577b8267cf59" target="_blank" rel="noopener">Sketchfab</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · simplified & recompressed',bg:[.80,.86,.92]}};
+ timp:{f:'assets/timp.glb',t:'Mount Timpanogos',cap:'3D photogrammetry “Mount Timpanogos Early 2017” by Scott Nebeker · Sketchfab · CC BY 4.0 · simplified & recompressed',bg:[.78,.85,.93]},
+ marker:{f:'assets/marker.glb',t:'Escalante Trail marker, Provo',cap:'3D scan “Escalante Trail No 1” by thorsted · Sketchfab · CC BY 4.0 · simplified & recompressed',bg:[.80,.86,.92]},
+ rock:{f:'assets/rock.glb',t:'Rock art boulder',cap:'3D scan “Archaic Utah Lake Rock Art” by Robert Bischoff · Sketchfab · CC BY 4.0 · simplified & recompressed',bg:[.80,.86,.92]}};
 let VW=null;
 async function openViewer(key){const sc=SCANS[key];$('viewer').classList.add('on');$('vcap').innerHTML='Loading the 3D scan…';closeViewerGL();
  const r=new THREE.WebGLRenderer({canvas:$('vc'),antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
@@ -374,18 +374,18 @@ function closeViewerGL(){if(!VW)return;cancelAnimationFrame(VW.raf);removeEventL
 function closeViewer(){closeViewerGL();$('viewer').classList.remove('on')}
 $('vx').onclick=closeViewer;$('viewer').addEventListener('pointerdown',e=>{if(e.target===$('viewer'))closeViewer()});
 // ---------------------------------------------------------------- credits
-function buildCredits(){const L=(k)=>`<li><a href="${SOURCES[k].u}" target="_blank" rel="noopener">${SOURCES[k].t}</a></li>`;
+function buildCredits(){const L=(k)=>`<li>${SOURCES[k].t}</li>`;
  $('credBody').innerHTML=`<h4>Real data in this model</h4><ul>
-<li><b>Terrain / elevation:</b> USGS 3D Elevation Program (3DEP) bare-earth DEM (1/3 arc-second, ~10 m; lidar-derived where available), served by <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener">The National Map</a>. U.S. Government work, public domain. Resampled to a 37.5 m grid and re-encoded; extra detail near the camera is procedural noise.</li>
-<li><b>Aerial imagery:</b> “Sentinel-2 cloudless 2024” by <a href="https://s2maps.eu" target="_blank" rel="noopener">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2024), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. This page is non-commercial and shares alike under the same license for the imagery. Fine detail from <a href="https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip" target="_blank" rel="noopener">USGS/USDA NAIP</a> aerial photos via The National Map (public domain). Both were merged, shading-corrected and baked into a single texture. Seasonal colors and snow are computed from elevation.</li>
+<li><b>Terrain / elevation:</b> USGS 3D Elevation Program (3DEP) bare-earth DEM (1/3 arc-second, ~10 m; lidar-derived where available), served by The National Map. U.S. Government work, public domain. Resampled to a 37.5 m grid and re-encoded; extra detail near the camera is procedural noise.</li>
+<li><b>Aerial imagery:</b> “Sentinel-2 cloudless 2024” by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024), CC BY-NC-SA 4.0. This page is non-commercial and shares alike under the same license for the imagery. Fine detail from USGS/USDA NAIP aerial photos via The National Map (public domain). Both were merged, shading-corrected and baked into a single texture. Seasonal colors and snow are computed from elevation.</li>
 <li><b>Shaded sun light, sky, haze and water:</b> made in code for this page (three.js, MIT). Shadows are computed from the real terrain.</li></ul>
 <h4>Real 3D scans (all CC BY 4.0, from Sketchfab)</h4><ul>
-<li>“Mount Timpanogos Early 2017” by <a href="https://sketchfab.com/scottneb" target="_blank" rel="noopener">Scott Nebeker</a>, <a href="https://sketchfab.com/3d-models/mount-timpanogos-early-2017-af5dfd9ef50d4b68bbfcc1ed284985ae" target="_blank" rel="noopener">link</a>. <i>Changes:</i> mesh simplified, textures resized and recompressed.</li>
-<li>“Escalante Trail No 1” by <a href="https://sketchfab.com/thorsted" target="_blank" rel="noopener">thorsted</a>, <a href="https://sketchfab.com/3d-models/escalante-trail-no-1-f206c02d447e4f14b79f7d84a922c3da" target="_blank" rel="noopener">link</a>. <i>Changes:</i> mesh simplified, textures recompressed.</li>
-<li>“Archaic Utah Lake Rock Art” by <a href="https://sketchfab.com/rbischoff" target="_blank" rel="noopener">Robert Bischoff</a>, <a href="https://sketchfab.com/3d-models/archaic-utah-lake-rock-art-a2752e7333dd4eee914c577b8267cf59" target="_blank" rel="noopener">link</a>. <i>Changes:</i> mesh simplified, textures recompressed.</li></ul>
+<li>“Mount Timpanogos Early 2017” by Scott Nebeker. <i>Changes:</i> mesh simplified, textures resized and recompressed.</li>
+<li>“Escalante Trail No 1” by thorsted. <i>Changes:</i> mesh simplified, textures recompressed.</li>
+<li>“Archaic Utah Lake Rock Art” by Robert Bischoff. <i>Changes:</i> mesh simplified, textures recompressed.</li></ul>
 <h4>How we checked the numbers</h4><p style="margin:4px 0">Peak heights come from published surveys (feet), and each was cross-checked against the 3DEP data in this model (it reads 0.1%–0.5% lower because it is smoothed to 37.5 m). Timpanogos 11,752 ft is the NGS summit mark (lidar says 11,753). Nebo 11,928 ft is the USGS map value (newer surveys: 11,933). Loafer Mountain is 10,696 ft by GPS/lidar (older maps: 10,687). Lone Peak 11,253 ft is the USGS/Wilderness.net value. Bonneville and Provo shoreline heights were also measured in the 3DEP data: flat benches show up at about 5,090 ft and about 4,740 ft in Utah Valley.</p>
 <h4>Fact sources</h4><ul>${Object.keys(SOURCES).map(L).join('')}</ul>
-<p style="opacity:.7;margin-top:10px">Built with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>. Places marked with pins are general locations, not exact addresses.</p>`}
+<p style="opacity:.7;margin-top:10px">Built with three.js. Places marked with pins are general locations, not exact addresses.</p>`}
 // ---------------------------------------------------------------- loop
 let frame=0,lastT=performance.now(),acc=0,nAcc=0,slowAt=0,idleAt=performance.now();
 ['pointerdown','wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>idleAt=performance.now(),{passive:true}));

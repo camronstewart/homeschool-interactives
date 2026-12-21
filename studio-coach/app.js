@@ -750,7 +750,7 @@ function openTechGuide(){
 function openCredits(){
  const rows=SUBJ_ORDER.map(id=>{
   const S=SUBJ[id], c=S.credit;
-  return '<div class="cred-item"><b>'+S.name+':</b> <a href="'+c.url+'" target="_blank" rel="noopener">'+c.title+'</a> by '+c.author+' ('+c.lic+'), Wikimedia Commons.</div>';
+  return '<div class="cred-item"><b>'+S.name+':</b> '+c.title+' by '+c.author+' ('+c.lic+'), Wikimedia Commons.</div>';
  }).join('');
  openModal(
   '<div class="sh-head"><h2>Photo & Art Credits</h2><button class="mx" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>'+
