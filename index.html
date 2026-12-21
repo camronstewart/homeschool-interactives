@@ -167,6 +167,43 @@ footer a{color:inherit}
   .chip span{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* Printables & Worksheets */
+.printables{--accent:#5b6b4a;border-top:1px solid var(--line);margin-top:22px}
+.printables[hidden]{display:none}
+.pchips{display:flex;flex-wrap:wrap;gap:7px;margin:-2px 0 14px}
+.pchip{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;font:600 13px var(--sans);cursor:pointer;white-space:nowrap}
+.pchip .n{opacity:.6;margin-left:3px}
+.pchip[aria-pressed="true"]{background:#5b6b4a;border-color:#5b6b4a;color:#fff}
+.pchip:focus-visible,.pbtn:focus-visible,.pthumb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.pthumb{display:block;padding:14px 14px 12px;background:var(--paper2);border-bottom:1px solid var(--line);text-align:center}
+.pthumb img{display:block;width:100%;max-width:230px;height:auto;aspect-ratio:17/22;object-fit:cover;object-position:top;margin:0 auto;background:#fff;border:1px solid #cfc3ad;border-radius:3px;box-shadow:0 3px 10px rgba(70,50,20,.14);transition:transform .15s ease}
+.pthumb:hover img{transform:translateY(-2px)}
+.pbody{display:flex;flex-direction:column;flex:1;padding:12px 13px 13px}
+.pcard h3{margin:0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.18}
+.pcard p{margin:4px 0 0;color:#4d463e;font-size:13.5px;line-height:1.35}
+.pmeta{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.tag.kid{background:#ece3d1;color:#3f3830}
+.tag.kid.theo{background:#e6e0ef;color:#4a3f5c}
+.pact{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:11px}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:99px;padding:7px 12px;font:600 13px var(--sans);text-decoration:none;border:1px solid var(--line2);background:var(--paper);color:var(--ink);white-space:nowrap}
+.pbtn.open{background:var(--ink);border-color:var(--ink);color:var(--paper);flex:1 1 auto}
+.pbtn:hover{border-color:var(--ink)}
+.pempty{color:var(--muted);margin:8px 0}
+@media (max-width:1000px){ .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
+@media (max-width:600px){
+  .pthumb{padding:10px 10px 9px}
+  .pbody{padding:10px 10px 11px}
+  .pcard h3{font-size:16px}
+  .pcard p{font-size:12.5px}
+  .pact{gap:5px}
+  .pbtn{padding:7px 9px;font-size:12.5px}
+}
+@media (max-width:340px){ .pgrid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){.pthumb img{transition:none}}
 </style>
 </head>
 <body>
@@ -202,6 +239,14 @@ footer a{color:inherit}
 </nav>
 
 <main class="wrap" id="shelves"></main>
+
+<section class="shelf printables wrap" id="printables" aria-labelledby="printablesTitle" hidden>
+  <div class="shelf-head"><span class="bar" aria-hidden="true"></span><h2 id="printablesTitle">Printables &amp; Worksheets</h2>
+    <span class="count" id="printablesCount"></span>
+    <p class="themes">Worksheets, copywork, coloring and family guides we made for the kids. Tap a page to open it, or download to print.</p></div>
+  <div class="pchips" id="pchips" role="group" aria-label="Show printables for"></div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
 
 <section class="year wrap" id="year">
   <h2>12-Month Rotation</h2>
@@ -260,6 +305,42 @@ const APPS = [
   {slug:"liberty-hall/",      title:"Liberty Hall, 1776",            summary:"Step into 1776 Philadelphia, ring the Liberty Bell and sign your name.",      wehMonth:3,    strand:"1700s Independence", addedOrder:3,  icon:"🔔", img:"liberty-hall/screenshot.jpg"},
   {slug:"utah-valley/",       title:"Utah Valley in 3D",             summary:"Fly over real Utah Valley mountains, seasons and ancient Lake Bonneville.",   wehMonth:null, strand:"Home & Utah",        addedOrder:2,  icon:"🏔️", img:"utah-valley/screenshot-overview.jpg"},
   {slug:"windmill/",          title:"A Real Dutch Windmill",         summary:"Explore a real Dutch windmill and turn its sails into the wind.",             wehMonth:2,    strand:"Netherlands",        addedOrder:1,  icon:"🌬️", img:"windmill/screenshot-outside.png"}
+];
+
+/* ------------------------------------------------------------------
+   PRINTABLES — PDFs live in printables/, page-1 previews in printables/thumbs/.
+   kids: which kid chips show this printable ("family" = whole family).
+------------------------------------------------------------------- */
+const KIDS = [
+  {id:"family", name:"Family"},
+  {id:"eliza",  name:"Eliza", age:8},
+  {id:"ian",    name:"Ian",   age:6},
+  {id:"luke",   name:"Luke",  age:4},
+  {id:"theo",   name:"Theo",  age:2}
+];
+const PRINTABLES = [
+  {slug:"advent-2026-all",        title:"Advent 2026: All Four Sundays",          summary:"The whole Advent set: Hope, Peace, Joy and Love, a family page plus a page for each child.", kids:["family"], pages:20, tag:"Advent · December"},
+  {slug:"advent-1-hope",          title:"Advent 1: Hope",                          summary:"Prophets look ahead to the birth of Jesus; a family page and pages for Eliza, Ian, Luke and Theo.", kids:["family"], pages:5, tag:"Advent · November"},
+  {slug:"advent-2-peace",         title:"Advent 2: Peace",                         summary:"The angels sing “Peace” to the shepherds; a family page and pages for each child.", kids:["family"], pages:5, tag:"Advent · December"},
+  {slug:"advent-3-joy",           title:"Advent 3: Joy",                           summary:"“Fear not,” the angel said: good tidings of great joy; a family page and pages for each child.", kids:["family"], pages:5, tag:"Advent · December"},
+  {slug:"advent-4-love",          title:"Advent 4: Love",                          summary:"God’s gift of His Son and Nephi’s vision of the love of God; a family page and pages for each child.", kids:["family"], pages:5, tag:"Advent · December"},
+  {slug:"king-arthur-round-table-night-guide", title:"Family Round Table Night",  summary:"A guide for a family Round Table evening, plus six seat shields to color.", kids:["family"], pages:2, tag:"King Arthur · November"},
+  {slug:"king-arthur-knighting-ceremony-guide", title:"Knighting Ceremony Guide", summary:"How to hold the knighting ceremony, with certificates for Eliza, Ian and Luke and a virtue tracker.", kids:["family"], pages:5, tag:"King Arthur · November"},
+  {slug:"drawing-techniques-reference", title:"Drawing Techniques",               summary:"Family reference sheet: eight ways to draw lines, shade, and bring back the light.", kids:["family"], pages:1, tag:"Drawing · Anytime"},
+  {slug:"eliza-story-seeds-prompt-cards-and-planner", title:"Story Seeds",        summary:"Twelve story prompt cards to cut out, a story planner, and a page to write the story.", kids:["eliza"], pages:4, tag:"Writing · October"},
+  {slug:"eliza-knights-code-copywork", title:"The Knight’s Code Copywork",        summary:"Copy the Knight’s Code in careful handwriting, add more lines, and write your own promise.", kids:["eliza"], pages:3, tag:"King Arthur · November"},
+  {slug:"eliza-coat-of-arms",     title:"My Coat of Arms",                         summary:"Design a coat of arms: choose divisions, colors and symbols, then write a motto.", kids:["eliza"], pages:1, tag:"King Arthur · November"},
+  {slug:"eliza-knighthood-certificate", title:"Certificate of Knighthood",        summary:"Eliza’s certificate for the knighting ceremony: “Be brave, be true, help those in need.”", kids:["eliza"], pages:1, tag:"King Arthur · November"},
+  {slug:"ian-pirate-time-clock-worksheet", title:"Pirate Time",                   summary:"Read and draw pirate clock faces, tell time to the hour and half hour, with an answer key.", kids:["ian"], pages:3, tag:"Telling Time · October"},
+  {slug:"ian-treasure-sums-add-subtract-within-20", title:"Treasure Sums",        summary:"Add and subtract within 20 with treasure pictures and number lines, with an answer key.", kids:["ian"], pages:3, tag:"Math · October"},
+  {slug:"ian-knights-code-copywork", title:"The Knight’s Code Copywork",          summary:"Trace the gray words of the Knight’s Code, then write them yourself.", kids:["ian"], pages:3, tag:"King Arthur · November"},
+  {slug:"ian-coat-of-arms",       title:"My Coat of Arms",                         summary:"Color and design a coat of arms: divisions, colors, symbols and a motto.", kids:["ian"], pages:1, tag:"King Arthur · November"},
+  {slug:"ian-knighthood-certificate", title:"Certificate of Knighthood",          summary:"Ian’s certificate for the knighting ceremony: “Be brave, be true, help those in need.”", kids:["ian"], pages:1, tag:"King Arthur · November"},
+  {slug:"luke-shape-friends-shapes-and-counting", title:"Shape Friends",          summary:"Say, trace and color shapes, hunt for triangles, count, and trace numbers.", kids:["luke"], pages:2, tag:"Shapes · October"},
+  {slug:"luke-knights-code-copywork", title:"The Knight’s Code Tracing",          summary:"Trace the Knight’s Code with a finger and a crayon, and color the knight’s shield.", kids:["luke"], pages:2, tag:"King Arthur · November"},
+  {slug:"luke-coat-of-arms",      title:"My Coat of Arms",                         summary:"Color and design a coat of arms with big, simple shapes and colors.", kids:["luke"], pages:1, tag:"King Arthur · November"},
+  {slug:"luke-knighthood-certificate", title:"Certificate of Knighthood",         summary:"Luke’s certificate for the knighting ceremony: “Be brave, be true, help those in need.”", kids:["luke"], pages:1, tag:"King Arthur · November"},
+  {slug:"theo-shield-coloring",   title:"Theo’s Shield",                           summary:"A big, simple shield with a star to color any way he likes.", kids:["theo"], pages:1, tag:"King Arthur · November"}
 ];
 
 /* ------------------------------------------------------------------ */
@@ -346,6 +427,7 @@ function renderPills(){
   FILTERS.push({id:"this", text:"This Month", n: appsFor(NOW.weh).length || null});
   FILTERS.push({id:"anytime", text:"Anytime", n: anytime().length});
   shelfMonths.forEach(w => FILTERS.push({id:"m" + w, text: shortLabel(w), n: appsFor(w).length}));
+  FILTERS.push({id:"printables", text:"Printables", n:PRINTABLES.length});
   FILTERS.push({id:"year", text:"Year Overview", n:null});
   $("#pills").innerHTML = FILTERS.map(f =>
     '<button type="button" class="pill' + (f.id === "year" ? " sep" : "") + '" data-filter="' + f.id + '" aria-pressed="false">' +
@@ -364,6 +446,51 @@ function renderYear(){
   }).join("");
 }
 
+/* Printables shelf */
+const kidName = id => (KIDS.find(k => k.id === id) || {name:id}).name;
+function kidBadge(id){
+  const k = KIDS.find(x => x.id === id);
+  const txt = k && k.age ? k.name + " · " + k.age : kidName(id);
+  return '<span class="tag kid ' + id + '">' + esc(txt) + '</span>';
+}
+function pcard(p){
+  const pdf = "printables/" + p.slug + ".pdf";
+  const who = p.kids.map(kidName).join(", ");
+  return '<article class="pcard" data-kids="' + p.kids.join(" ") + '">' +
+    '<a class="pthumb" href="' + pdf + '" target="_blank" rel="noopener" aria-label="Open ' + esc(p.title) + ' (' + esc(who) + ') PDF">' +
+    '<img src="printables/thumbs/' + p.slug + '.jpg" alt="First page of ' + esc(p.title) + '" loading="lazy" decoding="async" width="495" height="640"></a>' +
+    '<div class="pbody"><h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
+    '<div class="pmeta">' + p.kids.map(kidBadge).join("") +
+    '<span class="tag">' + p.pages + (p.pages === 1 ? ' page' : ' pages') + '</span>' +
+    '<span class="tag">' + esc(p.tag) + '</span></div>' +
+    '<div class="pact"><a class="pbtn open" href="' + pdf + '" target="_blank" rel="noopener">Open / Print PDF</a>' +
+    '<a class="pbtn" href="' + pdf + '" download>Download</a></div></div></article>';
+}
+let kidFilter = "all";
+function applyKidFilter(k){
+  kidFilter = k;
+  let shown = 0;
+  document.querySelectorAll("#pgrid .pcard").forEach(c => {
+    const show = k === "all" || c.dataset.kids.split(" ").includes(k);
+    c.hidden = !show;
+    if (show) shown++;
+  });
+  document.querySelectorAll("#pchips .pchip").forEach(b => b.setAttribute("aria-pressed", b.dataset.kid === k ? "true" : "false"));
+  $("#printablesCount").textContent = shown + (shown === 1 ? " printable" : " printables");
+}
+function renderPrintables(){
+  $("#pgrid").innerHTML = PRINTABLES.map(pcard).join("");
+  const chips = [{id:"all", name:"All", n:PRINTABLES.length}].concat(
+    KIDS.map(k => ({id:k.id, name:k.name, n:PRINTABLES.filter(p => p.kids.includes(k.id)).length})).filter(k => k.n > 0));
+  $("#pchips").innerHTML = chips.map(c =>
+    '<button type="button" class="pchip" data-kid="' + c.id + '" aria-pressed="false">' + esc(c.name) + '<span class="n">' + c.n + '</span></button>').join("");
+  applyKidFilter("all");
+}
+$("#pchips").addEventListener("click", e => {
+  const b = e.target.closest(".pchip");
+  if (b) applyKidFilter(b.dataset.kid);
+});
+
 /* Filtering */
 let current = "all";
 function applyFilter(f, scroll){
@@ -380,8 +507,11 @@ function applyFilter(f, scroll){
     if (f === "anytime") show = s.id === "anytime";
     else if (/^m\d+$/.test(f)) show = s.id === "month-" + f.slice(1);
     else if (f === "this-empty") show = false;
+    else if (f === "printables") show = false;
     s.hidden = !show;
   });
+  const ps = $("#printables");
+  ps.hidden = !(f === "all" || f === "printables");
   $("#highlights").hidden = f !== "all";
   document.querySelectorAll("#pills .pill").forEach(p => {
     const id = p.dataset.filter;
@@ -406,7 +536,7 @@ function applyFilter(f, scroll){
       bar.scrollTo({left: Math.max(0, left), behavior: "smooth"});
     }
   }
-  const hash = f === "all" ? "" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : "month-" + f.slice(1));
+  const hash = f === "all" ? "" : f === "printables" ? "#printables" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : "month-" + f.slice(1));
   history.replaceState(null, "", location.pathname + location.search + hash);
 }
 let pressedThis = false;
@@ -416,6 +546,7 @@ function fromHash(){
   pressedThis = false;
   if (h === "this-month"){ pressedThis = true; return "this"; }
   if (h === "anytime") return "anytime";
+  if (h === "printables") return "printables";
   const m = h.match(/^month-(\d+)$/);
   if (m && shelfMonths.includes(+m[1])) return "m" + m[1];
   return "all";
@@ -430,6 +561,7 @@ document.addEventListener("click", e => {
 });
 window.addEventListener("hashchange", () => applyFilter(fromHash(), false));
 
+renderPrintables();
 renderHighlights();
 renderShelves();
 renderPills();
