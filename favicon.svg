@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stewart Homeschooling Resources">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#faf6ee"/>
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#b08a3e" stroke-width="2.4"/>
+  <path d="M32 16 L50 30 H46 V48 H18 V30 H14 Z" fill="#2f5d50"/>
+  <rect x="28" y="36" width="8" height="12" fill="#faf6ee"/>
+</svg>

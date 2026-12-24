@@ -1,6 +1,25 @@
-# Homeschool Interactives
+# Stewart Homeschooling Resources
 
-Interactive learning pages for our family homeschool.
+Interactive learning pages for our family homeschool. The public site is branded **Stewart Homeschooling Resources**.
+
+## Catalog (for future additions)
+
+All homepage, Library, Printables, and month-view content comes from [`catalog.js`](catalog.js). To add an item, append one object to `APPS`, `PRINTABLES`, or `VIDEOS` and keep the existing URL path.
+
+| Field | Meaning |
+|---|---|
+| `slug` / `href` | Folder or file path. Do not rename published URLs. |
+| `title`, `summary` | Card text and search |
+| `month` | `1`–`12` for the September-start rotation, or `null` for Anytime |
+| `type` | `game`, `app`, `video`, or `printable` |
+| `ages` | Any of `age8`, `age6`, `age4`, `family` |
+| `strand` / `tag` | Topic label used on cards and in search |
+| `addedOrder` | Higher numbers appear first in Recently Added |
+| `img` | Card picture path |
+
+Month numbers: 1 September, 2 October, 3 November, 4 December, 5 January … 12 August.
+
+Every app should keep the shared `← Home` pill by including `../site-home.css` and `../site-home.js`.
 
 - **[Studio Coach](https://camronstewart.github.io/homeschool-interactives/studio-coach/)**: For everyone (Eliza, Ian and Luke; a small tag-along idea for Theo): a drawing companion for real paper sketchbooks. Barn Owl and Red Fox X-ray layers (look, hidden shapes, construction, contour, light and shadow), photo fade to ghosted or paper, age tiers for Luke (3 steps), Ian (4) and Eliza (5) with read-aloud coaching, an optional 1-minute eye warm-up, and sketchbook stamps. Photo credits are behind the "Photo credits" button.
 - **[Squire to Knight](https://camronstewart.github.io/homeschool-interactives/squire-to-knight/)**: For everyone (Eliza, Ian and Luke): King Arthur unit. Grow from page (about 7) to squire (about 14) to knight (about 21). Brush a muddy horse clean, feed him hay, oats and water, and saddle him in order; find the servers, the duke and the dog in a real medieval New Year's feast and share bread at the castle gate; rub the rust off a real suit of armor, learn the names of its pieces, and arm the knight from the feet up; read the Round Table promise from Malory and Howard Pyle's young Arthur (courage, honesty, kindness, keeping your word, helping those in need) and choose what a true knight would do; then keep a candlelit vigil and be dubbed Sir or Dame with a virtue name. Big pictures, sounds and read-aloud, very little reading. Photo credits and fact sources are behind the "Photo credits" button on its home screen.

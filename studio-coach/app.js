@@ -32,7 +32,7 @@ const SUBJ_ORDER=['owl','fox','acorn','turtle','monarch','horse','aqueduct','har
 /* ---------- 8 subjects across 5-stage skill path ---------- */
 const SUBJ={
  owl:{
-  name:'Barn Owl',stage:'Stage 1 · Basic Shapes',skill:'Basic Shapes & Soft Feathers',weh:'',
+  name:'Barn Owl',stage:'Stage 1 · Basic Shapes',skill:'Basic Shapes & Soft Feathers',monthTag:'',
   img:'assets/owl.jpg',ar:'865 / 1300',ar2:'0.6654',
   credit:{title:'Barn Owl Perched',author:'Eric Kilby',lic:'CC BY-SA 2.0',url:'https://commons.wikimedia.org/wiki/File:Barn_Owl_Perched.jpg'},
   warm:[
@@ -80,7 +80,7 @@ const SUBJ={
  },
 
  fox:{
-  name:'Red Fox',stage:'Stage 2 · Contours & Texture',skill:'Proportions & Fur Texture',weh:'',
+  name:'Red Fox',stage:'Stage 2 · Contours & Texture',skill:'Proportions & Fur Texture',monthTag:'',
   img:'assets/fox.jpg',ar:'1330 / 998',ar2:'1.3327',
   credit:{title:'Portrait of a red fox in Rautas fjällurskog',author:'ClaudiaTen',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog.jpg'},
   warm:[
@@ -128,7 +128,7 @@ const SUBJ={
  },
 
  acorn:{
-  name:'Acorn & Oak Leaf',stage:'Stage 2 · Contours & Texture',skill:'Slow Contours & Nature Texture',weh:'Month 4 · Plants & Trees',
+  name:'Acorn & Oak Leaf',stage:'Stage 2 · Contours & Texture',skill:'Slow Contours & Nature Texture',monthTag:'Month 4 · Plants & Trees',
   img:'assets/acorn.jpg',ar:'1280 / 850',ar2:'1.5059',
   credit:{title:'Acorns of Quercus robur (06)',author:'Friedrich Böhringer',lic:'CC BY-SA 3.0 AT',url:'https://commons.wikimedia.org/wiki/File:Acorns_of_Quercus_robur,_Eichel_der_Stieleiche_06.JPG'},
   warm:[
@@ -176,7 +176,7 @@ const SUBJ={
  },
 
  turtle:{
-  name:'Sea Turtle',stage:'Stage 3 · Overlap & Pattern',skill:'Overlap & Space',weh:'',
+  name:'Sea Turtle',stage:'Stage 3 · Overlap & Pattern',skill:'Overlap & Space',monthTag:'',
   img:'assets/turtle.jpg',ar:'1280 / 853',ar2:'1.5006',
   credit:{title:'Green sea turtle (Chelonia mydas) Moorea',author:'Charles J. Sharp',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg'},
   warm:[
@@ -224,7 +224,7 @@ const SUBJ={
  },
 
  monarch:{
-  name:'Monarch Butterfly',stage:'Stage 3 · Overlap & Pattern',skill:'Clean Edges & Wing Pattern',weh:'',
+  name:'Monarch Butterfly',stage:'Stage 3 · Overlap & Pattern',skill:'Clean Edges & Wing Pattern',monthTag:'',
   img:'assets/monarch.jpg',ar:'1280 / 1109',ar2:'1.1542',
   credit:{title:'2012-07-20 15-16-40 Danaus plexippus',author:'Thomas Bresson',lic:'CC BY 3.0',url:'https://commons.wikimedia.org/wiki/File:2012-07-20_15-16-40-Danaus_plexippus.jpg'},
   warm:[
@@ -272,7 +272,7 @@ const SUBJ={
  },
 
  horse:{
-  name:'Draft Horse',stage:'Stage 4 · Sighting & 3D Light',skill:'Sighting & Proportions',weh:'',
+  name:'Draft Horse',stage:'Stage 4 · Sighting & 3D Light',skill:'Sighting & Proportions',monthTag:'',
   img:'assets/horse.jpg',ar:'1104 / 710',ar2:'1.5549',
   credit:{title:'Ardennerpäerd',author:'Wikimedia Commons contributor',lic:'CC BY 2.0',url:'https://commons.wikimedia.org/wiki/File:Ardennerp%C3%A4erd.jpg'},
   warm:[
@@ -320,7 +320,7 @@ const SUBJ={
  },
 
  aqueduct:{
-  name:'Roman Aqueduct',stage:'Stage 4 · Sighting & 3D Light',skill:'Light, Shadow & 3D Depth',weh:'Month 4 · Rome',
+  name:'Roman Aqueduct',stage:'Stage 4 · Sighting & 3D Light',skill:'Light, Shadow & 3D Depth',monthTag:'Month 4 · Rome',
   img:'assets/aqueduct.jpg',ar:'1280 / 853',ar2:'1.5006',
   credit:{title:'Pont du Gard SE Provence',author:'Wolfgang Moroder',lic:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Pont_du_Gard_SE_Provence.jpg'},
   warm:[
@@ -368,7 +368,7 @@ const SUBJ={
  },
 
  hare:{
-  name:'Dürer’s Young Hare',stage:'Stage 5 · Master Copy',skill:'Master Copy & Finishing Polish',weh:'',
+  name:'Dürer’s Young Hare',stage:'Stage 5 · Master Copy',skill:'Master Copy & Finishing Polish',monthTag:'',
   img:'assets/hare.jpg',ar:'1280 / 1414',ar2:'0.9052',
   credit:{title:'Young Hare (Feldhase), 1502',author:'Albrecht Dürer',lic:'Public domain',url:'https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Hare,_1502_-_Google_Art_Project.jpg'},
   warm:[
@@ -709,14 +709,14 @@ function openLibrary(){
  const cards=SUBJ_ORDER.map((id,idx)=>{
   const S=SUBJ[id];
   const doneKids=['luke','ian','eliza'].filter(a=>stamps[id+'-'+a]).map(a=>'<span class="lc-done">✓ '+AGES[a].name+'</span>').join('');
-  const wehTag=S.weh?'<span class="lc-weh">'+S.weh+'</span>':'';
+  const monthTag=S.monthTag?'<span class="lc-month">'+S.monthTag+'</span>':'';
   return '<button class="lib-card'+(id===subj?' active':'')+'" data-pick="'+id+'">'+
    '<img src="'+S.img+'" alt="">'+
    '<div class="lc-body">'+
     '<span class="lc-stage">'+(idx+1)+'. '+S.stage+'</span>'+
     '<span class="lc-title">'+S.name+'</span>'+
     '<span class="lc-skill">'+S.skill+'</span>'+
-    ((wehTag||doneKids)?'<div class="lc-badges">'+wehTag+doneKids+'</div>':'')+
+    ((monthTag||doneKids)?'<div class="lc-badges">'+monthTag+doneKids+'</div>':'')+
    '</div></button>';
  }).join('');
  openModal(
