@@ -826,7 +826,8 @@ window.SHR_CATALOG = {
       "strand": "Advent · December",
       "href": "printables/advent-2026-all.pdf",
       "img": "printables/thumbs/advent-2026-all.jpg",
-      "icon": "🖨️"
+      "icon": "🖨️",
+      "alsoChristmas": true
     },
     {
       "id": "advent-1-hope",
@@ -846,7 +847,8 @@ window.SHR_CATALOG = {
       "strand": "Advent · November",
       "href": "printables/advent-1-hope.pdf",
       "img": "printables/thumbs/advent-1-hope.jpg",
-      "icon": "🖨️"
+      "icon": "🖨️",
+      "alsoChristmas": true
     },
     {
       "id": "advent-2-peace",
@@ -866,7 +868,8 @@ window.SHR_CATALOG = {
       "strand": "Advent · December",
       "href": "printables/advent-2-peace.pdf",
       "img": "printables/thumbs/advent-2-peace.jpg",
-      "icon": "🖨️"
+      "icon": "🖨️",
+      "alsoChristmas": true
     },
     {
       "id": "advent-3-joy",
@@ -886,7 +889,8 @@ window.SHR_CATALOG = {
       "strand": "Advent · December",
       "href": "printables/advent-3-joy.pdf",
       "img": "printables/thumbs/advent-3-joy.jpg",
-      "icon": "🖨️"
+      "icon": "🖨️",
+      "alsoChristmas": true
     },
     {
       "id": "advent-4-love",
@@ -906,7 +910,8 @@ window.SHR_CATALOG = {
       "strand": "Advent · December",
       "href": "printables/advent-4-love.pdf",
       "img": "printables/thumbs/advent-4-love.jpg",
-      "icon": "🖨️"
+      "icon": "🖨️",
+      "alsoChristmas": true
     },
     {
       "id": "king-arthur-round-table-night-guide",
