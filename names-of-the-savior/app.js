@@ -1,6 +1,127 @@
 'use strict';
-/* Names of the Savior: content + four activities */
+/* Names of the Savior — Illustrated Picture-Book Edition */
 
+/* ---------- enhanced tactile Web Audio SFX (preserves core.js audio engine untouched) ---------- */
+(function enhanceSFX() {
+  if (typeof SFX === 'undefined' || typeof ac !== 'function') return;
+  SFX.pageTurn = function () {
+    const c = ac();
+    if (!c) return;
+    const len = Math.floor(c.sampleRate * 0.14);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const envShape = Math.sin((i / len) * Math.PI);
+      data[i] = (Math.random() * 2 - 1) * envShape * 0.35;
+    }
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const filter = c.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1400, c.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(620, c.currentTime + 0.13);
+    filter.Q.value = 1.2;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.08, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.14);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(MASTER);
+    src.start();
+  };
+  SFX.glassChime = function (i = 0) {
+    const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+    const base = scale[i % scale.length];
+    bell({ f: base * 2, dur: 2.3, vol: 0.13 });
+    bell({ t: 0.06, f: base * 3, dur: 1.6, vol: 0.05 });
+    tone({ t: 0.02, f: base, dur: 1.1, vol: 0.07, a: 0.04 });
+  };
+  SFX.harp = function () {
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51];
+    notes.forEach((f, idx) => {
+      bell({ t: idx * 0.09, f, dur: 2.1, vol: 0.09 });
+      tone({ t: idx * 0.09, f: f / 2, dur: 0.9, type: 'triangle', vol: 0.04, a: 0.01 });
+    });
+  };
+})();
+
+/* ---------- ambient candlelight & starlight Canvas particles ---------- */
+(function initLightCanvas() {
+  const canvas = document.getElementById('lightCanvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+  const motes = [];
+  const COUNT = 44;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < COUNT; i++) {
+    motes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.1 + Math.random() * 2.5,
+      vy: -0.14 - Math.random() * 0.28,
+      vx: (Math.random() - 0.5) * 0.18,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.012 + Math.random() * 0.022,
+      warm: Math.random() > 0.35
+    });
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < motes.length; i++) {
+      const m = motes[i];
+      m.phase += m.speed;
+      m.x += m.vx + Math.sin(m.phase * 0.7) * 0.12;
+      m.y += m.vy;
+      if (m.y < -16) { m.y = h + 16; m.x = Math.random() * w; }
+      if (m.x < -16) m.x = w + 16;
+      if (m.x > w + 16) m.x = -16;
+      const alpha = 0.22 + (0.5 + 0.5 * Math.sin(m.phase)) * 0.58;
+      const grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.4);
+      if (m.warm) {
+        grad.addColorStop(0, 'rgba(255, 241, 188, ' + alpha.toFixed(3) + ')');
+        grad.addColorStop(0.45, 'rgba(232, 184, 74, ' + (alpha * 0.42).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(232, 184, 74, 0)');
+      } else {
+        grad.addColorStop(0, 'rgba(255, 252, 240, ' + alpha.toFixed(3) + ')');
+        grad.addColorStop(0.5, 'rgba(180, 210, 255, ' + (alpha * 0.32).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(180, 210, 255, 0)');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r * 3.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- scene backdrop mapping per title ---------- */
+const TITLE_SCENE = {
+  wonderful: 'img/bethlehem-starlight.webp',
+  counsellor: 'img/shepherd-hills.webp',
+  peace: 'img/shepherd-hills.webp',
+  shepherd: 'img/shepherd-hills.webp',
+  light: 'img/bethlehem-starlight.webp',
+  lamb: 'img/olive-grove-dawn.webp',
+  redeemer: 'img/olive-grove-dawn.webp',
+  bread: 'img/olive-grove-dawn.webp'
+};
+
+/* ---------- scriptural content (100% preserved for all 59 normalized Clara audio clips) ---------- */
 const TITLES=[
  {key:'wonderful',name:'Wonderful',ref:'Isaiah 9:6',
   verses:[{t:'And his name shall be called Wonderful.',r:'Isaiah 9:6'}],
@@ -80,97 +201,156 @@ const store={get(k,d){try{const v=localStorage.getItem('nos-'+k);return v?JSON.p
 
 /* ---------- HOME ---------- */
 registerView('home',{t:'Names of the Savior',ico:'i-rose',help:SAY.home});
-$('#roseArt').innerHTML=ART.roseSVG();
-$$('.tile').forEach(t=>{const k=t.dataset.art;if(k)$('.tile-img',t).innerHTML=ART.glassSVG(k)});
-$$('.tile').forEach(t=>onTap(t,()=>{SFX.tap();go(t.dataset.go)}));
+$$('.tile').forEach(t=>onTap(t,()=>{SFX.pageTurn();go(t.dataset.go)}));
 onTap($('#homeSpeak'),()=>speak(SAY.home,$('#homeSpeak')));
 
 /* ---------- 1. LANTERN GALLERY ---------- */
 const GAL={lit:new Set(store.get('gal',[])),built:false};
-function galBuild(){const wall=$('#galWall');
- wall.innerHTML=TITLES.map((t,i)=>'<button class="lantern'+(GAL.lit.has(t.key)?' lit':'')+'" data-k="'+t.key+'" aria-label="'+t.name+'"><span class="lantern-glow"></span><span class="lantern-art">'+ART.glassSVG(t.key,{dim:!GAL.lit.has(t.key)})+'</span><b>'+t.name+'</b></button>').join('');
- $$('.lantern',wall).forEach(b=>onTap(b,()=>galOpen(b.dataset.k)));GAL.built=true;galCount()}
+function galBuild(){
+  const wall=$('#galWall');
+  wall.innerHTML=TITLES.map(t=>'<button class="lantern'+(GAL.lit.has(t.key)?' lit':'')+'" data-k="'+t.key+'" aria-label="'+t.name+'"><span class="lantern-glow"></span><span class="lantern-art">'+ART.glassSVG(t.key,{dim:!GAL.lit.has(t.key)})+'</span><b>'+t.name+'</b></button>').join('');
+  $$('.lantern',wall).forEach(b=>onTap(b,()=>galOpen(b.dataset.k)));
+  GAL.built=true;
+  galCount();
+}
 function galCount(){$('#tbExtra').innerHTML='<div class="count">'+ART.starSVG()+'<span>'+GAL.lit.size+' / 8</span></div>'}
-function galLight(k){const b=$('.lantern[data-k="'+k+'"]');if(!b)return;b.classList.add('lit');const d=$('.glass-dim',b);if(d)d.style.opacity=0}
-function galOpen(k){const t=byKey(k),i=TITLES.indexOf(t);const first=!GAL.lit.has(k);
- GAL.lit.add(k);store.set('gal',[...GAL.lit]);galLight(k);galCount();
- if(first)SFX.light(i);else SFX.tap();
- const card=openModal('<button class="mx" aria-label="Close"><svg><use href="#i-close"/></svg></button>'
-  +'<div class="gal-card"><div class="gal-art"><span class="gal-halo"></span>'+ART.glassSVG(k)+'</div>'
-  +'<div class="gal-body"><div class="gal-name">'+t.name+'</div><div class="gal-ref">'+t.ref+'</div>'
-  +t.verses.map(v=>'<blockquote class="gal-verse">“'+v.t+'”<small>'+v.r+'</small></blockquote>').join('')
-  +'<p class="gal-about">'+t.about+'</p>'
-  +'<div class="gal-actions"><button class="pill" id="galSay">'+'<svg><use href="#i-speak"/></svg><span>Hear it</span></button><button class="pill gold" id="galAsk"><svg><use href="#i-heart"/></svg><span>How does Jesus do this for you?</span></button></div>'
-  +'<div class="gal-reflect" id="galReflect" hidden><p>'+t.ask+'</p></div>'
-  +'</div></div>','wide glass-modal');
- onTap($('#galSay',card),()=>speak(gallerySay(t),$('#galSay',card)));
- onTap($('#galAsk',card),()=>{const r=$('#galReflect',card);r.hidden=false;SFX.chime();speak(askSay(t),$('#galAsk',card))});
- speak(gallerySay(t),$('#galSay',card));
- if(GAL.lit.size===TITLES.length&&first){closeModal.cb=()=>{if(CUR==='gallery'){SFX.glow();sparkle(70);setTimeout(()=>speak(SAY.galleryAll,$('#helpBtn')),600)}}}}
+function galLight(k){
+  const b=$('.lantern[data-k="'+k+'"]');
+  if(!b)return;
+  b.classList.add('lit');
+  const d=$('.glass-dim',b);
+  if(d)d.style.opacity=0;
+  const bloom=document.createElement('span');
+  bloom.className='lantern-bloom';
+  b.appendChild(bloom);
+  setTimeout(()=>bloom.remove(),900);
+}
+function galOpen(k){
+  const t=byKey(k),i=TITLES.indexOf(t);
+  const first=!GAL.lit.has(k);
+  GAL.lit.add(k);store.set('gal',[...GAL.lit]);galLight(k);galCount();
+  if(first)SFX.glassChime(i);else SFX.pageTurn();
+  const banner=TITLE_SCENE[k]||'img/sanctuary-lanterns.webp';
+  const card=openModal('<button class="mx" aria-label="Close"><svg><use href="#i-close"/></svg></button>'
+    +'<div class="gal-scene-banner" style="background-image:url(\''+banner+'\')"></div>'
+    +'<div class="gal-card"><div class="gal-art"><span class="gal-halo"></span>'+ART.glassSVG(k)+'</div>'
+    +'<div class="gal-body"><div class="gal-name">'+t.name+'</div><div class="gal-ref">'+t.ref+'</div>'
+    +t.verses.map(v=>'<blockquote class="gal-verse">“'+v.t+'”<small>'+v.r+'</small></blockquote>').join('')
+    +'<p class="gal-about">'+t.about+'</p>'
+    +'<div class="gal-actions"><button class="pill" id="galSay"><svg><use href="#i-speak"/></svg><span>Hear it</span></button><button class="pill gold" id="galAsk"><svg><use href="#i-heart"/></svg><span>How does Jesus do this for you?</span></button></div>'
+    +'<div class="gal-reflect" id="galReflect" hidden><p>'+t.ask+'</p></div>'
+    +'</div></div>','wide glass-modal');
+  onTap($('#galSay',card),()=>speak(gallerySay(t),$('#galSay',card)));
+  onTap($('#galAsk',card),()=>{const r=$('#galReflect',card);r.hidden=false;SFX.chime();speak(askSay(t),$('#galAsk',card))});
+  speak(gallerySay(t),$('#galSay',card));
+  if(GAL.lit.size===TITLES.length&&first){
+    closeModal.cb=()=>{if(CUR==='gallery'){SFX.harp();sparkle(70);setTimeout(()=>speak(SAY.galleryAll,$('#helpBtn')),600)}};
+  }
+}
 registerView('gallery',{t:'Lantern Gallery',ico:'i-lantern',help:SAY.gallery,enter(){if(!GAL.built)galBuild();galCount()}});
 
 /* ---------- 2. MATCH THE NAME ---------- */
 const MAT={order:[],i:0,stars:0,tries:0,built:false,lock:false};
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function matBuild(){$('#matStars').innerHTML=SCENARIOS.map(()=>'<span class="mstar">'+ART.starSVG()+'</span>').join('');
- $('#matChoices').innerHTML=shuffle(TITLES).map(t=>'<button class="choice" data-k="'+t.key+'"><span class="choice-art">'+ART.glassSVG(t.key)+'</span><b>'+t.name+'</b></button>').join('');
- $$('.choice').forEach(b=>onTap(b,()=>matPick(b)));
- onTap($('#matSay'),()=>speak(MAT.i<SCENARIOS.length?SCENARIOS[MAT.order[MAT.i]].text:SAY.matchDone,$('#matSay')));
- onTap($('#matAgain'),()=>{SFX.tap();matStart()});
- MAT.built=true}
-function matStart(){MAT.order=shuffle(SCENARIOS.map((_,i)=>i));MAT.i=0;MAT.stars=0;MAT.lock=false;
- $('#v-match').classList.remove('done');$$('.mstar').forEach(s=>s.classList.remove('on'));$$('.choice').forEach(c=>c.classList.remove('right','wrong','hint'));
- matShow()}
-function matShow(){const s=SCENARIOS[MAT.order[MAT.i]];MAT.tries=0;MAT.lock=false;
- $('#matNum').textContent=(MAT.i+1)+' of '+SCENARIOS.length;
- $('#matText').textContent='“'+s.text+'”';$('#matEnd').hidden=true;$('#matCard').hidden=false;
- $$('.choice').forEach(c=>c.classList.remove('right','wrong','hint'));
- const wait=MAT.helpWait?9000:500;MAT.helpWait=false;setTimeout(()=>{if(CUR==='match')speak(s.text,$('#matSay'))},wait)}
-function matPick(b){if(MAT.lock||MAT.i>=SCENARIOS.length)return;const s=SCENARIOS[MAT.order[MAT.i]],t=byKey(b.dataset.k);
- if(t.key===s.key){MAT.lock=true;b.classList.add('right');SFX.star();
-  const st=$$('.mstar')[MAT.stars];if(st)st.classList.add('on');MAT.stars++;
-  speak(matchRightSay(byKey(s.key),s),$('#matSay'));
-  setTimeout(()=>{if(CUR!=='match')return;MAT.i++;if(MAT.i>=SCENARIOS.length)matEnd();else matShow()},6500);
- }else{MAT.tries++;b.classList.add('wrong');SFX.soft();setTimeout(()=>b.classList.remove('wrong'),700);
-  speak(SAY.matchWrong,$('#matSay'));
-  if(MAT.tries>=2){const c=$('.choice[data-k="'+s.key+'"]');if(c)c.classList.add('hint')}}}
-function matEnd(){$('#matCard').hidden=true;$('#matEnd').hidden=false;$('#v-match').classList.add('done');SFX.cheer();sparkle(80);
- onTap($('#matEndSay'),()=>speak(SAY.matchDone,$('#matEndSay')));speak(SAY.matchDone,$('#matEndSay'))}
+function matBuild(){
+  $('#matStars').innerHTML=SCENARIOS.map(()=>'<span class="mstar">'+ART.starSVG()+'</span>').join('');
+  $('#matChoices').innerHTML=shuffle(TITLES).map(t=>'<button class="choice" data-k="'+t.key+'"><span class="choice-art">'+ART.glassSVG(t.key)+'</span><b>'+t.name+'</b></button>').join('');
+  $$('.choice').forEach(b=>onTap(b,()=>matPick(b)));
+  onTap($('#matSay'),()=>speak(MAT.i<SCENARIOS.length?SCENARIOS[MAT.order[MAT.i]].text:SAY.matchDone,$('#matSay')));
+  onTap($('#matAgain'),()=>{SFX.pageTurn();matStart()});
+  MAT.built=true;
+}
+function matStart(){
+  MAT.order=shuffle(SCENARIOS.map((_,i)=>i));MAT.i=0;MAT.stars=0;MAT.lock=false;
+  $('#v-match').classList.remove('done');$$('.mstar').forEach(s=>s.classList.remove('on'));$$('.choice').forEach(c=>c.classList.remove('right','wrong','hint'));
+  matShow();
+}
+function matShow(){
+  const s=SCENARIOS[MAT.order[MAT.i]];MAT.tries=0;MAT.lock=false;
+  $('#matNum').textContent='Moment '+(MAT.i+1)+' of '+SCENARIOS.length;
+  $('#matText').textContent='“'+s.text+'”';$('#matEnd').hidden=true;$('#matCard').hidden=false;
+  const bg=$('#matBg');if(bg&&TITLE_SCENE[s.key])bg.style.backgroundImage="url('"+TITLE_SCENE[s.key]+"')";
+  $$('.choice').forEach(c=>c.classList.remove('right','wrong','hint'));
+  const wait=MAT.helpWait?9000:500;MAT.helpWait=false;
+  setTimeout(()=>{if(CUR==='match')speak(s.text,$('#matSay'))},wait);
+}
+function matPick(b){
+  if(MAT.lock||MAT.i>=SCENARIOS.length)return;
+  const s=SCENARIOS[MAT.order[MAT.i]],t=byKey(b.dataset.k);
+  if(t.key===s.key){
+    MAT.lock=true;b.classList.add('right');SFX.star();
+    const st=$$('.mstar')[MAT.stars];if(st)st.classList.add('on');MAT.stars++;
+    speak(matchRightSay(byKey(s.key),s),$('#matSay'));
+    setTimeout(()=>{if(CUR!=='match')return;MAT.i++;if(MAT.i>=SCENARIOS.length)matEnd();else matShow()},6500);
+  }else{
+    MAT.tries++;b.classList.add('wrong');SFX.soft();setTimeout(()=>b.classList.remove('wrong'),700);
+    speak(SAY.matchWrong,$('#matSay'));
+    if(MAT.tries>=2){const c=$('.choice[data-k="'+s.key+'"]');if(c)c.classList.add('hint')}
+  }
+}
+function matEnd(){
+  $('#matCard').hidden=true;$('#matEnd').hidden=false;$('#v-match').classList.add('done');
+  SFX.harp();sparkle(80);
+  onTap($('#matEndSay'),()=>speak(SAY.matchDone,$('#matEndSay')));
+  speak(SAY.matchDone,$('#matEndSay'));
+}
 registerView('match',{t:'Match the Name',ico:'i-star',help:SAY.match,enter(){if(!MAT.built)matBuild();MAT.helpWait=!VIEWS.match.heard;matStart()}});
 
 /* ---------- 3. ISAIAH 9:6 ECHO ---------- */
 const ECHO={n:0,built:false};
-function echoBuild(){$('#echoVerse').innerHTML=PHRASES.map((p,i)=>'<button class="phrase" data-i="'+i+'">'+p+'</button>').join('');
- $$('.phrase').forEach(b=>onTap(b,()=>echoTap(+b.dataset.i)));
- onTap($('#echoSay'),()=>speak(ECHO.n>=PHRASES.length?SAY.echoDone:SAY.echo,$('#echoSay')));
- onTap($('#echoAgain'),()=>{SFX.tap();echoReset();speak(SAY.echo,$('#echoSay'))});
- ECHO.built=true}
-function echoReset(){ECHO.n=0;$('#v-echo').classList.remove('done');$$('.phrase').forEach((b,i)=>{b.classList.remove('lit','next');if(i===0)b.classList.add('next')});$('#echoDone').hidden=true}
-function echoTap(i){const b=$$('.phrase')[i];
- if(i<ECHO.n){SFX.tap();speak(PHRASES[i].replace(/[,:]$/,''),null);return}
- if(ECHO.n>=PHRASES.length)return;
- if(i!==ECHO.n){b.classList.add('shake');SFX.soft();setTimeout(()=>b.classList.remove('shake'),500);speak(SAY.echoWrong,$('#helpBtn'));return}
- b.classList.remove('next');b.classList.add('lit');SFX.phrase(i);ECHO.n++;
- speak(PHRASES[i].replace(/[,:]$/,''),null);
- if(ECHO.n<PHRASES.length)$$('.phrase')[ECHO.n].classList.add('next');
- else{setTimeout(()=>{if(CUR!=='echo')return;$('#v-echo').classList.add('done');$('#echoDone').hidden=false;SFX.glow();sparkle(60);speak(SAY.echoDone,$('#echoSay'))},1800)}}
+function echoBuild(){
+  $('#echoVerse').innerHTML=PHRASES.map((p,i)=>'<button class="phrase" data-i="'+i+'">'+p+'</button>').join('');
+  $$('.phrase').forEach(b=>onTap(b,()=>echoTap(+b.dataset.i)));
+  onTap($('#echoSay'),()=>speak(ECHO.n>=PHRASES.length?SAY.echoDone:SAY.echo,$('#echoSay')));
+  onTap($('#echoAgain'),()=>{SFX.pageTurn();echoReset();speak(SAY.echo,$('#echoSay'))});
+  ECHO.built=true;
+}
+function echoReset(){
+  ECHO.n=0;$('#v-echo').classList.remove('done');
+  $$('.phrase').forEach((b,i)=>{b.classList.remove('lit','next');if(i===0)b.classList.add('next')});
+  $('#echoDone').hidden=true;
+  const h=$('#echoHint');if(h)h.textContent='Tap the glowing phrase to light the verse';
+}
+function echoTap(i){
+  const b=$$('.phrase')[i];
+  if(i<ECHO.n){SFX.tap();speak(PHRASES[i].replace(/[,:]$/,''),null);return}
+  if(ECHO.n>=PHRASES.length)return;
+  if(i!==ECHO.n){b.classList.add('shake');SFX.soft();setTimeout(()=>b.classList.remove('shake'),500);speak(SAY.echoWrong,$('#helpBtn'));return}
+  b.classList.remove('next');b.classList.add('lit');SFX.phrase(i);ECHO.n++;
+  speak(PHRASES[i].replace(/[,:]$/,''),null);
+  if(ECHO.n<PHRASES.length){
+    $$('.phrase')[ECHO.n].classList.add('next');
+  }else{
+    const h=$('#echoHint');if(h)h.textContent='Every phrase is shining!';
+    setTimeout(()=>{if(CUR!=='echo')return;$('#v-echo').classList.add('done');$('#echoDone').hidden=false;SFX.harp();sparkle(60);speak(SAY.echoDone,$('#echoSay'))},1800);
+  }
+}
 registerView('echo',{t:'Isaiah 9:6',ico:'i-book',help:SAY.echo,enter(){if(!ECHO.built)echoBuild();echoReset()}});
 
 /* ---------- 4. MY CHRISTMAS NAME CARD ---------- */
 const CARD={pick:store.get('card',null),built:false};
-function cardBuild(){$('#cardPick').innerHTML=TITLES.map(t=>'<button class="pick" data-k="'+t.key+'"><span class="pick-art">'+ART.glassSVG(t.key)+'</span><b>'+t.name+'</b></button>').join('');
- $$('.pick').forEach(b=>onTap(b,()=>cardShow(b.dataset.k,true)));
- onTap($('#cardBack'),()=>{SFX.tap();$('#v-card').classList.remove('show');stopSpeak()});
- onTap($('#cardSay'),()=>{if(CARD.pick)speak(cardSay(byKey(CARD.pick)),$('#cardSay'))});
- CARD.built=true}
-function cardShow(k,talk){const t=byKey(k);CARD.pick=k;store.set('card',k);
- $('#cardArt').innerHTML=ART.glassSVG(k);$('#cardName').textContent=t.name;$('#cardVerse').textContent='“'+t.verses[0].t+'”';$('#cardRef').textContent=t.verses[0].r;$('#cardBless').textContent=t.bless;
- $$('.pick').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
- $('#v-card').classList.add('show');SFX.glow();
- if(talk)setTimeout(()=>{if(CUR==='card')speak(cardSay(t),$('#cardSay'))},500)}
+function cardBuild(){
+  $('#cardPick').innerHTML=TITLES.map(t=>'<button class="pick" data-k="'+t.key+'"><span class="pick-art">'+ART.glassSVG(t.key)+'</span><b>'+t.name+'</b></button>').join('');
+  $$('.pick').forEach(b=>onTap(b,()=>cardShow(b.dataset.k,true)));
+  onTap($('#cardBack'),()=>{SFX.pageTurn();$('#v-card').classList.remove('show');stopSpeak()});
+  onTap($('#cardSay'),()=>{if(CARD.pick)speak(cardSay(byKey(CARD.pick)),$('#cardSay'))});
+  CARD.built=true;
+}
+function cardShow(k,talk){
+  const t=byKey(k);CARD.pick=k;store.set('card',k);
+  $('#cardArt').innerHTML=ART.glassSVG(k);
+  $('#cardName').textContent=t.name;
+  $('#cardVerse').textContent='“'+t.verses[0].t+'”';
+  $('#cardRef').textContent=t.verses[0].r;
+  $('#cardBless').textContent=t.bless;
+  $$('.pick').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#v-card').classList.add('show');
+  SFX.harp();
+  if(talk)setTimeout(()=>{if(CUR==='card')speak(cardSay(t),$('#cardSay'))},500);
+}
 registerView('card',{t:'My Christmas Name Card',ico:'i-card',help:SAY.card,enter(){if(!CARD.built)cardBuild();if(CARD.pick&&byKey(CARD.pick))cardShow(CARD.pick,false);else $('#v-card').classList.remove('show')}});
 
-/* narration list, for recording voices later */
+/* narration list */
 window.NOS_LINES=(()=>{const L=[{id:'home',text:SAY.home},{id:'gallery_help',text:SAY.gallery}];
  TITLES.forEach(t=>L.push({id:'gallery_'+t.key,text:gallerySay(t)}));TITLES.forEach(t=>L.push({id:'reflect_'+t.key,text:askSay(t)}));
  L.push({id:'gallery_all',text:SAY.galleryAll},{id:'match_help',text:SAY.match});
@@ -180,6 +360,4 @@ window.NOS_LINES=(()=>{const L=[{id:'home',text:SAY.home},{id:'gallery_help',tex
  L.push({id:'echo_wrong',text:SAY.echoWrong},{id:'echo_done',text:SAY.echoDone},{id:'card_help',text:SAY.card});
  TITLES.forEach(t=>L.push({id:'card_'+t.key,text:cardSay(t)}));return L})();
 
-// falling snow / starlight
-$$('.snowfall').forEach(box=>{let h='';for(let i=0;i<40;i++)h+='<i style="left:'+rnd(0,100).toFixed(1)+'%;--s:'+rnd(2,6).toFixed(1)+'px;--o:'+rnd(.3,.9).toFixed(2)+';--t:'+rnd(8,16).toFixed(1)+'s;--d:'+(-rnd(0,15)).toFixed(1)+'s;--dx:'+rnd(-60,60).toFixed(0)+'px"></i>';box.innerHTML=h});
 window.__ready=true;

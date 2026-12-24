@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0d1028">
-<title>Names of the Savior</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%231a2350%22 stroke=%22%23e8b84a%22 stroke-width=%226%22/%3E%3Cpath d=%22M50 14l10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z%22 fill=%22%23f6d36b%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1024">
+<title>Names of the Savior · Stewart Homeschooling Resources</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23151d3f%22 stroke=%22%23e8b84a%22 stroke-width=%226%22/%3E%3Cpath d=%22M50 14l10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z%22 fill=%22%23f6d36b%22/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IMFell.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +21,7 @@
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-star8" viewBox="0 0 24 24"><path d="M12 1l2.2 6.8L21 6l-4.2 5.4L23 12l-6.2.6L21 18l-6.8-1.8L12 23l-2.2-6.8L3 18l4.2-5.4L1 12l6.2-.6L3 6l6.8 1.8z" fill="currentColor"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c3.5-1.5 7-1.2 10 1v14c-3-2.2-6.5-2.5-10-1zM22 5c-3.5-1.5-7-1.2-10 1v14c3-2.2 6.5-2.5 10-1z" fill="currentColor"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11A4.7 4.7 0 0112 6.6 4.7 4.7 0 0120.5 10c0 5.8-8.5 11-8.5 11z" fill="currentColor"/></symbol>
   <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 2h6v2H9zM7 5h10l1 3H6z" fill="currentColor"/><path d="M7 8h10v11H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10c1.6 1.8 2 2.8 2 3.6a2 2 0 01-4 0c0-.8.4-1.8 2-3.6z" fill="currentColor"/><path d="M6 19h12v2H6z" fill="currentColor"/></symbol>
@@ -26,6 +29,10 @@
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2l-2.5 1.4.6-2.8L8 11l2.8-.3z" fill="currentColor"/></symbol>
  </defs>
 </svg>
+
+<canvas id="lightCanvas" aria-hidden="true"></canvas>
+<div class="grain-overlay" aria-hidden="true"></div>
+
 <div id="app">
   <header class="topbar">
     <button class="tb-btn home" id="homeBtn" aria-label="Home"><svg><use href="#i-home"/></svg></button>
@@ -36,85 +43,159 @@
 
   <!-- HOME -->
   <main class="view on" id="v-home">
-    <div class="night"></div>
-    <div class="snowfall" id="homeSnow"></div>
-    <a class="site-home" href="../" aria-label="Stewart Homeschool home"><svg><use href="#i-home"/></svg><span>Stewart Homeschool</span></a>
-    <div class="home-inner">
-      <div class="home-rose" id="roseArt"></div>
-      <div class="home-head">
-        <div class="kicker">Isaiah 9:6 &amp; Book of Mormon titles</div>
-        <h1>Names of the Savior</h1>
-        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+    <div class="scene-bg" style="background-image:url('img/sanctuary-lanterns.webp')"></div>
+    <div class="scene-vignette home-vignette"></div>
+
+    <div class="home-chrome">
+      <a class="home-back" href="../" aria-label="Back to Stewart Homeschool">
+        <svg><use href="#i-home"/></svg>
+        <span>Stewart Homeschool</span>
+      </a>
+      <div class="home-badge">
+        <svg><use href="#i-star8"/></svg>
+        <span>Stewart Homeschooling Resources</span>
       </div>
-      <div class="tiles">
-        <button class="tile" data-go="gallery" data-art="light"><span class="tile-img"></span><span class="tile-badge"><svg><use href="#i-lantern"/></svg></span><b>Lantern Gallery</b></button>
-        <button class="tile" data-go="match" data-art="shepherd"><span class="tile-img"></span><span class="tile-badge"><svg><use href="#i-star"/></svg></span><b>Match the Name</b></button>
-        <button class="tile" data-go="echo" data-art="peace"><span class="tile-img"></span><span class="tile-badge"><svg><use href="#i-book"/></svg></span><b>Isaiah 9:6</b></button>
-        <button class="tile" data-go="card" data-art="wonderful"><span class="tile-img"></span><span class="tile-badge"><svg><use href="#i-card"/></svg></span><b>My Christmas Name Card</b></button>
+    </div>
+
+    <div class="home-content">
+      <div class="home-hero">
+        <div class="home-eyebrow">ISAIAH 9:6 &nbsp;&middot;&nbsp; BOOK OF MORMON TITLES</div>
+        <div class="home-title-row">
+          <h1 class="home-title">Names of the Savior</h1>
+          <button class="gold-speak-btn" id="homeSpeak" aria-label="Read aloud">
+            <svg><use href="#i-speak"/></svg>
+          </button>
+        </div>
+        <p class="home-sub">Step into the lantern gallery and discover eight sacred names of Jesus Christ.</p>
       </div>
+
+      <nav class="chapter-grid" aria-label="Activities">
+        <button class="chap-plate tile" data-go="gallery">
+          <div class="chap-art" style="background-image:url('img/sanctuary-lanterns.webp')">
+            <span class="chap-icon"><svg><use href="#i-lantern"/></svg></span>
+          </div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter I</span>
+            <strong>Lantern Gallery</strong>
+            <span class="chap-hint">Light 8 stained-glass windows</span>
+          </div>
+        </button>
+
+        <button class="chap-plate tile" data-go="match">
+          <div class="chap-art" style="background-image:url('img/shepherd-hills.webp')">
+            <span class="chap-icon"><svg><use href="#i-star"/></svg></span>
+          </div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter II</span>
+            <strong>Match the Name</strong>
+            <span class="chap-hint">Match each moment to His title</span>
+          </div>
+        </button>
+
+        <button class="chap-plate tile" data-go="echo">
+          <div class="chap-art" style="background-image:url('img/bethlehem-starlight.webp')">
+            <span class="chap-icon"><svg><use href="#i-book"/></svg></span>
+          </div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter III</span>
+            <strong>Isaiah 9:6</strong>
+            <span class="chap-hint">Light the verse phrase by phrase</span>
+          </div>
+        </button>
+
+        <button class="chap-plate tile" data-go="card">
+          <div class="chap-art" style="background-image:url('img/olive-grove-dawn.webp')">
+            <span class="chap-icon"><svg><use href="#i-card"/></svg></span>
+          </div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter IV</span>
+            <strong>My Christmas Name Card</strong>
+            <span class="chap-hint">Choose your keepsake name</span>
+          </div>
+        </button>
+      </nav>
     </div>
   </main>
 
   <!-- 1. LANTERN GALLERY -->
   <main class="view" id="v-gallery">
-    <div class="stone"></div>
-    <section class="gal-wall" id="galWall"></section>
+    <div class="scene-bg" style="background-image:url('img/sanctuary-lanterns.webp')"></div>
+    <div class="scene-vignette gal-vignette"></div>
+    <div class="view-scroll">
+      <div class="gal-intro">Tap any stained-glass window to kindle its light and hear His name.</div>
+      <section class="gal-wall" id="galWall"></section>
+    </div>
   </main>
 
-  <!-- 2. MATCH -->
+  <!-- 2. MATCH THE NAME -->
   <main class="view" id="v-match">
-    <div class="stone"></div>
-    <section class="mat-top">
-      <div class="mat-stars" id="matStars"></div>
-      <div class="mat-card" id="matCard">
-        <button class="mini-speak big" id="matSay" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
-        <div class="mat-words"><small id="matNum"></small><p id="matText"></p></div>
-      </div>
-      <div class="mat-end" id="matEnd" hidden>
-        <button class="mini-speak big" id="matEndSay" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
-        <div class="mat-words"><p>You lit all eight stars!</p><small>Jesus has many names, and every one of them is a gift to us.</small></div>
-        <button class="pill gold" id="matAgain"><svg><use href="#i-reset"/></svg><span>Play again</span></button>
-      </div>
-    </section>
-    <section class="mat-choices" id="matChoices"></section>
+    <div class="scene-bg" id="matBg" style="background-image:url('img/shepherd-hills.webp')"></div>
+    <div class="scene-vignette mat-vignette"></div>
+    <div class="view-scroll mat-wrap">
+      <section class="mat-top">
+        <div class="mat-stars" id="matStars"></div>
+        <div class="mat-card" id="matCard">
+          <button class="gold-speak-btn" id="matSay" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+          <div class="mat-words"><small id="matNum"></small><p id="matText"></p></div>
+        </div>
+        <div class="mat-end" id="matEnd" hidden>
+          <button class="gold-speak-btn" id="matEndSay" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+          <div class="mat-words"><p>You lit all eight stars!</p><small>Jesus has many names, and every one of them is a gift to us.</small></div>
+          <button class="pill gold" id="matAgain"><svg><use href="#i-reset"/></svg><span>Play again</span></button>
+        </div>
+      </section>
+      <section class="mat-choices" id="matChoices"></section>
+    </div>
   </main>
 
   <!-- 3. ISAIAH 9:6 -->
   <main class="view" id="v-echo">
-    <div class="stone"></div>
-    <section class="echo-scroll">
-      <div class="echo-head"><small>Isaiah 9:6</small><b>For unto us a child is born</b></div>
-      <div class="echo-verse" id="echoVerse"></div>
-      <div class="echo-done" id="echoDone" hidden>
-        <button class="mini-speak big" id="echoSay" aria-label="Read the whole verse"><svg><use href="#i-speak"/></svg></button>
-        <span>You lit the whole verse! Say it all together.</span>
-        <button class="pill gold" id="echoAgain"><svg><use href="#i-reset"/></svg><span>Again</span></button>
-      </div>
-    </section>
+    <div class="scene-bg" style="background-image:url('img/bethlehem-starlight.webp')"></div>
+    <div class="scene-vignette echo-vignette"></div>
+    <div class="view-scroll echo-wrap">
+      <section class="echo-scroll">
+        <div class="echo-ornament" aria-hidden="true"><svg><use href="#i-star8"/></svg></div>
+        <div class="echo-head">
+          <small>Isaiah 9:6</small>
+          <b>For unto us a child is born</b>
+          <span class="echo-hint" id="echoHint">Tap the glowing phrase to light the verse</span>
+        </div>
+        <div class="echo-verse" id="echoVerse"></div>
+        <div class="echo-done" id="echoDone" hidden>
+          <button class="gold-speak-btn" id="echoSay" aria-label="Read the whole verse"><svg><use href="#i-speak"/></svg></button>
+          <span>You lit the whole verse! Say it all together.</span>
+          <button class="pill gold" id="echoAgain"><svg><use href="#i-reset"/></svg><span>Again</span></button>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <!-- 4. NAME CARD -->
+  <!-- 4. MY CHRISTMAS NAME CARD -->
   <main class="view" id="v-card">
-    <div class="stone"></div>
-    <section class="card-pick" id="cardPickWrap">
-      <p class="card-prompt">Pick one name of Jesus to remember this Christmas.</p>
-      <div class="card-grid" id="cardPick"></div>
-    </section>
-    <section class="card-show" id="cardShow">
-      <div class="keepsake">
-        <div class="keep-glow"></div>
-        <div class="keep-top">My Christmas Name</div>
-        <div class="keep-art" id="cardArt"></div>
-        <div class="keep-name" id="cardName"></div>
-        <div class="keep-verse" id="cardVerse"></div>
-        <div class="keep-ref" id="cardRef"></div>
-        <div class="keep-bless" id="cardBless"></div>
-        <div class="keep-actions">
-          <button class="mini-speak big" id="cardSay" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
-          <button class="pill" id="cardBack"><svg><use href="#i-left"/></svg><span>Pick another</span></button>
+    <div class="scene-bg" style="background-image:url('img/olive-grove-dawn.webp')"></div>
+    <div class="scene-vignette card-vignette"></div>
+    <div class="view-scroll card-wrap">
+      <section class="card-pick" id="cardPickWrap">
+        <p class="card-prompt">Pick one name of Jesus to remember this Christmas.</p>
+        <div class="card-grid" id="cardPick"></div>
+      </section>
+      <section class="card-show" id="cardShow">
+        <div class="keepsake">
+          <div class="keep-inner">
+            <div class="keep-top">My Christmas Name</div>
+            <div class="keep-art" id="cardArt"></div>
+            <div class="keep-name" id="cardName"></div>
+            <div class="keep-verse" id="cardVerse"></div>
+            <div class="keep-ref" id="cardRef"></div>
+            <div class="keep-bless" id="cardBless"></div>
+            <div class="keep-actions">
+              <button class="gold-speak-btn" id="cardSay" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+              <button class="pill dark" id="cardBack"><svg><use href="#i-left"/></svg><span>Pick another</span></button>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>

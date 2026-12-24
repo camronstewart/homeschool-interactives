@@ -7,7 +7,7 @@ function mtRender(){
   const st=$('#mtStage');mtProgress();
   if(MT.i>=MT.order.length){mtFinish();return}
   const p=PBY[MT.order[MT.i]];
-  const picks=MT.step===1?shuffle([p.id,...shuffle(PROPHETS.filter(x=>x.id!==p.id).map(x=>x.id)).slice(0,2)]):shuffle([p.id,...shuffle(PROPHETS.filter(x=>x.id!==p.id).map(x=>x.id)).slice(0,2)]);
+  const picks=shuffle([p.id,...shuffle(PROPHETS.filter(x=>x.id!==p.id).map(x=>x.id)).slice(0,2)]);
   const clueLine=`Clue: ${p.clue}`;
   st.innerHTML=`<div class="mt-wrap">
     <div class="mt-trail">${MT.order.map((id,k)=>`<span class="mt-pip ${MT.done.includes(id)?'done':''} ${k===MT.i?'cur':''}"></span>`).join('')}</div>
@@ -47,15 +47,15 @@ function mtPick(b,p){
 function mtFinish(){
   PROG.matched=true;saveProg();SFX.joy();confetti(90);
   $('#mtStage').innerHTML=`<div class="mt-wrap mt-fin">
-    <div class="mt-fin-star"><svg viewBox="0 0 100 100"><polygon points="${starPts(50,50,46,19)}" fill="#ffe08a" stroke="#d09a2a" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="mt-fin-banner"><img src="img/christmas-night.webp" alt=""></div>
     <h2>Every clue came true!</h2>
     <div class="mt-fin-row">${PROPHETS.map(p=>`<span class="mt-fin-port">${portraitSVG(p)}</span>`).join('')}</div>
     <p>${LINES.matchDone}</p>
-    <div class="mt-fin-btns">${speakBtnHTML('mini-speak')}<button class="pill" id="mtAgain"><svg><use href="#i-reset"/></svg> Play again</button>${nightUnlocked()?`<button class="pill gold" id="mtNight">Open the golden seal</button>`:''}</div>
+    <div class="mt-fin-btns">${speakBtnHTML('mini-speak')}<button class="pill parch" id="mtAgain"><svg><use href="#i-reset"/></svg> Play again</button>${nightUnlocked()?`<button class="pill gold" id="mtNight">Open the golden seal</button>`:''}</div>
   </div>`;
   const sb=$('.mt-fin .mini-speak');onTap(sb,()=>speak(LINES.matchDone,sb));
   onTap($('#mtAgain'),()=>{SFX.tap();mtStart()});
-  const nb=$('#mtNight');if(nb)onTap(nb,()=>{SFX.tap();go('night')});
+  const nb=$('#mtNight');if(nb)onTap(nb,()=>{SFX.page();go('night')});
   speak(LINES.matchDone,sb);
 }
 function fulfilIcon(id){
@@ -67,7 +67,7 @@ function fulfilIcon(id){
    abinadi:'<path d="M30 4v34" stroke="#ffe08a" stroke-width="4" stroke-linecap="round"/><path d="M18 28l12 14 12-14" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="30" cy="52" rx="20" ry="5" fill="#f4e3b2"/>',
    benjamin:'<rect x="10" y="12" width="40" height="36" rx="4" fill="#fbf3df" stroke="#b58b4a" stroke-width="2.5"/><text x="30" y="35" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="15" fill="#7a5230">Mary</text>',
    alma:'<path d="M6 50 L22 22 L34 38 L42 28 L54 50Z" fill="#8d86b8"/><rect x="24" y="42" width="14" height="9" fill="#e9d3a3"/><polygon points="'+starPts(30,12,8,3.5)+'" fill="#fff1b0"/>',
-   samuel:`<rect x="4" y="8" width="52" height="44" rx="6" fill="#f7d98a"/><polygon points="${starPts(30,28,18,7.5)}" fill="#fff" stroke="#d09a2a" stroke-width="2"/><path d="M30 2v-0" />`
+   samuel:`<rect x="4" y="8" width="52" height="44" rx="6" fill="#f7d98a"/><polygon points="${starPts(30,28,18,7.5)}" fill="#fff" stroke="#d09a2a" stroke-width="2"/>`
   };
   return `<svg viewBox="0 0 60 60" aria-hidden="true">${s[id]}</svg>`;
 }

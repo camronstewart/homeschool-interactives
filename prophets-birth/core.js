@@ -2,19 +2,20 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a);
 const isPhone=()=>innerWidth<720;
+
 // tap helper: fires on pointerup if the finger didn't travel (so scrolling strips still scroll)
 function onTap(el,fn){if(!el)return;let sx=0,sy=0,id=null;
   el.addEventListener('pointerdown',e=>{id=e.pointerId;sx=e.clientX;sy=e.clientY});
   el.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;if(Math.hypot(e.clientX-sx,e.clientY-sy)<14){unlockAudio();fn(e)}});
   el.addEventListener('pointercancel',()=>{id=null});
-  el.addEventListener('click',e=>{if(e.detail===0){unlockAudio();fn(e)}}); // keyboard
+  el.addEventListener('click',e=>{if(e.detail===0){unlockAudio();fn(e)}});
 }
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('dblclick',e=>e.preventDefault());
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&(t.clientX<24||t.clientX>innerWidth-24)){if(e.cancelable)e.preventDefault()}},{passive:false});
 
-/* ---------- sound (all made in the browser) ---------- */
+/* ---------- tactile Web Audio sound effects ---------- */
 let AC=null,MASTER=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MASTER=AC.createGain();MASTER.gain.value=.8;MASTER.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
 const SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
@@ -31,23 +32,36 @@ function env(g,t,a,peak,dec,end=0.0001){g.gain.setValueAtTime(0.0001,t);g.gain.e
 function noise({t=0,dur=.4,type='lowpass',f=1200,f2=null,q=1,vol=.5,a=.01}={}){const c=ac();if(!c)return;const T=c.currentTime+t;const s=c.createBufferSource();s.buffer=noiseBuf();s.loop=true;
   const fl=c.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,T);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,T+dur);fl.Q.value=q;const g=c.createGain();env(g,T,a,vol,dur);s.connect(fl);fl.connect(g);g.connect(MASTER);s.start(T,Math.random());s.stop(T+a+dur+.05)}
 function tone({t=0,f=440,f2=null,dur=.3,type='sine',vol=.3,a=.01}={}){const c=ac();if(!c)return;const T=c.currentTime+t;const o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+dur);const g=c.createGain();env(g,T,a,vol,dur);o.connect(g);g.connect(MASTER);o.start(T);o.stop(T+a+dur+.05)}
-function mbox({t=0,f=880,dur=1.1,vol=.16}={}){tone({t,f,dur,type:'sine',vol,a:.003});tone({t,f:f*2,dur:dur*.45,type:'sine',vol:vol*.35,a:.002});tone({t,f:f*3.01,dur:dur*.2,type:'sine',vol:vol*.12,a:.002})}
+function harp({t=0,f=523,dur=1.35,vol=.14}={}){
+  tone({t,f,dur,type:'triangle',vol,a:.004});
+  tone({t,f:f*2,dur:dur*.55,type:'sine',vol:vol*.42,a:.003});
+  tone({t,f:f*3,dur:dur*.24,type:'sine',vol:vol*.14,a:.002});
+}
 const SFX={
- tap(){tone({f:660,f2:880,dur:.08,type:'triangle',vol:.12})},
- chime(){[784,988,1175].forEach((f,i)=>mbox({t:i*.09,f,dur:1.2,vol:.12}))},
- good(){[659,784,988,1319].forEach((f,i)=>mbox({t:i*.1,f,dur:1.3,vol:.13}))},
- soft(){tone({f:330,f2:260,dur:.25,type:'triangle',vol:.1})},
- unroll(){noise({dur:.9,type:'bandpass',f:600,f2:1800,q:.8,vol:.16,a:.15});noise({t:.3,dur:.5,type:'bandpass',f:1400,q:1,vol:.08,a:.1})},
- seal(){[523,659,784,1047,1319,1568].forEach((f,i)=>mbox({t:i*.14,f,dur:1.8,vol:.11}))},
- glow(){[523,659,784,1047,1319].forEach((f,i)=>mbox({t:i*.12,f,dur:1.6,vol:.1}))},
- joy(){SFX.glow();setTimeout(()=>[1047,1319,1568,2093].forEach((f,i)=>mbox({t:i*.13,f,dur:1.6,vol:.09})),600)}
+  tap(){tone({f:520,f2:740,dur:.07,type:'triangle',vol:.1});noise({dur:.05,type:'bandpass',f:1900,q:1.6,vol:.06,a:.004})},
+  page(){noise({dur:.22,type:'bandpass',f:1100,f2:2400,q:1.1,vol:.11,a:.03});tone({t:.02,f:440,f2:587,dur:.09,type:'sine',vol:.05})},
+  chime(){[587.3,739.9,880,1174.7].forEach((f,i)=>harp({t:i*.07,f,dur:1.3,vol:.11}))},
+  good(){[523.3,659.3,784,1046.5,1318.5].forEach((f,i)=>harp({t:i*.075,f,dur:1.4,vol:.12}))},
+  soft(){tone({f:290,f2:220,dur:.24,type:'triangle',vol:.09});tone({t:.08,f:210,f2:180,dur:.2,type:'sine',vol:.06})},
+  unroll(){
+    noise({dur:.88,type:'bandpass',f:520,f2:1950,q:.85,vol:.17,a:.12});
+    noise({t:.24,dur:.56,type:'bandpass',f:1500,f2:900,q:1.2,vol:.09,a:.08});
+    tone({t:.06,f:180,f2:130,dur:.22,type:'triangle',vol:.06,a:.02});
+  },
+  seal(){
+    tone({f:140,f2:68,dur:.24,type:'sine',vol:.22,a:.005});
+    noise({dur:.12,type:'lowpass',f:900,q:.9,vol:.14,a:.004});
+    [392,523.3,659.3,784,1046.5,1318.5,1568].forEach((f,i)=>harp({t:.09+i*.095,f,dur:2.0,vol:.11}));
+  },
+  glow(){[523.3,659.3,784,987.8,1318.5].forEach((f,i)=>harp({t:i*.1,f,dur:1.8,vol:.1}))},
+  joy(){SFX.glow();setTimeout(()=>[1046.5,1318.5,1568,2093].forEach((f,i)=>harp({t:i*.11,f,dur:1.7,vol:.09})),520)}
 };
 
-/* ---------- read aloud (recorded clips when available + device voice fallback) ---------- */
+/* ---------- read aloud (72 normalized ElevenLabs James clips + device fallback) ---------- */
 let VOICE=null;
 function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samantha|Karen|Moira|Daniel/.test(x.name)&&/^en/.test(x.lang))||v.find(x=>/^en[-_]US/i.test(x.lang)&&/Google|Natural|Enhanced|Premium/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-// Map each exact narration line to a recorded clip name in audio/ (without .mp3). Empty until clips are recorded.
+
 const AUDIO_EXACT={
   "Welcome to Prophets Who Saw His Birth! Long before the first Christmas, prophets in the Bible and the Book of Mormon saw that Jesus would be born. Tap a picture to begin. Unroll the prophecy scroll. Connect the clue to Christmas night. Old World and New World together. And the night every promise came true.":"01_home",
   "Unroll the prophecy scroll. Tap each prophet to hear the clue he saw about the birth of Jesus, and see how many years before Bethlehem he lived. Swipe the scroll to see all eight prophets.":"02_scroll_help",
@@ -122,6 +136,7 @@ const AUDIO_EXACT={
   "Alma said: He shall be born of Mary, at Jerusalem, which is the land of our forefathers. It came true! Jesus was born of Mary in Bethlehem, near Jerusalem, the land of their forefathers.":"71_night_alma",
   "Samuel the Lamanite said: In five years the Son of God would come. There would be a day, a night, and a day with no darkness, and a new star. It came true! Five years later, when Jesus was born, the night in the New World stayed light, and a new star appeared.":"72_night_samuel"
 };
+
 function resolveAudioClips(text){
   const raw=typeof text==='function'?text():text;
   const t=(typeof raw==='string'?raw:String(raw||'')).replace(/\s+/g,' ').trim();
@@ -183,25 +198,37 @@ try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&Array.isArray(
 function saveProg(){try{localStorage.setItem(STORE,JSON.stringify(PROG))}catch(e){}}
 function markSeen(id){if(!PROG.seen.includes(id)){PROG.seen.push(id);saveProg()}updateNightTile()}
 function nightUnlocked(){return PROG.seen.length>=PROPHETS.length}
-function updateNightTile(){const n=PROG.seen.length,u=nightUnlocked();$('#nightTile').classList.toggle('locked',!u);$('#nightLock').style.display=u?'none':'';
-  $('#nightTileSub').textContent=u?'open the golden seal':(n?`${n} of 8 prophets met`:'meet the prophets first')}
+function updateNightTile(){
+  const n=PROG.seen.length,u=nightUnlocked();
+  $('#nightTile').classList.toggle('locked',!u);
+  $('#nightLock').style.display=u?'none':'';
+  $('#nightTileSub').textContent=u?'open the golden seal':(n?`${n} of 8 prophets met`:'meet the prophets first');
+}
 
 /* ---------- views ---------- */
 const VIEWS={home:{t:'Prophets Who Saw His Birth',ico:'i-star',help:LINES.home}};
 let CUR='home';document.body.dataset.view='home';
 function registerView(id,cfg){VIEWS[id]=cfg}
-let lastGo=0;function go(id){if(!VIEWS[id])return;lastGo=Date.now();stopSpeak();closeModal(true);
+let lastGo=0;
+function go(id){
+  if(!VIEWS[id])return;
+  lastGo=Date.now();stopSpeak();closeModal(true);
   if(VIEWS[CUR]&&VIEWS[CUR].leave)VIEWS[CUR].leave();
-  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));CUR=id;
-  document.body.dataset.view=id;$('#tbTitle').textContent=VIEWS[id].t;$('#tbIco use').setAttribute('href','#'+VIEWS[id].ico);
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  CUR=id;document.body.dataset.view=id;
+  $('#tbTitle').textContent=VIEWS[id].t;
+  $('#tbIco use').setAttribute('href','#'+VIEWS[id].ico);
   $('#tbExtra').innerHTML='';
   if(VIEWS[id].enter)VIEWS[id].enter();
-  if(id!=='home'&&VIEWS[id].help&&!VIEWS[id].heard){VIEWS[id].heard=true;setTimeout(()=>{if(CUR===id&&!$('#modal').classList.contains('open'))speak(VIEWS[id].help,$('#helpBtn'))},450)}
+  if(id!=='home'&&VIEWS[id].help&&!VIEWS[id].heard){
+    VIEWS[id].heard=true;
+    setTimeout(()=>{if(CUR===id&&!$('#modal').classList.contains('open'))speak(VIEWS[id].help,$('#helpBtn'))},450);
+  }
 }
-onTap($('#homeBtn'),()=>{SFX.tap();go('home')});
+onTap($('#homeBtn'),()=>{SFX.page();go('home')});
 onTap($('#helpBtn'),()=>{const v=VIEWS[CUR];speak(typeof v.help==='function'?v.help():v.help,$('#helpBtn'))});
 onTap($('#homeSpeak'),()=>speak(LINES.home,$('#homeSpeak')));
-$$('.tile').forEach(t=>onTap(t,()=>{SFX.tap();go(t.dataset.go)}));
+$$('.tile').forEach(t=>onTap(t,()=>{SFX.page();go(t.dataset.go)}));
 
 /* ---------- modal / toast / confetti ---------- */
 function openModal(html,cls=''){const m=$('#modal');$('#modalCard').className='modal-card '+cls;$('#modalCard').innerHTML=html;m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('mopen');
@@ -212,7 +239,42 @@ let toastT=0;function toast(html,ms=2200){const t=$('#toast');t.innerHTML=html;t
 function confetti(n=70){const box=$('#confetti');const cols=['#f2c94c','#fff3bf','#e8b84a','#fff','#f2994a','#b3263a'];for(let i=0;i<n;i++){const s=document.createElement('i');s.style.left=rnd(0,100)+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=rnd(0,.5)+'s';s.style.animationDuration=rnd(1.6,2.8)+'s';s.style.setProperty('--dx',rnd(-80,80)+'px');s.style.setProperty('--r',rnd(-720,720)+'deg');box.appendChild(s);setTimeout(()=>s.remove(),3600)}}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-/* ---------- home art ---------- */
-$('#heroArt').innerHTML=heroSVG();
-['scroll','match','worlds','night'].forEach(k=>$('#ta-'+k).innerHTML=tileArtSVG(k));
+/* ---------- drifting golden stardust & starlight canvas ---------- */
+(function initSkyParticles(){
+  const cv=$('#skyCanvas');
+  if(!cv||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ctx=cv.getContext('2d');if(!ctx)return;
+  let W=0,H=0,DPR=1,motes=[];
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    const count=Math.min(64,Math.max(26,Math.floor(W*H/24000)));
+    motes=Array.from({length:count},()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      r:rnd(.7,2.1),vy:rnd(-.18,-.04),vx:rnd(-.09,.09),
+      p:Math.random()*Math.PI*2,sp:rnd(.008,.024),
+      gold:Math.random()<.65
+    }));
+  }
+  resize();
+  window.addEventListener('resize',resize);
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const m of motes){
+      m.x+=m.vx;m.y+=m.vy;m.p+=m.sp;
+      if(m.y<-8){m.y=H+8;m.x=Math.random()*W}
+      if(m.x<-8)m.x=W+8;if(m.x>W+8)m.x=-8;
+      const a=.22+.55*(.5+.5*Math.sin(m.p));
+      ctx.beginPath();
+      ctx.arc(m.x,m.y,m.r,0,Math.PI*2);
+      ctx.fillStyle=m.gold?`rgba(252,226,140,${a.toFixed(2)})`:`rgba(255,250,236,${(a*.85).toFixed(2)})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
 updateNightTile();

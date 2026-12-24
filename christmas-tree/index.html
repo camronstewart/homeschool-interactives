@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0b1f15">
-<title>O Christmas Tree!</title>
+<meta name="theme-color" content="#0d1b14">
+<title>O Christmas Tree! — Stewart Homeschooling Resources</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IMFell-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/parlor-hero.webp" as="image" type="image/webp">
+<link rel="preload" href="img/painted-fir.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,30 +51,91 @@
 
   <!-- HOME -->
   <main class="view on" id="v-home">
-    <div class="hero" style="background-image:url(assets/hero.jpg)"></div>
-    <div class="snowfall" id="homeSnow"></div>
+    <div class="hero" style="background-image:url(img/parlor-hero.webp)"></div>
+    <div class="hero-tree-wrap" aria-hidden="true">
+      <img class="hero-tree" src="img/painted-fir.webp" alt="">
+    </div>
+    <canvas class="atmo-canvas" id="homeCanvas" aria-hidden="true"></canvas>
+    <a class="back-pill" href="../"><svg><use href="#i-home"/></svg><span>Stewart Homeschool</span></a>
     <div class="home-inner">
       <div class="home-head">
-        <div class="kicker">An evergreen Christmas</div>
-        <h1>O Christmas Tree!</h1>
-        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+        <div class="kicker">An Evergreen Christmas</div>
+        <div class="home-title-row">
+          <h1>O Christmas Tree!</h1>
+          <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+        </div>
+        <p class="home-sub">Why an evergreen in winter points to the Light of the World.</p>
       </div>
       <div class="tiles">
-        <button class="tile" data-go="trim"><span class="tile-img" style="background-image:url(assets/t-trim.jpg)"></span><span class="tile-badge"><svg><use href="#i-star"/></svg></span><b>Trim the Tree</b></button>
-        <button class="tile" data-go="green"><span class="tile-img" style="background-image:url(assets/t-green.jpg)"></span><span class="tile-badge"><svg><use href="#i-snow"/></svg></span><b>Ever Green</b></button>
-        <button class="tile" data-go="give"><span class="tile-img" style="background-image:url(assets/t-give.jpg)"></span><span class="tile-badge"><svg><use href="#i-gift"/></svg></span><b>The Giving Tree</b></button>
-        <button class="tile" data-go="story"><span class="tile-img" style="background-image:url(assets/t-story.jpg)"></span><span class="tile-badge"><svg><use href="#i-book"/></svg></span><b>Tree Story</b></button>
-        <button class="tile" data-go="grow"><span class="tile-img" style="background-image:url(assets/t-grow.jpg)"></span><span class="tile-badge"><svg><use href="#i-sprout"/></svg></span><b>Grow a Fir</b></button>
-        <button class="tile" data-go="light"><span class="tile-img" style="background-image:url(assets/t-light.jpg)"></span><span class="tile-badge"><svg><use href="#i-candle"/></svg></span><b>The Light</b></button>
+        <button class="tile" data-go="trim">
+          <span class="tile-img" style="background-image:url(img/ornament-box.webp)"></span>
+          <span class="tile-badge"><svg><use href="#i-star"/></svg></span>
+          <span class="tile-body">
+            <span class="tile-ch">Chapter I</span>
+            <b>Trim the Tree</b>
+            <small>Hang ornaments &amp; learn each meaning</small>
+          </span>
+        </button>
+        <button class="tile" data-go="green">
+          <span class="tile-img" style="background-image:url(img/winter-forest.webp)"></span>
+          <span class="tile-badge"><svg><use href="#i-snow"/></svg></span>
+          <span class="tile-body">
+            <span class="tile-ch">Chapter II</span>
+            <b>Ever Green</b>
+            <small>Why firs stay green when maples rest</small>
+          </span>
+        </button>
+        <button class="tile" data-go="give">
+          <span class="tile-img" style="background-image:url(img/giving-tree.webp)"></span>
+          <span class="tile-badge"><svg><use href="#i-gift"/></svg></span>
+          <span class="tile-body">
+            <span class="tile-ch">Chapter III</span>
+            <b>The Giving Tree</b>
+            <small>Unwrap six gifts from the tree of life</small>
+          </span>
+        </button>
+        <button class="tile" data-go="story">
+          <span class="tile-img" style="background-image:url(assets/s-windsor.jpg)"></span>
+          <span class="tile-badge"><svg><use href="#i-book"/></svg></span>
+          <span class="tile-body">
+            <span class="tile-ch">Chapter IV</span>
+            <b>Tree Story</b>
+            <small>From paradise plays to glowing lights</small>
+          </span>
+        </button>
+        <button class="tile" data-go="grow">
+          <span class="tile-img" style="background-image:url(assets/t-grow.jpg)"></span>
+          <span class="tile-badge"><svg><use href="#i-sprout"/></svg></span>
+          <span class="tile-body">
+            <span class="tile-ch">Chapter V</span>
+            <b>Grow a Fir</b>
+            <small>Watch a winged seed grow ten years</small>
+          </span>
+        </button>
+        <button class="tile" data-go="light">
+          <span class="tile-img" style="background-image:url(assets/honthorst.jpg)"></span>
+          <span class="tile-badge"><svg><use href="#i-candle"/></svg></span>
+          <span class="tile-body">
+            <span class="tile-ch">Chapter VI</span>
+            <b>The Light</b>
+            <small>Light seven candles to see the Savior</small>
+          </span>
+        </button>
       </div>
-      <button class="credits-link" id="creditsBtn">Picture credits</button>
+      <footer class="home-foot">
+        <span class="brand-foot">Stewart Homeschooling Resources</span>
+        <button class="credits-link" id="creditsBtn">Picture credits</button>
+      </footer>
     </div>
   </main>
 
   <!-- TRIM THE TREE -->
   <main class="view" id="v-trim">
     <section class="tr-stage" id="trStage">
-      <svg class="tr-room" id="trRoom" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg>
+      <div class="scene-bg tr-backdrop" style="background-image:url(img/parlor-hero.webp)"></div>
+      <div class="tr-dim" aria-hidden="true"></div>
+      <canvas class="atmo-canvas" id="trimCanvas" aria-hidden="true"></canvas>
+      <svg class="tr-room" id="trRoom" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
       <svg class="tr-tree" id="trTree" preserveAspectRatio="xMidYMax meet"></svg>
       <div class="tr-card" id="trCard"></div>
     </section>
@@ -80,7 +144,10 @@
 
   <!-- EVER GREEN -->
   <main class="view" id="v-green">
-    <section class="eg-stage" id="egStage"><svg id="egSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg><div class="eg-snow snowfall" id="egSnow"></div>
+    <section class="eg-stage" id="egStage">
+      <div class="scene-bg eg-backdrop" style="background-image:url(img/winter-forest.webp)"></div>
+      <svg id="egSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg>
+      <div class="eg-snow snowfall" id="egSnow"></div>
       <div class="eg-label l" id="egLabL">Maple</div><div class="eg-label r" id="egLabR">Fir</div>
     </section>
     <nav class="eg-bar" id="egBar"></nav>
@@ -88,7 +155,10 @@
 
   <!-- GIVING TREE -->
   <main class="view" id="v-give">
-    <section class="gv-stage" id="gvStage"><svg id="gvSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg></section>
+    <section class="gv-stage" id="gvStage">
+      <div class="scene-bg gv-backdrop" style="background-image:url(img/giving-tree.webp)"></div>
+      <svg id="gvSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
+    </section>
     <div class="gv-shelf" id="gvShelf"></div>
   </main>
 
@@ -102,7 +172,11 @@
 
   <!-- GROW -->
   <main class="view" id="v-grow">
-    <section class="gr-stage" id="grStage"><svg id="grSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg><div class="snowfall" id="grSnow"></div></section>
+    <section class="gr-stage" id="grStage">
+      <div class="scene-bg gr-backdrop" style="background-image:url(img/winter-forest.webp)"></div>
+      <svg id="grSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg>
+      <div class="snowfall" id="grSnow"></div>
+    </section>
     <nav class="gr-bar" id="grBar"></nav>
   </main>
 
@@ -129,5 +203,6 @@
 <script src="story.js"></script>
 <script src="grow.js"></script>
 <script src="light.js"></script>
+<script src="atmosphere.js"></script>
 </body>
 </html>

@@ -20,12 +20,7 @@ function gvBuild(){const R=srand(77);const t=leafTree({h:760,seed:8,p:'g',spread
   <radialGradient id="gvHalo" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff7d0" stop-opacity=".9"/><stop offset="1" stop-color="#fff7d0" stop-opacity="0"/></radialGradient>
   <linearGradient id="gvRiver" x1="0" x2="1"><stop offset="0" stop-color="#8fc6e8"/><stop offset="1" stop-color="#d9f0ff"/></linearGradient>
   <path id="gvLf" d="M0 -9C5 -5 5 4 0 9C-5 4 -5 -5 0 -9Z"/></defs>
-  <rect x="-3000" y="-3000" width="7600" height="4000" fill="#2b4a7a"/><rect x="-3000" y="-3000" width="7600" height="4000" fill="url(#gvSky)"/><rect x="-3000" y="990" width="7600" height="1000" fill="#4c7a30"/><circle cx="1240" cy="600" r="120" fill="#fff4cf" opacity=".85"/>
   <circle class="gv-halo" cx="800" cy="420" r="560" fill="url(#gvHalo)"/>
-  <path d="M0 640C220 590 420 630 620 600S1100 560 1320 610 1600 600 1600 600V1000H0Z" fill="#7a9a5a" opacity=".55"/>
-  <path d="M-3000 750H0V1000H-3000ZM1600 740H4600V1000H1600Z" fill="#5f8a3c"/><path d="M0 760C260 720 560 760 800 740S1300 700 1600 740V1000H0Z" fill="#5f8a3c"/>
-  <path d="M1600 760C1400 790 1180 800 1060 840C900 890 760 900 560 940C420 970 260 990 120 1000H560C700 960 860 930 1000 900C1160 860 1380 830 1600 820Z" fill="url(#gvRiver)" opacity=".9"/>
-  <path d="M0 860C300 830 600 870 820 850S1300 820 1600 870V1000H0Z" fill="#4c7a30" opacity=".7"/>
   <g id="gvTree" transform="translate(800,860) scale(.84)"><ellipse rx="340" ry="30" fill="#000" opacity=".2"/>${t.branches}<g class="gv-crown">${cl}${dots}</g><g class="gv-fruits">${fruit}</g>
    <path d="M30 -210c8 10 8 22 0 30c-8-8-8-20 0-30z" fill="#c8741e" class="gv-sapdrop"/></g>
   <g id="gvSpots">${GIFTS.map(g=>`<g class="gv-hs" data-k="${g.k}" transform="translate(${g.at[0]},${g.at[1]})"><circle r="74" fill="transparent"/><circle class="hs-ring" r="46"/><circle class="gv-core" r="40"/><g transform="translate(-22,-22) scale(1.85)" class="gv-ico"><use href="#i-gift" width="24" height="24"/></g></g>`).join('')}</g>`;

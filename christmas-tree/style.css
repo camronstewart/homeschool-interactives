@@ -328,3 +328,342 @@ h1{font-size:76px;letter-spacing:-.5px}
  .modal-card.photo{height:92vh}.ph-body{padding:6px 12px}.eg-secrets{grid-template-columns:repeat(4,1fr)}.eg-secrets.five{grid-template-columns:repeat(5,1fr)}.eg-sec span{aspect-ratio:1.3}
 }
 @media (max-width:720px){#v-give .tb-title{font-size:17px}}
+
+
+/* =====================================================================
+   HEIRLOOM PICTURE-BOOK VISUAL EDITION — Stewart Homeschooling Resources
+   ===================================================================== */
+@font-face{font-family:'IMFell';src:url(assets/fonts/IMFell.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IMFell';src:url(assets/fonts/IMFell-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  --fell:'IMFell','Iowan Old Style',Georgia,serif;
+  --parch:#faf3e3;
+  --parch2:#f1e4c8;
+  --gold:#e8bd59;
+  --gold-dim:rgba(232,189,89,.36);
+  --walnut:#2b1910;
+  --walnut2:#412618;
+  --pine:#0c1c14;
+}
+
+html,body{
+  background:radial-gradient(ellipse at 50% 0,#1b3326,#0b1711 72%);
+  overflow-x:hidden;
+}
+
+/* Shared living Canvas atmosphere & full-bleed watercolor backdrops */
+.atmo-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:3;
+}
+.scene-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  pointer-events:none;z-index:0;
+  transition:filter 1s ease, opacity .9s ease;
+}
+
+/* Refined topbar with warm brass & walnut picture-book trim */
+.topbar{
+  background:linear-gradient(180deg,#1a120d,#111d16);
+  border-bottom:2px solid rgba(232,189,89,.35);
+  box-shadow:0 4px 18px rgba(0,0,0,.38);
+  z-index:20;
+}
+.tb-btn{
+  background:rgba(250,243,227,.1);
+  border:1.5px solid rgba(232,189,89,.32);
+  transition:transform .16s ease, background .2s ease;
+}
+.tb-btn:hover{background:rgba(250,243,227,.18)}
+.tb-btn:active{transform:scale(.94)}
+.tb-btn.home{
+  background:linear-gradient(180deg,#f3cd72,#d69f34);
+  color:#241506;border-color:#fce2a2;
+  box-shadow:0 3px 12px rgba(0,0,0,.32);
+}
+
+/* ================= HOME COVER ================= */
+#v-home{overflow:hidden}
+#v-home .hero{
+  background-position:center 55%;
+  filter:saturate(1.06) brightness(.94);
+  z-index:0;
+}
+#v-home .hero::after{
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%,rgba(255,205,120,.08),rgba(10,16,12,.38) 65%,rgba(8,14,10,.88) 100%),
+    linear-gradient(180deg,rgba(9,16,12,.36) 0%,rgba(9,16,12,.06) 32%,rgba(9,16,12,.52) 66%,rgba(8,14,11,.92) 100%);
+}
+.hero-tree-wrap{
+  position:absolute;left:50%;top:4%;transform:translateX(-50%);
+  height:66%;width:auto;z-index:2;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;
+  filter:drop-shadow(0 20px 36px rgba(0,0,0,.62));
+}
+.hero-tree{
+  height:100%;width:auto;max-width:72vw;object-fit:contain;
+  filter:brightness(.97) contrast(1.04);
+}
+.back-pill{
+  position:absolute;top:max(14px,var(--st));left:18px;z-index:10;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px 8px 12px;border-radius:999px;
+  background:rgba(14,22,18,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1.5px solid rgba(232,189,89,.42);
+  color:#faf3e3;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.2px;
+  box-shadow:0 4px 16px rgba(0,0,0,.35);
+  transition:transform .16s ease, background .2s ease, border-color .2s ease;
+}
+.back-pill svg{width:17px;height:17px;color:var(--gold);flex:none}
+.back-pill:hover{background:rgba(22,36,28,.85);border-color:rgba(232,189,89,.75)}
+.back-pill:active{transform:scale(.96)}
+
+.home-inner{
+  z-index:5;justify-content:flex-end;gap:18px;
+  padding:64px 24px calc(18px + var(--sb));
+}
+.home-head{
+  flex-direction:column;gap:6px;text-align:center;
+}
+.home-head .kicker{
+  position:static;transform:none;
+  font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:3.2px;
+  color:#f2ce78;text-shadow:0 2px 10px rgba(0,0,0,.7);
+}
+.home-title-row{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+}
+#v-home h1{
+  font-size:clamp(38px,5.2vw,68px);font-weight:800;color:#fffbf0;
+  text-shadow:0 4px 26px rgba(0,0,0,.72),0 1px 2px rgba(0,0,0,.6);
+  letter-spacing:-.5px;
+}
+.big-speak{
+  width:56px;height:56px;
+  background:linear-gradient(180deg,#f5d078,#d49c33);
+  border:2px solid #fce3a4;
+  box-shadow:0 6px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .16s ease;
+}
+.big-speak svg{width:30px;height:30px}
+.big-speak:hover{transform:scale(1.06)}
+.big-speak:active{transform:scale(.94)}
+.home-sub{
+  margin:2px 0 0;font-family:var(--fell);font-style:italic;
+  font-size:clamp(16px,1.8vw,21px);color:#f3e5c4;
+  text-shadow:0 2px 14px rgba(0,0,0,.8);
+}
+
+/* Heirloom parchment chapter cards */
+#v-home .tiles{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:14px;width:min(1220px,100%);
+}
+#v-home .tile{
+  aspect-ratio:auto;min-height:210px;
+  border-radius:18px;background:linear-gradient(180deg,var(--parch),var(--parch2));
+  border:1.5px solid rgba(232,189,89,.6);
+  box-shadow:0 12px 30px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.85);
+  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, border-color .2s ease;
+  text-align:left;
+}
+#v-home .tile:hover{
+  transform:translateY(-4px);
+  border-color:#f6d47d;
+  box-shadow:0 18px 36px rgba(0,0,0,.58),0 0 0 2px rgba(232,189,89,.28);
+}
+#v-home .tile:active{transform:translateY(-1px) scale(.97)}
+#v-home .tile-img{
+  flex:0 0 112px;width:100%;background-size:cover;background-position:center;
+  border-bottom:1.5px solid rgba(185,138,42,.35);
+}
+#v-home .tile-badge{
+  top:8px;left:8px;width:32px;height:32px;
+  background:linear-gradient(180deg,#f5d078,#d49c33);
+  border:1.5px solid #fff3d1;color:#2a1906;
+  box-shadow:0 3px 10px rgba(0,0,0,.38);
+}
+#v-home .tile-badge svg{width:17px;height:17px}
+.tile-body{
+  flex:1;display:flex;flex-direction:column;gap:3px;
+  padding:9px 11px 12px;text-align:left;
+}
+.tile-ch{
+  font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:1.4px;
+  text-transform:uppercase;color:#9a6b1b;
+}
+#v-home .tile b{
+  padding:0;text-align:left;font-family:var(--serif);
+  font-size:16.5px;line-height:1.15;color:#1e241d;font-weight:800;
+}
+.tile-body small{
+  font-family:var(--sans);font-size:12px;line-height:1.28;
+  color:#524839;font-weight:600;
+}
+
+.home-foot{
+  width:min(1220px,100%);display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:2px;font-size:13px;
+}
+.brand-foot{
+  color:rgba(246,236,214,.72);font-weight:700;letter-spacing:.3px;
+  text-shadow:0 1px 8px rgba(0,0,0,.7);
+}
+.home-foot .credits-link{
+  position:static;color:rgba(246,236,214,.82);
+  font-size:13px;text-decoration:underline;text-underline-offset:3px;
+}
+.home-foot .credits-link:hover{color:#f5d078}
+
+/* ================= TRIM THE TREE ================= */
+.tr-stage{background:#120d0a;overflow:hidden}
+.tr-backdrop{background-position:center 60%;filter:brightness(.95) saturate(1.04)}
+.tr-dim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 65% 65% at 50% 48%,rgba(12,8,5,.05),rgba(6,8,12,.55));
+  transition:background .8s ease, opacity .8s ease;
+}
+.tr-stage.lit .tr-backdrop{filter:brightness(.55) saturate(1.12)}
+.tr-stage.lit .tr-dim{
+  background:radial-gradient(ellipse 52% 62% at 50% 48%,rgba(255,204,96,.12),rgba(4,7,14,.62));
+}
+.tr-room{display:none}
+.tr-tree{position:absolute;inset:0;top:3%;height:97%;z-index:4;filter:drop-shadow(0 16px 32px rgba(0,0,0,.48))}
+.tr-fir-wrap{transform-box:fill-box;transform-origin:center bottom}
+.tr-fir-wrap.bounce{animation:pineBounce .48s cubic-bezier(.22,1.3,.36,1)}
+@keyframes pineBounce{
+  0%{transform:translate(0,-50px) scale(1,1)}
+  30%{transform:translate(0,-50px) scale(1.032,.975)}
+  65%{transform:translate(0,-50px) scale(.988,1.014)}
+  100%{transform:translate(0,-50px) scale(1,1)}
+}
+.tr-card{
+  z-index:8;
+  background:linear-gradient(180deg,var(--parch),var(--parch2));
+  border:2px solid rgba(212,163,68,.75);
+  box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.9);
+  color:#231e17;
+}
+.tr-card b{font-family:var(--serif);color:#1f281e}
+.tr-card small{font-family:var(--fell);font-style:italic;color:#7c5722;font-size:14px}
+
+/* Heirloom Wooden Ornament Box Tray */
+.tr-tray{
+  position:relative;z-index:9;
+  background:
+    linear-gradient(180deg,rgba(46,27,16,.88),rgba(28,16,10,.96)),
+    url(img/ornament-box.webp) center/cover no-repeat;
+  border-top:2.5px solid rgba(224,178,86,.62);
+  box-shadow:0 -8px 26px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,232,175,.28);
+}
+.tr-btn{
+  background:radial-gradient(circle at 35% 30%,rgba(255,244,218,.18),rgba(26,15,9,.72));
+  border:1.5px solid rgba(224,178,86,.45);
+  box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,200,.2);
+  transition:transform .16s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.tr-btn:hover{border-color:#f5d078;transform:translateY(-2px)}
+.tr-btn.done{border-color:#74b97c;background:radial-gradient(circle at 35% 30%,rgba(116,185,124,.24),rgba(22,36,24,.78))}
+
+/* ================= EVER GREEN & GROW A FIR (Watercolor Forest Backdrop) ================= */
+.eg-stage,.gr-stage{background:#12212b;overflow:hidden}
+#egSvg,#grSvg,#gvSvg{position:relative;z-index:2}
+/* Hide flat SVG sky and distant triangles so our watercolor forest shines through */
+#egSvg > rect[fill="url(#egSky)"],
+#egSvg .eg-hill.far,
+#egSvg .eg-dist,
+#grSvg > rect[fill="url(#grSky)"],
+#grSvg .eg-dist{opacity:0}
+
+/* Season-tinted watercolor grading for Ever Green */
+.eg-stage[data-s=spring] .eg-backdrop{filter:hue-rotate(-14deg) saturate(1.22) brightness(1.08) sepia(.12)}
+.eg-stage[data-s=summer] .eg-backdrop{filter:hue-rotate(-8deg) saturate(1.3) brightness(1.12) sepia(.14)}
+.eg-stage[data-s=fall]   .eg-backdrop{filter:sepia(.42) saturate(1.45) hue-rotate(-16deg) brightness(.96)}
+.eg-stage[data-s=winter] .eg-backdrop{filter:saturate(1.05) brightness(.98)}
+.eg-stage .eg-ground,.gr-stage .eg-ground{opacity:.72}
+.eg-stage .eg-snowcap,.gr-stage .eg-snowcap{opacity:.82}
+
+.eg-label{
+  z-index:5;font-family:var(--serif);
+  background:linear-gradient(180deg,var(--parch),var(--parch2));
+  color:#1f281e;border:1.5px solid rgba(212,163,68,.75);
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.eg-bar,.gr-bar,.gv-shelf{
+  background:linear-gradient(180deg,#251811,#16100c);
+  border-top:2px solid rgba(224,178,86,.5);
+  box-shadow:0 -6px 22px rgba(0,0,0,.42);
+  z-index:9;
+}
+
+/* ================= GIVING TREE ================= */
+.gv-stage{background:#1c2a1d;overflow:hidden}
+.gv-backdrop{background-position:center 55%;filter:saturate(1.06) brightness(.96)}
+.gv-stage.glowing .gv-backdrop{filter:saturate(1.22) brightness(1.08)}
+
+/* ================= TREE STORY (Heirloom Museum Matting) ================= */
+#v-story{background:radial-gradient(ellipse at 50% 40%,#2a1c14,#120c09 75%)}
+.st-cap{
+  background:linear-gradient(180deg,rgba(250,243,227,.96),rgba(239,225,196,.96))!important;
+  color:#1f241c!important;
+  border:2px solid rgba(212,163,68,.8)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.5)!important;
+}
+.st-cap b{font-family:var(--serif);color:#1d241b}
+
+/* ================= THE LIGHT OF THE WORLD ================= */
+#v-light{background:#0b0806}
+.lt-q{
+  background:linear-gradient(180deg,rgba(250,243,227,.96),rgba(239,225,196,.95))!important;
+  color:#1f241c!important;
+  border:2px solid rgba(224,178,86,.82)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.6)!important;
+}
+.lt-q b{font-family:var(--serif);color:#1f241c}
+.lt-q small{font-family:var(--fell);font-style:italic;color:#7a5620}
+
+/* ================= MODALS (Parchment Keepsake Cards) ================= */
+.modal-card{
+  background:linear-gradient(180deg,var(--parch),var(--parch2));
+  border:2px solid rgba(212,163,68,.75);
+  box-shadow:0 24px 60px rgba(0,0,0,.68);
+}
+.ph-body h2{font-family:var(--serif);color:#1f281e}
+.ph-body small{font-family:var(--fell);font-style:italic;color:#7c5722}
+
+/* ================= RESPONSIVE (iPad & iPhone) ================= */
+@media (max-width:1080px){
+  #v-home .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #v-home .tile{min-height:178px}
+  #v-home .tile-img{flex:0 0 90px}
+  .hero-tree-wrap{height:52%;top:3%}
+}
+@media (max-width:720px){
+  .back-pill{top:max(10px,var(--st));left:12px;padding:7px 13px 7px 10px;font-size:13px}
+  .home-inner{
+    padding:54px 14px calc(14px + var(--sb));gap:12px;
+    justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .hero-tree-wrap{height:34%;top:4%;opacity:.92}
+  .home-head{margin-top:86px;gap:4px}
+  #v-home h1{font-size:36px}
+  .big-speak{width:46px;height:46px}
+  .big-speak svg{width:24px;height:24px}
+  .home-sub{font-size:15px}
+  #v-home .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #v-home .tile{min-height:152px;border-radius:15px}
+  #v-home .tile-img{flex:0 0 74px}
+  .tile-body{padding:7px 9px 9px}
+  #v-home .tile b{font-size:15px}
+  .tile-body small{font-size:11px;line-height:1.22}
+  .home-foot{font-size:12px;padding-bottom:6px}
+}
+@media (max-height:500px){
+  .hero-tree-wrap{height:48%}
+  #v-home .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  #v-home .tile{min-height:120px}
+  #v-home .tile-img{flex:0 0 58px}
+  .tile-body small{display:none}
+}

@@ -21,7 +21,7 @@ function paradiseSVG(){const t=firTree({h:700,w:480,seed:41,p:'p'});return `<svg
  <path d="M0 0H1600V90C1400 140 1200 70 1000 120S600 70 400 120 100 80 0 110Z" fill="#7d1624"/>
  <path d="M160 820H1440L1520 1000H80Z" fill="#6b4524"/><path d="M160 820H1440" stroke="#3a2412" stroke-width="10"/>
  ${Array.from({length:8},(_,i)=>`<path d="M${200+i*160} 820L${150+i*175} 1000" stroke="#4a2f17" stroke-width="3"/>`).join('')}
- <g transform="translate(800,840)" id="pTree">${t.svg}<g id="pApples"></g></g>
+ <g transform="translate(800,840)" id="pTree"><image href="img/painted-fir.webp" x="-245" y="-735" width="490" height="770" preserveAspectRatio="xMidYMax meet"/><g id="pApples"></g></g>
  ${[[420,700],[1180,700]].map(([x,y])=>`<g transform="translate(${x},${y})"><path d="M0 120V0" stroke="#3a2412" stroke-width="10"/><rect x="-22" y="-44" width="44" height="50" rx="6" fill="#3a2412"/><rect x="-16" y="-38" width="32" height="38" rx="4" fill="#ffd27a"/><circle cy="-20" r="60" fill="url(#pSpot)"/></g>`).join('')}
 </svg>`}
 function stShow(i){ST.i=clamp(i,0,SLIDES.length-1);const s=SLIDES[ST.i];stopSpeak();stopSong();

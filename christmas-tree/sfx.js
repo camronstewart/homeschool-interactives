@@ -42,3 +42,33 @@ Object.assign(SFX,{
  glow(){[523,659,784,1047,1319].forEach((f,i)=>mbox({t:i*.12,f,dur:1.6,vol:.1}))},
  joy(){SFX.glow();setTimeout(()=>SFX.jingle(10),500)}
 });
+
+
+/* Heirloom picture-book tactile Web Audio enhancements */
+Object.assign(SFX, {
+  woodClick(){
+    tone({f:260,f2:140,dur:.055,type:'triangle',vol:.16});
+    noise({dur:.028,type:'bandpass',f:1450,q:2.5,vol:.16,a:.002});
+  },
+  snowSparkle(){
+    [1760,2093,2637,3136].forEach((f,i)=>tone({t:i*.045,f,dur:.32,type:'sine',vol:.042}));
+  },
+  ornamentBell(){
+    const root = [1047,1175,1319,1568][Math.floor(Math.random()*4)];
+    tone({f:root,dur:.75,type:'sine',vol:.11});
+    tone({f:root*2.0,dur:.42,type:'sine',vol:.045});
+    tone({f:root*2.756,dur:.22,type:'sine',vol:.022});
+    noise({dur:.018,type:'highpass',f:4200,vol:.09,a:.001});
+  },
+  harpChord(){
+    const notes = [261.6,329.6,392.0,493.9,587.3,659.3,784.0,1046.5,1318.5];
+    notes.forEach((f,i)=>{
+      tone({t:i*.055,f,dur:1.9-i*.08,type:'triangle',vol:.085});
+      tone({t:i*.055,f:f*2,dur:.8,type:'sine',vol:.028});
+    });
+  },
+  tap(){SFX.woodClick()},
+  place(){SFX.ornamentBell()},
+  poof(){noise({dur:.5,f:2500,f2:300,vol:.4,a:.01});SFX.snowSparkle()},
+  joy(){SFX.harpChord();setTimeout(()=>SFX.jingle(10),520)}
+});
