@@ -355,10 +355,16 @@ const WEH = [
   {weh:3,  name:"November",  themes:"1700s Independence · Britain & Legends · Rocks & Earth"},
   {weh:4,  name:"December",  themes:"George Washington · Rome & Italy · Plants & Trees · Art"}
 ];
-const ACCENT = {anytime:"#6b5a3e", 2:"#2f5f78", 3:"#8a5a2b", 4:"#8a3b32", christmas:"#1f5f45"};
+const ACCENT = {anytime:"#6b5a3e", games:"#355c7d", 2:"#2f5f78", 3:"#8a5a2b", 4:"#8a3b32", christmas:"#1f5f45"};
 const DEFAULT_ACCENT = "#5b6b4a";
 
 const APPS = [
+  {slug:"poetry-rhyme-builder/", title:"Poetry & Rhyme Builder",          summary:"Complete missing rhymes, build stanzas, and paint vivid words with classic public-domain poems and Aesop's fables in a golden-hour storybook parlor.", wehMonth:null, category:"games", strand:"Games · Eliza (Age 8)", addedOrder:35, added:"Dec 24", icon:"✒️", img:"poetry-rhyme-builder/screenshot.jpg"},
+  {slug:"math-trail/",           title:"Math Trail",                      summary:"Hike a painted Utah canyon trail through self-paced multiplication, fractions, and mental-math rounds where streaks unlock scenic landmarks and badges.", wehMonth:null, category:"games", strand:"Games · Eliza (Age 8)", addedOrder:34, added:"Dec 24", icon:"🥾", img:"math-trail/screenshot.jpg"},
+  {slug:"rhythm-echo/",          title:"Rhythm Echo",                     summary:"Listen to short beats and pentatonic marimba melodies in a sunlit wooden music workshop, tap them back for ear training, or jam in the studio.", wehMonth:null, category:"games", strand:"Games · Ian (Age 6)", addedOrder:33, added:"Dec 24", icon:"🥁", img:"rhythm-echo/screenshot.jpg"},
+  {slug:"number-bond-shop/",     title:"Number Bond Shop",                summary:"Run a cozy woodland bakery and general store: make 10s on a ten-frame tray, add and subtract within 20, and count US coins to serve friendly customers.", wehMonth:null, category:"games", strand:"Games · Ian (Age 6)", addedOrder:32, added:"Dec 24", icon:"🧁", img:"number-bond-shop/screenshot.jpg"},
+  {slug:"letter-sound-hunt/",    title:"Letter Sound Hunt",               summary:"Audio-first phonics hunt with giant touch targets and zero reading required: hear a letter sound and tap the matching hiding object or wooden letter.", wehMonth:null, category:"games", strand:"Games · Luke (Age 4)", addedOrder:31, added:"Dec 24", icon:"🔎", img:"letter-sound-hunt/screenshot.jpg"},
+  {slug:"pattern-train/",        title:"Pattern Train",                   summary:"Audio-first train patterns for little hands: couple the next color, shape, or nature car to finish ABAB, AABB, and ABC trains and blow the steam whistle.", wehMonth:null, category:"games", strand:"Games · Luke (Age 4)", addedOrder:30, added:"Dec 24", icon:"🚂", img:"pattern-train/screenshot.jpg"},
   {slug:"two-worlds-v2/",        title:"Two Worlds, One Night (v2)",      summary:"Illustrated storybook v2 edition: drag the golden star between painted Bethlehem and Zarahemla skies, match Samuel's five signs, meet the witnesses, and unite both worlds under one Savior.", wehMonth:null, category:"christmas", strand:"v2 · Illustrated Edition", addedOrder:29, added:"Dec 24", icon:"✨", img:"two-worlds-v2/screenshot.jpg"},
   {slug:"journey-to-bethlehem-v2/", title:"Journey to Bethlehem (v2)",    summary:"Illustrated storybook v2 edition: pack in a sunlit Nazareth courtyard, trace an animated golden trail across a painted Holy Land map, follow the road to Egypt, and compare the 90-mile walk to Utah.", wehMonth:null, category:"christmas", strand:"v2 · Illustrated Edition", addedOrder:28, added:"Dec 24", icon:"🧭", img:"journey-to-bethlehem-v2/screenshot.jpg"},
   {slug:"two-worlds/",           title:"Two Worlds, One Night",           summary:"See the night Jesus was born in Bethlehem and in Zarahemla side by side, match Samuel the Lamanite's signs, meet the people who heard the good news, and light stars for the one Savior of the whole world.", wehMonth:null, category:"christmas", strand:"Luke 2 · 3 Nephi 1", addedOrder:27, added:"Dec 24", icon:"⭐", img:"two-worlds/screenshot.jpg"},
@@ -452,10 +458,11 @@ const shortLabel = w => { const m = monthInfo(w); return "Month " + w + " · " +
 const accent = w => ACCENT[w == null ? "anytime" : w] || DEFAULT_ACCENT;
 const byNewest = (a,b) => b.addedOrder - a.addedOrder;
 const appsFor = w => APPS.filter(a => a.wehMonth === w).sort(byNewest);
-const anytime = () => APPS.filter(a => a.wehMonth == null && a.category !== "christmas").sort(byNewest);
+const anytime = () => APPS.filter(a => a.wehMonth == null && a.category !== "christmas" && a.category !== "games").sort(byNewest);
+const gameApps = () => APPS.filter(a => a.category === "games").sort(byNewest);
 // Christmas category: apps whose home shelf is Christmas, plus Month 4 apps marked alsoChristmas (shown in both).
 const christmasApps = () => APPS.filter(a => a.category === "christmas" || a.alsoChristmas).sort(byNewest);
-const cardAccent = a => a.category === "christmas" ? ACCENT.christmas : accent(a.wehMonth);
+const cardAccent = a => a.category === "christmas" ? ACCENT.christmas : a.category === "games" ? ACCENT.games : accent(a.wehMonth);
 
 // Allow ?month=1..12 to preview another month (handy for checking future months).
 function calendarMonth(){
@@ -471,7 +478,7 @@ const monthsWithApps = [...new Set(APPS.concat(PRINTABLES, VIDEOS).filter(a => a
 // Order shelves by the WEH year starting in September: 1,2,3,...12
 const shelfMonths = monthsWithApps.sort((a,b) => b - a); // newest WEH month first
 
-function sectionName(a){ return a.category === "christmas" ? "Christmas" : a.wehMonth == null ? "Anytime" : shortLabel(a.wehMonth); }
+function sectionName(a){ return a.category === "games" ? "Games" : a.category === "christmas" ? "Christmas" : a.wehMonth == null ? "Anytime" : shortLabel(a.wehMonth); }
 
 function card(a){
   return '<a class="card" href="' + a.slug + '" style="--accent:' + cardAccent(a) + '">' +
@@ -546,7 +553,8 @@ function renderHighlights(){
 }
 
 function renderShelves(){
-  let html = shelf("anytime", "Anytime", "Skill studios and our home in Utah, good in any month", anytime(), printsAnytime(), vidsAnytime(), accent(null), false);
+  let html = shelf("games", "Games", "Evergreen illustrated learning games for Eliza (8), Ian (6), and Luke (4) — touch-friendly with warm voiceovers", gameApps(), [], [], ACCENT.games, false);
+  html += shelf("anytime", "Anytime", "Skill studios and our home in Utah, good in any month", anytime(), printsAnytime(), vidsAnytime(), accent(null), false);
   html += shelf("christmas", "Christmas", "Christ-centered Christmas: the birth of Jesus in Bethlehem and among the Nephites, His names, and the prophets who saw His coming", christmasApps(), [], [], ACCENT.christmas, false);
   shelfMonths.forEach(w => {
     const m = monthInfo(w);
@@ -560,6 +568,7 @@ function renderPills(){
   FILTERS.length = 0;
   FILTERS.push({id:"all", text:"All", n:APPS.length + PRINTABLES.length + VIDEOS.length});
   FILTERS.push({id:"this", text:"This Month", n: (appsFor(NOW.weh).length + printsFor(NOW.weh).length + vidsFor(NOW.weh).length) || null});
+  FILTERS.push({id:"games", text:"Games", n: gameApps().length});
   FILTERS.push({id:"anytime", text:"Anytime", n: anytime().length + printsAnytime().length + vidsAnytime().length});
   FILTERS.push({id:"christmas", text:"Christmas", n: christmasApps().length});
   shelfMonths.forEach(w => FILTERS.push({id:"m" + w, text: shortLabel(w), n: appsFor(w).length + printsFor(w).length + vidsFor(w).length}));
@@ -627,7 +636,8 @@ function refreshShelves(){
   const onlyV = f === "videos";
   document.querySelectorAll("#shelves .shelf").forEach(s => {
     let show = true;
-    if (f === "anytime") show = s.id === "anytime";
+    if (f === "games") show = s.id === "games";
+    else if (f === "anytime") show = s.id === "anytime";
     else if (/^m\d+$/.test(f)) show = s.id === "month-" + f.slice(1);
     else if (f === "christmas") show = s.id === "christmas";
     else if (f === "this-empty") show = false;
@@ -696,7 +706,7 @@ function applyFilter(f, scroll){
       bar.scrollTo({left: Math.max(0, left), behavior: "smooth"});
     }
   }
-  const hash = f === "all" ? "" : f === "printables" ? "#printables" : f === "videos" ? "#videos" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : f === "christmas" ? "christmas" : "month-" + f.slice(1));
+  const hash = f === "all" ? "" : f === "printables" ? "#printables" : f === "videos" ? "#videos" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "games" ? "games" : f === "anytime" ? "anytime" : f === "christmas" ? "christmas" : "month-" + f.slice(1));
   history.replaceState(null, "", location.pathname + location.search + hash);
 }
 let pressedThis = false;
@@ -705,6 +715,7 @@ function fromHash(){
   const h = location.hash.replace("#", "");
   pressedThis = false;
   if (h === "this-month"){ pressedThis = true; return "this"; }
+  if (h === "games") return "games";
   if (h === "anytime") return "anytime";
   if (h === "christmas") return "christmas";
   if (h === "printables") return "printables";

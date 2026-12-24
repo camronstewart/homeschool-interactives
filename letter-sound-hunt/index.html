@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2c4a2e">
+<title>Letter Sound Hunt — Stewart Homeschooling Resources</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%23f5b83d%22 stroke=%22%237a4b1e%22 stroke-width=%226%22/%3E%3Ctext x=%2250%22 y=%2267%22 text-anchor=%22middle%22 font-size=%2252%22 font-family=%22Georgia,serif%22 font-weight=%22bold%22 fill=%22%234a2a0a%22%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 11.2L12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.5 10.2V20h4.8v-5.6h3.4V20h4.8v-9.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24">
+      <path d="M3.5 9.2h4.2l5.3-4.4v14.4l-5.3-4.4H3.5z" fill="currentColor"/>
+      <path d="M16 8.4a5.2 5.2 0 0 1 0 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M18.8 5.6a9.2 9.2 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24">
+      <path d="M3.5 9.2h4.2l5.3-4.4v14.4l-5.3-4.4H3.5z" fill="currentColor"/>
+      <path d="M16.5 9l5 6M21.5 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24">
+      <path d="M5.5 12a6.8 6.8 0 1 0 2-4.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M5.2 3.8v4.8h4.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="app" data-view="home">
+  <!-- Full-bleed illustrated storybook backdrop -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-layer bg-home active" id="bgHome"></div>
+    <div class="bg-layer bg-farm" id="bgFarm"></div>
+    <div class="bg-layer bg-woods" id="bgWoods"></div>
+    <div class="bg-layer bg-cove" id="bgCove"></div>
+    <div class="bg-vignette"></div>
+    <div class="ambient-layer" id="ambientLayer"></div>
+  </div>
+
+  <!-- Minimal top chrome -->
+  <header class="topbar">
+    <div class="tb-left">
+      <a class="pill-btn site-back" id="siteBackLink" href="../" aria-label="Back to Stewart Homeschooling Resources">
+        <svg class="ico"><use href="#i-back"/></svg>
+        <span class="site-back-label">Stewart Homeschool</span>
+      </a>
+      <button class="pill-btn icon-only hidden" id="gameHomeBtn" type="button" aria-label="Choose a game">
+        <svg class="ico"><use href="#i-home"/></svg>
+      </button>
+    </div>
+
+    <div class="tb-center">
+      <div class="brand-badge" id="homeBrand">Stewart Homeschooling Resources</div>
+      <div class="world-switcher hidden" id="worldSwitcher" role="group" aria-label="Choose a storybook world">
+        <button class="world-dot" data-world="farm" type="button" aria-label="Sunny Farmyard">
+          <img src="img/scene-farm.webp" alt="" draggable="false">
+        </button>
+        <button class="world-dot" data-world="woods" type="button" aria-label="Woodland Meadow">
+          <img src="img/scene-woods.webp" alt="" draggable="false">
+        </button>
+        <button class="world-dot" data-world="cove" type="button" aria-label="Seaside Cove">
+          <img src="img/scene-cove.webp" alt="" draggable="false">
+        </button>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <div class="jar-pill hidden" id="jarPill" aria-label="Firefly jar progress">
+        <div class="jar-ico" id="jarIcon"></div>
+        <div class="jar-dots" id="jarDots">
+          <span class="jdot"></span>
+          <span class="jdot"></span>
+          <span class="jdot"></span>
+          <span class="jdot"></span>
+          <span class="jdot"></span>
+        </div>
+      </div>
+      <button class="pill-btn icon-only" id="muteBtn" type="button" aria-label="Toggle sound" aria-pressed="false">
+        <svg class="ico" id="muteIco"><use href="#i-speaker"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main class="view active" id="v-home" aria-label="Letter Sound Hunt Home">
+    <div class="home-wrap">
+      <div class="title-plaque">
+        <div class="title-row">
+          <h1 class="game-title">Letter Sound Hunt</h1>
+          <button class="title-speak-btn" id="welcomeSpeakBtn" type="button" aria-label="Hear welcome message">
+            <svg class="ico"><use href="#i-speaker"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card mode-scene" id="btnModeScene" type="button" aria-label="Play Find the Sound in the Scene">
+          <div class="mode-art" id="modeArtScene"></div>
+          <div class="mode-tag">
+            <span class="mode-pill">Find in the Scene</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-letter" id="btnModeLetter" type="button" aria-label="Play Pop the Letter">
+          <div class="mode-art" id="modeArtLetter"></div>
+          <div class="mode-tag">
+            <span class="mode-pill">Pop the Letter</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- PLAY VIEW -->
+  <main class="view" id="v-play" aria-label="Play Area">
+    <div class="play-stage" id="playStage"></div>
+
+    <!-- Reveal banner when a letter is found -->
+    <div class="reveal-badge" id="revealBadge" aria-live="polite">
+      <span class="reveal-letter" id="revealLetter">A</span>
+      <span class="reveal-word" id="revealWord">Apple</span>
+    </div>
+
+    <!-- Bottom giant pulsing golden speaker button -->
+    <div class="speak-dock">
+      <button class="speak-hero" id="replayPromptBtn" type="button" aria-label="Hear the letter sound again">
+        <span class="speak-ring r1"></span>
+        <span class="speak-ring r2"></span>
+        <svg class="speak-ico"><use href="#i-speaker"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- CELEBRATION OVERLAY -->
+  <section class="celebrate-overlay" id="celebrateOverlay" aria-hidden="true">
+    <div class="celebrate-card">
+      <div class="celebrate-jar" id="celebrateJar"></div>
+      <div class="celebrate-stars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="celebrate-actions">
+        <button class="cel-btn cel-again" id="celAgainBtn" type="button" aria-label="Play again">
+          <svg class="ico"><use href="#i-replay"/></svg>
+        </button>
+        <button class="cel-btn cel-home" id="celHomeBtn" type="button" aria-label="Choose another game">
+          <svg class="ico"><use href="#i-home"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Particle & flying firefly FX layer -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+</div>
+
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

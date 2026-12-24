@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#243528">
+<title>Math Trail &mdash; Stewart Homeschooling Resources</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Shared inline SVG icon symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24">
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+      <path d="M16 8.5a5 5 0 010 7M18.8 5.8a8.5 8.5 0 010 12.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24">
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+      <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-lantern" viewBox="0 0 24 24">
+      <path d="M9 3h6M10 5h4l1.8 3.2v7.6L14 19h-4l-1.8-3.2V8.2zM8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24">
+      <path d="M5 4.5A2.5 2.5 0 017.5 2H19v18H7.5A2.5 2.5 0 005 22V4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M5 19.5A2.5 2.5 0 017.5 17H19" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M9.5 7h6M9.5 11h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-clue" viewBox="0 0 24 24">
+      <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.7.5 1.1 1.2 1.2 2.1h4.6c.1-.9.5-1.6 1.2-2.1A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app-shell">
+  <!-- Full-bleed atmospheric backdrop -->
+  <div class="scene-backdrop" aria-hidden="true">
+    <img class="backdrop-img" src="img/trail-map.webp" alt="">
+    <div class="backdrop-vignette"></div>
+    <div class="parchment-grain"></div>
+    <div class="fireflies" id="fireflies"></div>
+  </div>
+
+  <!-- Top Expedition Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand-back" href="../" aria-label="Back to Stewart Homeschooling Resources">
+        <svg class="ico"><use href="#i-home"/></svg>
+        <span class="brand-back-text">Stewart Homeschool</span>
+      </a>
+      <div class="title-lockup">
+        <span class="title-kicker">Stewart Homeschooling Resources</span>
+        <h1 class="app-title">Math Trail</h1>
+      </div>
+    </div>
+
+    <nav class="mode-switcher" role="tablist" aria-label="Math Trail Modes">
+      <button class="mode-pill active" role="tab" aria-selected="true" data-mode="mult" id="tab-mult">
+        <span class="mode-dot"></span>
+        <span>Multiplication Camp</span>
+      </button>
+      <button class="mode-pill" role="tab" aria-selected="false" data-mode="frac" id="tab-frac">
+        <span class="mode-dot"></span>
+        <span>Fraction Trail</span>
+      </button>
+      <button class="mode-pill" role="tab" aria-selected="false" data-mode="mental" id="tab-mental">
+        <span class="mode-dot"></span>
+        <span>Mental Math Sprint</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="stat-chip streak-chip" title="Current streak">
+        <svg class="ico"><use href="#i-lantern"/></svg>
+        <span id="streakNum">0</span>
+        <span class="chip-label">Streak</span>
+      </div>
+      <button class="tool-btn journal-btn" id="journalBtn" aria-label="Open Trail Journal">
+        <svg class="ico"><use href="#i-journal"/></svg>
+        <span class="tool-btn-label">Badges <strong id="badgeCount">0/5</strong></span>
+      </button>
+      <button class="tool-btn icon-only" id="speakBtn" aria-label="Hear trail guide" title="Hear trail guide">
+        <svg class="ico"><use href="#i-compass"/></svg>
+      </button>
+      <button class="tool-btn icon-only" id="muteBtn" aria-label="Toggle sound" title="Toggle sound">
+        <svg class="ico" id="muteIcon"><use href="#i-sound-on"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Painted Interactive Trail Map -->
+    <section class="map-panel" aria-label="Painted Trail Map">
+      <div class="map-frame">
+        <img class="map-art" src="img/trail-map.webp" alt="Illustrated mountain and canyon trail map from Pine Creek Crossing to Starlight Summit">
+        <div class="map-clouds" aria-hidden="true">
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+        </div>
+        <!-- Animated SVG Trail & Landmarks Overlay -->
+        <svg class="map-svg" id="trailSvg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="false">
+          <defs>
+            <filter id="glowAmber" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <linearGradient id="litPathGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffd56b"/>
+              <stop offset="50%" stop-color="#ffaa3b"/>
+              <stop offset="100%" stop-color="#ffe999"/>
+            </linearGradient>
+          </defs>
+          <!-- Base dusty dashed trail -->
+          <path id="trailPathBase"
+            d="M 160 660 Q 245 628 312 588 C 390 545 480 515 442 440 C 408 375 352 365 412 326 C 482 280 595 450 695 478 C 755 495 795 484 822 464 C 875 424 912 355 882 282 C 862 232 812 220 832 186 C 858 145 942 152 1012 146"
+            fill="none" stroke="rgba(255,244,214,0.68)" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 12"/>
+          <!-- Glowing lit progress trail -->
+          <path id="trailPathLit"
+            d="M 160 660 Q 245 628 312 588 C 390 545 480 515 442 440 C 408 375 352 365 412 326 C 482 280 595 450 695 478 C 755 495 795 484 822 464 C 875 424 912 355 882 282 C 862 232 812 220 832 186 C 858 145 942 152 1012 146"
+            fill="none" stroke="url(#litPathGrad)" stroke-width="9" stroke-linecap="round" filter="url(#glowAmber)"/>
+          <!-- Trail lantern step nodes rendered by JS -->
+          <g id="lanternGroup"></g>
+          <!-- 5 Landmark pins rendered by JS -->
+          <g id="landmarkGroup"></g>
+          <!-- Animated Hiker Compass Marker -->
+          <g id="hikerPin" class="hiker-pin" transform="translate(160,660)">
+            <circle r="22" class="hiker-halo"/>
+            <circle r="15" fill="#2c4a35" stroke="#ffe599" stroke-width="3.5"/>
+            <path d="M0 -8 L5 5 L0 2 L-5 5 Z" fill="#ffe599"/>
+          </g>
+        </svg>
+
+        <!-- Bottom floating map legend bar -->
+        <div class="map-hud">
+          <div class="next-stop-info">
+            <span class="hud-kicker" id="hudKicker">Next Landmark</span>
+            <strong class="hud-stop-name" id="hudStopName">Pine Creek Crossing</strong>
+          </div>
+          <div class="leg-lanterns" id="legLanterns" aria-label="Lanterns to next landmark"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Tactile Parchment Challenge Card -->
+    <section class="challenge-panel" aria-label="Math Trail Challenge">
+      <div class="field-card" id="fieldCard">
+        <div class="card-brass-corner tl" aria-hidden="true"></div>
+        <div class="card-brass-corner tr" aria-hidden="true"></div>
+        <div class="card-brass-corner bl" aria-hidden="true"></div>
+        <div class="card-brass-corner br" aria-hidden="true"></div>
+
+        <div class="card-head">
+          <span class="mode-badge" id="modeBadge">Multiplication Camp</span>
+          <span class="solved-pill" id="solvedPill">0 Solved</span>
+        </div>
+
+        <div class="prompt-area">
+          <p class="prompt-sub" id="promptSub">Light the next lantern on the trail:</p>
+          <div class="prompt-main" id="promptMain">6 &times; 7 = ?</div>
+          <div class="visual-stage" id="visualStage" aria-live="polite"></div>
+        </div>
+
+        <!-- Gentle Hint Box -->
+        <div class="clue-box hidden" id="clueBox" role="status">
+          <div class="clue-text" id="clueText"></div>
+          <div class="clue-visual" id="clueVisual"></div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div class="feedback-line" id="feedbackLine" aria-live="polite"></div>
+
+        <!-- 4 Tactile Wooden / Brass Answer Tiles -->
+        <div class="tiles-grid" id="tilesGrid" role="group" aria-label="Answer choices"></div>
+
+        <!-- Card Footer Actions -->
+        <div class="card-actions">
+          <button class="clue-btn" id="clueBtn" type="button">
+            <svg class="ico"><use href="#i-clue"/></svg>
+            <span>Trail Clue</span>
+          </button>
+          <button class="next-btn hidden" id="nextBtn" type="button">
+            <span>Next Step &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Landmark Celebration Postcard Modal -->
+  <div class="modal-backdrop hidden" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+    <div class="postcard-modal">
+      <div class="postcard-hero">
+        <img id="unlockImg" src="img/pine-creek.webp" alt="">
+        <div class="postcard-hero-grad"></div>
+        <div class="postcard-badge-wrap" id="unlockBadgeSvg"></div>
+      </div>
+      <div class="postcard-body">
+        <span class="postcard-kicker">Landmark Unlocked!</span>
+        <h2 class="postcard-title" id="unlockTitle">Pine Creek Crossing</h2>
+        <p class="postcard-desc" id="unlockDesc"></p>
+        <div class="postcard-actions">
+          <button class="primary-trail-btn" id="unlockContinueBtn" type="button">Continue Up the Trail</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trail Journal Modal -->
+  <div class="modal-backdrop hidden" id="journalModal" role="dialog" aria-modal="true" aria-labelledby="journalTitle">
+    <div class="journal-modal">
+      <header class="journal-head">
+        <div>
+          <span class="postcard-kicker">Explorer's Record</span>
+          <h2 id="journalTitle">Trail Journal &amp; Badges</h2>
+        </div>
+        <button class="icon-close" id="journalCloseBtn" aria-label="Close Trail Journal">
+          <svg class="ico"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="journal-stats" id="journalStats"></div>
+      <div class="badges-grid" id="badgesGrid"></div>
+      <footer class="journal-foot">
+        <span class="journal-note">Progress is saved automatically on this device.</span>
+        <button class="reset-btn" id="resetBtn" type="button">Reset Trail</button>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/problems.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

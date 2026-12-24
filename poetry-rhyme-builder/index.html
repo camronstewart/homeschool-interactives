@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Poetry &amp; Rhyme Builder — Stewart Homeschooling Resources</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b1d15'/%3E%3Cpath d='M48 14c-11 1-22 8-29 19-4 6-6 12-7 18l11-3c11-3 20-11 24-22 2-4 2-8 1-12z' fill='%23eab954'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Inline SVG icon sprite (zero external assets) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="ico-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+    </symbol>
+    <symbol id="ico-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </symbol>
+    <symbol id="ico-speak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"/>
+    </symbol>
+    <symbol id="ico-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+      <line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>
+    </symbol>
+    <symbol id="ico-star" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"/>
+    </symbol>
+    <symbol id="ico-quill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.2 3.8c-4.5.3-9.2 3.2-12.1 7.6-1.5 2.3-2.5 4.9-3.1 7.6l4.4-1.2c4.4-1.2 8.2-4.6 10.1-9.2.6-1.5.9-3.2.7-4.8z"/>
+      <path d="M5 19l8.5-8.5"/>
+    </symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      <path d="M9 7h7M9 11h5"/>
+    </symbol>
+    <symbol id="ico-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+    </symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== HOME PARLOR VIEW ==================== -->
+  <main id="v-home" class="view on" aria-label="Poetry Parlor Home">
+    <div class="parlor-backdrop" aria-hidden="true">
+      <img src="img/parlor-hero.webp" alt="" class="parlor-bg-img">
+      <div class="parlor-vignette"></div>
+    </div>
+
+    <header class="home-topbar">
+      <a class="pill-btn site-home-link" href="../" aria-label="Back to Stewart Homeschool">
+        <svg class="ico"><use href="#ico-home"/></svg>
+        <span>Stewart Homeschool</span>
+      </a>
+      <div class="topbar-right">
+        <button type="button" class="pill-btn keepsake-pill" id="homeKeepsakeBtn" aria-label="Open My Poetry Keepsake">
+          <svg class="ico"><use href="#ico-book"/></svg>
+          <span>My Keepsake</span>
+          <span class="badge-count" id="homeKeepsakeCount">0/12</span>
+        </button>
+        <button type="button" class="icon-btn mute-toggle" data-mute-btn aria-label="Toggle sound">
+          <svg class="ico"><use href="#ico-speak"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="home-stage">
+      <section class="title-crest">
+        <div class="brand-kicker">Stewart Homeschooling Resources &middot; Illuminated Poetry Journal</div>
+        <h1>Poetry &amp; Rhyme Builder</h1>
+        <p class="hero-lead">Step into the golden-hour poetry parlor. Weave classic rhymes, arrange singing stanzas, and paint verses with vivid words.</p>
+        <div class="hero-actions">
+          <button type="button" class="gilded-btn" id="welcomeSpeakBtn">
+            <svg class="ico"><use href="#ico-speak"/></svg>
+            <span>Listen to Welcome</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="mode-grid" id="modeGrid" aria-label="Choose a Poetry Mode"></section>
+    </div>
+  </main>
+
+  <!-- ==================== STORYBOOK SPREAD VIEW ==================== -->
+  <main id="v-play" class="view" aria-label="Poetry Workbench">
+    <div class="play-backdrop" aria-hidden="true">
+      <img src="img/parlor-hero.webp" alt="" class="play-bg-img">
+      <div class="play-vignette"></div>
+    </div>
+
+    <header class="play-topbar">
+      <button type="button" class="pill-btn" id="playBackBtn">
+        <svg class="ico"><use href="#ico-back"/></svg>
+        <span>Parlor</span>
+      </button>
+
+      <div class="play-center-meta">
+        <div class="play-mode-label" id="playModeTitle">Rhyme Weaver</div>
+        <div class="progress-stars" id="playProgressStars" aria-label="Round progress"></div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="pill-btn read-aloud-btn" id="readStanzaBtn" aria-label="Read Stanza Aloud">
+          <svg class="ico"><use href="#ico-speak"/></svg>
+          <span class="btn-label">Read Aloud</span>
+        </button>
+        <button type="button" class="icon-btn mute-toggle" data-mute-btn aria-label="Toggle sound">
+          <svg class="ico"><use href="#ico-speak"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="book-stage">
+      <article class="storybook-spread" id="storybookSpread">
+        <!-- Left Page: Illustrated Plate -->
+        <section class="spread-page spread-left">
+          <div class="plate-frame">
+            <img id="poemPlateImg" src="img/garden-swing.webp" alt="" class="plate-img">
+            <div class="plate-corner tl" aria-hidden="true"></div>
+            <div class="plate-corner tr" aria-hidden="true"></div>
+            <div class="plate-corner bl" aria-hidden="true"></div>
+            <div class="plate-corner br" aria-hidden="true"></div>
+          </div>
+          <div class="plate-caption">
+            <div class="poem-meta-row">
+              <span class="scheme-tag" id="poemSchemeTag">ABAB</span>
+              <span class="round-tag" id="poemRoundTag">Poem 1 of 4</span>
+            </div>
+            <h2 class="poem-title" id="poemTitle">The Swing</h2>
+            <p class="poem-author" id="poemAuthor">Robert Louis Stevenson (1885)</p>
+            <div class="poet-note hidden" id="poetNote"></div>
+          </div>
+        </section>
+
+        <div class="book-spine" aria-hidden="true"></div>
+
+        <!-- Right Page: Interactive Parchment -->
+        <section class="spread-page spread-right">
+          <div class="prompt-banner" id="promptBanner"></div>
+          <div class="poem-workspace" id="poemWorkspace"></div>
+          <div class="feedback-bar" id="feedbackBar" role="status" aria-live="polite"></div>
+          <div class="spread-footer" id="spreadFooter"></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- ==================== MY POETRY KEEPSAKE VIEW ==================== -->
+  <main id="v-keepsake" class="view" aria-label="My Poetry Keepsake">
+    <div class="play-backdrop" aria-hidden="true">
+      <img src="img/parlor-hero.webp" alt="" class="play-bg-img">
+      <div class="play-vignette"></div>
+    </div>
+
+    <header class="play-topbar">
+      <button type="button" class="pill-btn" id="keepsakeBackBtn">
+        <svg class="ico"><use href="#ico-back"/></svg>
+        <span>Parlor</span>
+      </button>
+
+      <div class="play-center-meta">
+        <div class="play-mode-label">My Poetry Keepsake</div>
+        <div class="keepsake-sub" id="keepsakeSummary">0 of 12 Classic Poems Mastered</div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="pill-btn" id="keepsakeCelebrateBtn">
+          <svg class="ico"><use href="#ico-speak"/></svg>
+          <span class="btn-label">Celebrate</span>
+        </button>
+        <button type="button" class="icon-btn mute-toggle" data-mute-btn aria-label="Toggle sound">
+          <svg class="ico"><use href="#ico-speak"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="keepsake-stage">
+      <div class="keepsake-sheet">
+        <div class="keepsake-header">
+          <div class="brand-kicker">Stewart Homeschooling Resources &middot; Collector&rsquo;s Anthology</div>
+          <h2>My Poetry Keepsake</h2>
+          <p class="keepsake-intro" id="keepsakeIntro">Every classic poem you complete is gilded and saved here so you can read and listen again anytime.</p>
+          <div class="ribbon-shelf" id="ribbonShelf"></div>
+        </div>
+
+        <div class="keepsake-grid" id="keepsakeGrid"></div>
+
+        <div class="keepsake-footer-bar">
+          <button type="button" class="subtle-link-btn" id="resetProgressBtn">
+            <svg class="ico"><use href="#ico-refresh"/></svg>
+            <span>Start a Fresh Journal</span>
+          </button>
+          <div class="reset-confirm hidden" id="resetConfirm">
+            <span>Clear saved stars?</span>
+            <button type="button" class="confirm-yes" id="resetYesBtn">Yes, clear</button>
+            <button type="button" class="confirm-no" id="resetNoBtn">Keep them</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="poems.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

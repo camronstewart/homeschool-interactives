@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7d4a21">
+<title>Number Bond Shop — Stewart Homeschooling Resources</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A5%90%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="sr-defs" aria-hidden="true">
+  <defs>
+    <symbol id="ico-home" viewBox="0 0 24 24">
+      <path d="M3 11.2L12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.5 10v9.5h4.8v-5.6h3.4v5.6h4.8V10" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-speak" viewBox="0 0 24 24">
+      <path d="M4 9h4l5-4.2v14.4L8 15H4z" fill="currentColor"/>
+      <path d="M16 8.6a4.8 4.8 0 010 6.8M18.6 6a8.3 8.3 0 010 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-mute" viewBox="0 0 24 24">
+      <path d="M4 9h4l5-4.2v14.4L8 15H4z" fill="currentColor"/>
+      <path d="M16.5 9.2l5 5.6M21.5 9.2l-5 5.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-star" viewBox="0 0 24 24">
+      <path d="M12 2l3.05 6.18 6.82.99-4.94 4.81 1.17 6.8L12 17.56l-6.1 3.22 1.17-6.8-4.94-4.81 6.82-.99z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-hint" viewBox="0 0 24 24">
+      <path d="M9 18h6M10 21h4M12 3a6.5 6.5 0 00-3.8 11.78c.6.45.95 1.14.95 1.88V17h5.7v-.34c0-.74.35-1.43.95-1.88A6.5 6.5 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-reset" viewBox="0 0 24 24">
+      <path d="M4.5 12a7.5 7.5 0 107.5-7.5H8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M9.5 1.8L6 5l3.5 3.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <!-- Full-bleed painted bakery background -->
+  <div class="shop-backdrop" aria-hidden="true">
+    <div class="shop-bg-img"></div>
+    <div class="shop-sunlight"></div>
+    <div class="awning-valance"></div>
+  </div>
+
+  <!-- HOME VIEW -->
+  <main class="view active" id="v-home" aria-label="Number Bond Shop Home">
+    <header class="home-topbar">
+      <a class="site-back" href="../" aria-label="Back to Stewart Homeschooling Resources">
+        <svg><use href="#ico-home"/></svg>
+        <span>Stewart Homeschool</span>
+      </a>
+      <div class="home-top-right">
+        <button class="pill-btn" id="homeAudioBtn" type="button" aria-label="Toggle voice and sound">
+          <svg><use href="#ico-speak"/></svg>
+          <span>Sound On</span>
+        </button>
+        <div class="jar-pill" id="homeJarPill" title="Shopkeeper Star Jar">
+          <svg class="jar-star-ico"><use href="#ico-star"/></svg>
+          <span id="homeStarCount">0 / 10</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="home-stage">
+      <div class="shop-signboard">
+        <div class="sign-kicker">Stewart Homeschooling Resources</div>
+        <h1 class="sign-title">Number Bond Shop</h1>
+        <p class="sign-sub">Step behind the wooden counter, help our neighborhood friends fill their orders, and ring the brass bell!</p>
+        <div class="sign-actions">
+          <button class="speak-chip" id="welcomeSpeakBtn" type="button">
+            <svg><use href="#ico-speak"/></svg>
+            <span>Hear Welcome</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="neighbors-strip" aria-label="Neighborhood customers">
+        <div class="neighbor-badge">
+          <img src="img/customer-bear.webp" alt="Barnaby Bear" width="96" height="96">
+          <span>Barnaby Bear</span>
+        </div>
+        <div class="neighbor-badge">
+          <img src="img/customer-fox.webp" alt="Fiona Fox" width="96" height="96">
+          <span>Fiona Fox</span>
+        </div>
+        <div class="neighbor-badge">
+          <img src="img/customer-owl.webp" alt="Oliver Owl" width="96" height="96">
+          <span>Oliver Owl</span>
+        </div>
+      </div>
+
+      <div class="mode-cards">
+        <button class="mode-card" data-mode="make10" type="button">
+          <div class="mode-tag">Counter 1</div>
+          <div class="mode-icon" aria-hidden="true">🧁</div>
+          <h2>Make-10 Bakery</h2>
+          <p>Combine warm treat baskets to fill the 10-frame tray to ten.</p>
+          <span class="mode-cta">Open Counter &rarr;</span>
+        </button>
+
+        <button class="mode-card" data-mode="counter20" type="button">
+          <div class="mode-tag">Counter 2</div>
+          <div class="mode-icon" aria-hidden="true">🍎</div>
+          <h2>Counter Math</h2>
+          <p>Add &amp; take away treats within 20 to pack exact orders.</p>
+          <span class="mode-cta">Open Counter &rarr;</span>
+        </button>
+
+        <button class="mode-card" data-mode="coins" type="button">
+          <div class="mode-tag">Counter 3</div>
+          <div class="mode-icon" aria-hidden="true">🪙</div>
+          <h2>Coin Counter</h2>
+          <p>Count pennies, nickels, dimes &amp; quarters to match the price tag.</p>
+          <span class="mode-cta">Open Counter &rarr;</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PLAY VIEW -->
+  <main class="view" id="v-play" aria-label="Shop Counter">
+    <header class="play-topbar">
+      <div class="play-top-left">
+        <button class="icon-btn" id="toHomeBtn" type="button" aria-label="Back to shop entrance" title="Shop Entrance">
+          <svg><use href="#ico-home"/></svg>
+        </button>
+        <nav class="mode-tabs" aria-label="Shop counters">
+          <button class="mode-tab" data-mode="make10" type="button">Make-10</button>
+          <button class="mode-tab" data-mode="counter20" type="button">Within 20</button>
+          <button class="mode-tab" data-mode="coins" type="button">Coins</button>
+        </nav>
+      </div>
+
+      <div class="play-top-right">
+        <button class="pill-btn helper-on" id="helperToggleBtn" type="button" aria-pressed="true" title="Toggle running total helper">
+          <svg><use href="#ico-hint"/></svg>
+          <span id="helperToggleLabel">Helper: On</span>
+        </button>
+        <button class="icon-btn" id="playAudioBtn" type="button" aria-label="Toggle voice and sound" title="Toggle sound">
+          <svg><use href="#ico-speak"/></svg>
+        </button>
+        <div class="star-jar-widget" id="starJarWidget" aria-label="Shopkeeper Star Jar">
+          <div class="jar-glass">
+            <div class="jar-fill" id="jarFill"></div>
+            <div class="jar-stars-mini" id="jarStarsMini" aria-hidden="true"></div>
+          </div>
+          <div class="jar-label">
+            <svg class="jar-star-ico"><use href="#ico-star"/></svg>
+            <span id="playStarCount">0/10</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="shop-scene">
+      <!-- UPPER: Customer + Paper Order Ticket -->
+      <section class="customer-area" aria-live="polite">
+        <div class="customer-portrait-wrap" id="customerWrap">
+          <img class="customer-portrait" id="customerImg" src="img/customer-bear.webp" alt="Customer" width="160" height="160">
+          <div class="customer-nameplate" id="customerName">Barnaby Bear</div>
+          <div class="sparkle-burst" id="sparkleBurst" aria-hidden="true"></div>
+        </div>
+
+        <div class="order-ticket" id="orderTicket">
+          <div class="ticket-pin" aria-hidden="true"></div>
+          <div class="ticket-top">
+            <span class="ticket-kicker" id="orderKicker">Make-10 Bakery</span>
+            <button class="ticket-speak" id="replayPromptBtn" type="button" aria-label="Hear order aloud" title="Hear order">
+              <svg><use href="#ico-speak"/></svg>
+            </button>
+          </div>
+          <p class="ticket-text" id="orderText">Loading order...</p>
+          <div class="ticket-visual-row" id="ticketVisualRow"></div>
+          <div class="feedback-banner" id="feedbackBanner" hidden></div>
+        </div>
+      </section>
+
+      <!-- LOWER: Honey-Oak Wooden Countertop -->
+      <section class="wooden-counter">
+        <div class="counter-top-rail" aria-hidden="true"></div>
+        <div class="counter-body">
+          <!-- Recessed Wooden Tray -->
+          <div class="tray-zone">
+            <div class="tray-header">
+              <span class="tray-title" id="trayTitle">Wooden Baking Tray</span>
+              <div class="tray-header-right">
+                <span class="running-total-badge" id="runningTotalBadge">On tray: 0</span>
+                <button class="clear-btn" id="clearTrayBtn" type="button" title="Reset tray">
+                  <svg><use href="#ico-reset"/></svg>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+            <div class="tray-surface" id="traySurface"></div>
+          </div>
+
+          <!-- Action Rail: Brass Shop Bell -->
+          <div class="bell-zone">
+            <button class="brass-bell-btn" id="ringBellBtn" type="button" aria-label="Ring brass bell to serve order">
+              <span class="bell-cap"></span>
+              <span class="bell-dome">
+                <span class="bell-shine"></span>
+                <span class="bell-ring-text">RING</span>
+              </span>
+              <span class="bell-base"></span>
+              <span class="bell-label">Serve Order</span>
+            </button>
+            <button class="hint-tip-btn" id="voiceHintBtn" type="button">
+              <svg><use href="#ico-hint"/></svg>
+              <span>Tip</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Supply Shelf (Treat Baskets / +/- Buttons / Coins) -->
+        <div class="supply-shelf" id="supplyShelf"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- STAR JAR CELEBRATION OVERLAY -->
+  <div class="celebrate-modal" id="celebrateModal" hidden role="dialog" aria-modal="true" aria-labelledby="celTitle">
+    <div class="celebrate-card">
+      <div class="cel-stars" aria-hidden="true">⭐ ✨ ⭐</div>
+      <h2 id="celTitle">Star Jar Full!</h2>
+      <p>You served 10 happy neighbors at the Number Bond Shop! Ready to start a fresh jar?</p>
+      <button class="cel-btn" id="celContinueBtn" type="button">Keep Serving!</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

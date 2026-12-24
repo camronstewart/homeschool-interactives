@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2c1a0e">
+<title>Rhythm Echo — Stewart Homeschooling Resources</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2288%22%3E%F0%9F%A5%81%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-workshop"></div>
+  <div class="bg-vignette"></div>
+  <div class="dust-layer" id="dustLayer"></div>
+</div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="pill-btn back-link" href="../" aria-label="Back to Stewart Homeschooling Resources">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="back-label">Stewart Homeschool</span>
+      </a>
+      <button type="button" class="pill-btn icon-only hidden" id="btnHome" aria-label="Choose Mode">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="star-jar" id="starJar" aria-live="polite" title="Golden Music Stars">
+      <svg viewBox="0 0 24 24" class="star-ico"><path d="M12 2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.1 6 20.4l1.3-6.7-5-4.7 6.8-.8z" fill="currentColor"/></svg>
+      <span id="starCount">0</span>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="pill-btn voice-btn" id="btnVoiceToggle" aria-pressed="false" aria-label="Toggle Clara Voice">
+        <svg viewBox="0 0 24 24" class="ico ico-voice-on"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.8 5.8a8.8 8.8 0 010 12.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" class="ico ico-voice-off hidden"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+        <span class="voice-label">Voice On</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- HOME SCREEN -->
+    <section class="screen home-screen" id="screenHome" aria-label="Rhythm Echo Home">
+      <div class="hero-plaque">
+        <div class="brand-tag">Stewart Homeschooling Resources</div>
+        <h1 class="game-title">Rhythm Echo</h1>
+        <p class="game-subtitle">Step into the sunlit music workshop. Listen closely, then tap the rhythm back!</p>
+      </div>
+
+      <div class="mode-grid" role="list">
+        <button type="button" class="mode-card mode-drums" data-mode="drums" role="listitem">
+          <div class="mode-art" aria-hidden="true">
+            <svg viewBox="0 0 120 100" class="mode-svg">
+              <ellipse cx="60" cy="68" rx="42" ry="16" fill="#7c381a"/>
+              <path d="M18 44v24c0 9 19 16 42 16s42-7 42-16V44z" fill="url(#drumBody)"/>
+              <ellipse cx="60" cy="44" rx="42" ry="16" fill="#f7e2b8" stroke="#9e4c21" stroke-width="4"/>
+              <ellipse cx="60" cy="44" rx="30" ry="10.5" fill="none" stroke="#d9944c" stroke-width="2" stroke-dasharray="5 4"/>
+              <path d="M22 52l8 18M42 58l4 18M78 58l-4 18M98 52l-8 18" stroke="#f6c768" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="25" y1="22" x2="54" y2="41" stroke="#613318" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="55" cy="41" r="6" fill="#e86f3a"/>
+              <line x1="95" y1="20" x2="67" y2="40" stroke="#613318" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="66" cy="40" r="6" fill="#f4b844"/>
+              <defs>
+                <linearGradient id="drumBody" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#a8431e"/>
+                  <stop offset="50%" stop-color="#db6c34"/>
+                  <stop offset="100%" stop-color="#8c3415"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="mode-info">
+            <span class="mode-name">Drum Beats</span>
+            <span class="mode-desc">Echo 4 wooden &amp; brass percussion pads</span>
+          </div>
+          <span class="mode-badge">Play</span>
+        </button>
+
+        <button type="button" class="mode-card mode-bells" data-mode="bells" role="listitem">
+          <div class="mode-art" aria-hidden="true">
+            <svg viewBox="0 0 120 100" class="mode-svg">
+              <rect x="12" y="64" width="96" height="10" rx="5" fill="#6b3c1d"/>
+              <rect x="14" y="28" width="16" height="54" rx="6" fill="#d94f47" stroke="#7a1f1c" stroke-width="2"/>
+              <rect x="33" y="32" width="16" height="48" rx="6" fill="#e88a34" stroke="#854512" stroke-width="2"/>
+              <rect x="52" y="36" width="16" height="42" rx="6" fill="#f2c43d" stroke="#8c6a10" stroke-width="2"/>
+              <rect x="71" y="40" width="16" height="36" rx="6" fill="#4f9d69" stroke="#225735" stroke-width="2"/>
+              <rect x="90" y="44" width="16" height="30" rx="6" fill="#4a7eb8" stroke="#1e426b" stroke-width="2"/>
+              <circle cx="22" cy="36" r="2.6" fill="#ffe7a8"/>
+              <circle cx="41" cy="40" r="2.6" fill="#ffe7a8"/>
+              <circle cx="60" cy="44" r="2.6" fill="#ffe7a8"/>
+              <circle cx="79" cy="48" r="2.6" fill="#ffe7a8"/>
+              <circle cx="98" cy="52" r="2.6" fill="#ffe7a8"/>
+              <path d="M84 18c2-5 8-6 11-2M32 18c-2-4-7-5-10-1" stroke="#ffd97d" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="mode-info">
+            <span class="mode-name">Melody Bells</span>
+            <span class="mode-desc">Echo glowing C-D-E-G-A marimba songs</span>
+          </div>
+          <span class="mode-badge">Play</span>
+        </button>
+
+        <button type="button" class="mode-card mode-jam" data-mode="jam" role="listitem">
+          <div class="mode-art" aria-hidden="true">
+            <svg viewBox="0 0 120 100" class="mode-svg">
+              <circle cx="60" cy="52" r="34" fill="#3f2412" stroke="#e8b44c" stroke-width="3.5"/>
+              <circle cx="60" cy="52" r="26" fill="#5e371c" stroke="#f5cb6e" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M52 62V36l22-5v24" fill="none" stroke="#ffd97d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="47" cy="63" rx="7" ry="5" fill="#ffd97d"/>
+              <ellipse cx="69" cy="56" rx="7" ry="5" fill="#ffd97d"/>
+              <path d="M24 28l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM96 24l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#ffe599"/>
+            </svg>
+          </div>
+          <div class="mode-info">
+            <span class="mode-name">Free Jam Studio</span>
+            <span class="mode-desc">Play freely, steady beat &amp; 8-beat loop</span>
+          </div>
+          <span class="mode-badge">Jam</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PLAY STAGE -->
+    <section class="screen stage-screen hidden" id="screenStage" aria-label="Music Workshop Stage">
+      <div class="stage-hud">
+        <div class="hud-left">
+          <div class="mode-pill" id="stageModeLabel">Drum Beats</div>
+          <div class="round-dots" id="roundDots" aria-label="Round Progress"></div>
+        </div>
+
+        <div class="status-banner" id="statusBanner" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Listen closely!</span>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" class="action-btn btn-listen" id="btnListenAgain">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M7 5v14l11-7z" fill="currentColor"/></svg>
+            <span>Listen Again</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pattern Tracker (for Drums & Bells) -->
+      <div class="pattern-bar" id="patternBar" aria-label="Beat Pattern Tracker"></div>
+
+      <!-- Jam Controls (for Free Jam Studio) -->
+      <div class="jam-controls hidden" id="jamControls">
+        <button type="button" class="jam-btn" id="btnSteadyBeat" aria-pressed="false">
+          <span class="beat-lamp" id="beatLamp"></span>
+          <span>Steady Beat</span>
+        </button>
+        <button type="button" class="jam-btn jam-rec" id="btnRecordLoop" aria-pressed="false">
+          <span class="rec-dot"></span>
+          <span id="recLabel">Record 8 Beats</span>
+        </button>
+        <button type="button" class="jam-btn jam-play" id="btnPlayLoop" disabled>
+          <svg viewBox="0 0 24 24" class="ico"><path d="M7 5v14l11-7z" fill="currentColor"/></svg>
+          <span id="playLoopLabel">Play Loop</span>
+        </button>
+        <button type="button" class="jam-btn jam-clear" id="btnClearLoop" disabled>
+          <span>Clear</span>
+        </button>
+      </div>
+
+      <div class="jam-slots hidden" id="jamSlots" aria-label="8-Beat Loop Slots"></div>
+
+      <!-- Carved Honey-Oak Workbench Instrument Surface -->
+      <div class="workbench" id="workbench">
+        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+        <!-- Melody Bells Rack (5 pentatonic marimba bars) -->
+        <div class="bells-rack hidden" id="bellsRack" role="group" aria-label="Pentatonic Marimba Bells">
+          <div class="marimba-rail rail-top" aria-hidden="true"></div>
+          <div class="marimba-rail rail-bottom" aria-hidden="true"></div>
+          <button type="button" class="bell-bar bell-c" data-inst="bell-c" aria-label="C Bell">
+            <span class="bell-pin top"></span>
+            <span class="bell-note">C</span>
+            <span class="bell-solfege">Do</span>
+            <span class="bell-pin bottom"></span>
+          </button>
+          <button type="button" class="bell-bar bell-d" data-inst="bell-d" aria-label="D Bell">
+            <span class="bell-pin top"></span>
+            <span class="bell-note">D</span>
+            <span class="bell-solfege">Re</span>
+            <span class="bell-pin bottom"></span>
+          </button>
+          <button type="button" class="bell-bar bell-e" data-inst="bell-e" aria-label="E Bell">
+            <span class="bell-pin top"></span>
+            <span class="bell-note">E</span>
+            <span class="bell-solfege">Mi</span>
+            <span class="bell-pin bottom"></span>
+          </button>
+          <button type="button" class="bell-bar bell-g" data-inst="bell-g" aria-label="G Bell">
+            <span class="bell-pin top"></span>
+            <span class="bell-note">G</span>
+            <span class="bell-solfege">Sol</span>
+            <span class="bell-pin bottom"></span>
+          </button>
+          <button type="button" class="bell-bar bell-a" data-inst="bell-a" aria-label="A Bell">
+            <span class="bell-pin top"></span>
+            <span class="bell-note">A</span>
+            <span class="bell-solfege">La</span>
+            <span class="bell-pin bottom"></span>
+          </button>
+        </div>
+
+        <!-- Drum Beats Pad Grid (4 tactile instruments) -->
+        <div class="drums-grid hidden" id="drumsGrid" role="group" aria-label="Percussion Instruments">
+          <button type="button" class="drum-pad pad-handdrum" data-inst="handdrum" aria-label="Hand Drum">
+            <div class="pad-art" aria-hidden="true">
+              <svg viewBox="0 0 110 110" class="inst-svg">
+                <circle cx="55" cy="57" r="45" fill="#7a3316"/>
+                <circle cx="55" cy="53" r="43" fill="#c75b2b" stroke="#f5c36c" stroke-width="4"/>
+                <circle cx="55" cy="53" r="34" fill="#f9e6bf"/>
+                <circle cx="55" cy="53" r="24" fill="none" stroke="#d9944c" stroke-width="2.4" stroke-dasharray="6 5"/>
+                <circle cx="55" cy="53" r="10" fill="#e89b4a" opacity="0.5"/>
+              </svg>
+            </div>
+            <span class="pad-label">Hand Drum</span>
+          </button>
+
+          <button type="button" class="drum-pad pad-claves" data-inst="claves" aria-label="Wooden Claves">
+            <div class="pad-art" aria-hidden="true">
+              <svg viewBox="0 0 110 110" class="inst-svg">
+                <g transform="rotate(-24 55 55)">
+                  <rect x="14" y="42" width="82" height="16" rx="8" fill="#8f4321" stroke="#4a1f0d" stroke-width="2.5"/>
+                  <rect x="20" y="46" width="70" height="4" rx="2" fill="#c97d4b" opacity="0.65"/>
+                </g>
+                <g transform="rotate(24 55 55)">
+                  <rect x="14" y="54" width="82" height="16" rx="8" fill="#b86634" stroke="#52260f" stroke-width="2.5"/>
+                  <rect x="20" y="58" width="70" height="4" rx="2" fill="#f0b67d" opacity="0.7"/>
+                </g>
+                <path d="M55 18l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#ffe082"/>
+              </svg>
+            </div>
+            <span class="pad-label">Wooden Claves</span>
+          </button>
+
+          <button type="button" class="drum-pad pad-triangle" data-inst="triangle" aria-label="Brass Triangle">
+            <div class="pad-art" aria-hidden="true">
+              <svg viewBox="0 0 110 110" class="inst-svg">
+                <line x1="55" y1="8" x2="55" y2="22" stroke="#f5d380" stroke-width="3" stroke-linecap="round"/>
+                <path d="M55 22 L90 84 L20 84 L48 34" fill="none" stroke="#f2c144" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M55 22 L90 84 L20 84 L48 34" fill="none" stroke="#fff0b5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="78" y1="30" x2="98" y2="54" stroke="#d9d9e0" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="98" cy="54" r="4" fill="#c75b2b"/>
+              </svg>
+            </div>
+            <span class="pad-label">Brass Triangle</span>
+          </button>
+
+          <button type="button" class="drum-pad pad-shaker" data-inst="shaker" aria-label="Seed Shaker">
+            <div class="pad-art" aria-hidden="true">
+              <svg viewBox="0 0 110 110" class="inst-svg">
+                <g transform="rotate(-28 55 55)">
+                  <rect x="49" y="64" width="12" height="34" rx="6" fill="#8b4d24" stroke="#47230d" stroke-width="2"/>
+                  <ellipse cx="55" cy="44" rx="23" ry="28" fill="#468c65" stroke="#214f36" stroke-width="3"/>
+                  <path d="M33 44 Q55 54 77 44" fill="none" stroke="#f7cf68" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="44" cy="34" r="3.5" fill="#f7cf68"/>
+                  <circle cx="55" cy="30" r="3.5" fill="#f58a4b"/>
+                  <circle cx="66" cy="34" r="3.5" fill="#f7cf68"/>
+                  <circle cx="47" cy="56" r="3" fill="#fff0b5"/>
+                  <circle cx="63" cy="56" r="3" fill="#fff0b5"/>
+                </g>
+              </svg>
+            </div>
+            <span class="pad-label">Seed Shaker</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<div class="modal-backdrop hidden" id="celebrationModal" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
+  <div class="celebrate-card">
+    <div class="celebrate-art">
+      <img src="img/celebration.webp" alt="Woodland orchestra cheering in a sunlit clearing">
+      <div class="celebrate-star-burst" aria-hidden="true">★</div>
+    </div>
+    <div class="celebrate-body">
+      <h2 id="celebrateTitle">Golden Star Earned!</h2>
+      <p id="celebrateText">The whole woodland orchestra is cheering for your wonderful ears!</p>
+      <div class="celebrate-actions">
+        <button type="button" class="action-btn btn-primary" id="btnPlayMore">Play Next Set</button>
+        <button type="button" class="action-btn btn-secondary" id="btnSwitchMode">Choose Mode</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="audio-engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

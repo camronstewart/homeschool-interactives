@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#6fa8be">
+  <title>Pattern Train — Stewart Homeschooling Resources</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2288%22%3E%F0%9F%9A%82%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="scene-day">
+    <!-- Full-bleed illustrated backdrops -->
+    <div class="backdrop-wrap" aria-hidden="true">
+      <img id="bgDay" class="backdrop-img is-active" src="img/countryside-day.webp" alt="">
+      <img id="bgSunset" class="backdrop-img" src="img/valley-sunset.webp" alt="">
+      <div class="sky-clouds">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+      </div>
+      <div class="sunset-glow"></div>
+      <div class="paper-vignette"></div>
+    </div>
+
+    <!-- Floating Top Controls -->
+    <header class="topbar">
+      <a class="home-pill" href="../" aria-label="Back to Stewart Homeschool">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/>
+        </svg>
+        <span class="home-label">Stewart Homeschool</span>
+      </a>
+
+      <!-- 3 Icon-Selectable Worlds (Zero reading needed!) -->
+      <nav class="world-switcher" aria-label="Pattern Worlds">
+        <button type="button" class="world-btn is-active" data-world="0" aria-label="Color Lanterns World">
+          <span class="world-icon" id="wIcon0"></span>
+          <span class="world-stars" id="wStars0"></span>
+        </button>
+        <button type="button" class="world-btn" data-world="1" aria-label="Shape Blocks World">
+          <span class="world-icon" id="wIcon1"></span>
+          <span class="world-stars" id="wStars1"></span>
+        </button>
+        <button type="button" class="world-btn" data-world="2" aria-label="Nature Cargo World">
+          <span class="world-icon" id="wIcon2"></span>
+          <span class="world-stars" id="wStars2"></span>
+        </button>
+      </nav>
+
+      <!-- Giant Pulsing Speaker Replay Button -->
+      <button type="button" id="replayBtn" class="speak-pill" aria-label="Listen to the pattern again">
+        <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h4.2l5.3-4.5v15L8.2 15H4z" fill="currentColor"/>
+          <path d="M16.2 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M18.8 5.8a8.8 8.8 0 010 12.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Progress Stars Ribbon -->
+    <div class="progress-ribbon" id="progressRibbon" aria-label="Train progress"></div>
+
+    <!-- Main Interactive Train Stage -->
+    <main class="stage" id="stage">
+      <div class="track-zone">
+        <!-- Train Assembly (rides right across the illustrated bridge!) -->
+        <div class="train-rig" id="trainRig" aria-live="polite">
+          <div class="train-cars" id="trainCars"></div>
+          <div class="train-engine-wrap" id="trainEngineWrap"></div>
+        </div>
+        <!-- Subtle wooden rail highlight beneath the wheels -->
+        <div class="rail-line" aria-hidden="true"></div>
+      </div>
+
+      <!-- Confetti / Star Burst Layer -->
+      <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+    </main>
+
+    <!-- Giant Squishy Cargo Choice Dock -->
+    <section class="choice-dock" aria-label="Choose what comes next">
+      <div class="dock-tray" id="choiceTray"></div>
+    </section>
+
+    <!-- Drag Ghost -->
+    <div id="dragGhost" class="drag-ghost" aria-hidden="true"></div>
+
+    <!-- Storybook Welcome Overlay -->
+    <section class="splash-overlay is-open" id="splashOverlay" role="dialog" aria-modal="true" aria-label="Welcome to Pattern Train">
+      <div class="splash-card">
+        <div class="splash-kicker">Stewart Homeschooling Resources</div>
+        <h1 class="splash-title">Pattern Train</h1>
+        <div class="splash-medallion">
+          <img src="img/locomotive-hero.webp" alt="Vintage wooden toy steam locomotive" class="splash-hero-img">
+        </div>
+        <button type="button" id="startBtn" class="start-btn" aria-label="Play Pattern Train">
+          <span class="start-play-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28"><path d="M8 5.2v17.6L23 14z" fill="currentColor"/></svg>
+          </span>
+          <span class="start-label">All Aboard!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- World Complete Celebration Overlay -->
+    <section class="celebrate-overlay" id="celebrateOverlay" aria-hidden="true">
+      <div class="celebrate-card">
+        <div class="celebrate-stars" aria-hidden="true">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+        </div>
+        <h2 class="celebrate-title" id="celebrateTitle">All Aboard!</h2>
+        <button type="button" id="nextWorldBtn" class="start-btn next-world-btn" aria-label="Next World">
+          <span class="start-play-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28"><path d="M8 5.2v17.6L23 14z" fill="currentColor"/></svg>
+          </span>
+          <span class="start-label">Next Train!</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
