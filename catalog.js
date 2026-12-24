@@ -104,7 +104,7 @@ window.SHR_CATALOG = {
         "age4",
         "family"
       ],
-      "category": "anytime",
+      "category": "gospel",
       "strand": "Gospel & Scriptures",
       "addedOrder": 39,
       "added": "2026-12-24",
@@ -126,7 +126,7 @@ window.SHR_CATALOG = {
         "age4",
         "family"
       ],
-      "category": "anytime",
+      "category": "gospel",
       "strand": "Gospel & Scriptures",
       "addedOrder": 38,
       "added": "2026-12-24",
@@ -148,7 +148,7 @@ window.SHR_CATALOG = {
         "age4",
         "family"
       ],
-      "category": "anytime",
+      "category": "gospel",
       "strand": "Church History",
       "addedOrder": 37,
       "added": "2026-12-24",
@@ -170,7 +170,7 @@ window.SHR_CATALOG = {
         "age4",
         "family"
       ],
-      "category": "anytime",
+      "category": "gospel",
       "strand": "Gospel & Scriptures",
       "addedOrder": 36,
       "added": "2026-12-24",
@@ -1412,6 +1412,7 @@ window.SHR_CATALOG = {
     "anytime": "#6b5a3e",
     "games": "#355c7d",
     "christmas": "#1f5f45",
-    "default": "#5b6b4a"
+    "default": "#5b6b4a",
+    "gospel": "#3c5b74"
   }
 };

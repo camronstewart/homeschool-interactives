@@ -26,9 +26,11 @@
   const NOW = MONTHS.find((m) => m.calendar === NOW_CAL + 1) || MONTHS[NOW_CAL];
 
   const isChristmas = (item) => item.category === "christmas" || item.alsoChristmas;
+  const isGospel = (item) => item.category === "gospel" || item.alsoGospel;
   const itemsForMonth = (w) => ALL.filter((x) => x.month === w);
   const games = () => APPS.filter((a) => a.type === "game").sort(byNewest);
   const christmasItems = () => ALL.filter(isChristmas);
+  const gospelItems = () => ALL.filter(isGospel).sort(byNewest);
 
   function haystack(item) {
     const month = item.month ? label(item.month) + " " + monthInfo(item.month).name : "Anytime";
@@ -45,6 +47,7 @@
 
   function cardAccent(a) {
     if (a.category === "christmas" || a.alsoChristmas) return ACCENT.christmas;
+    if (isGospel(a)) return ACCENT.gospel || ACCENT.default;
     if (a.type === "game") return ACCENT.games;
     return accent(a.month);
   }
@@ -127,6 +130,13 @@
         '<div class="grid">' + gameList.map(appCard).join("") + "</div>" +
       "</section>" +
 
+      '<section class="block" id="gospel-home">' +
+        '<div class="rowhead"><div><p class="kicker">📖 Gospel</p><h2>Gospel &amp; Church History</h2>' +
+        '<p class="lead">Doctrinally verified scripture memorization, Church history, and the Plan of Salvation.</p></div>' +
+        '<a class="seeall" href="#gospel">All Gospel</a></div>' +
+        '<div class="grid">' + gospelItems().map(appCard).join("") + "</div>" +
+      "</section>" +
+
       '<section class="block" id="studio-home">' +
         '<p class="kicker">✏️ Studio Coach</p>' +
         '<div class="feature">' +
@@ -160,6 +170,7 @@
               "<b><span class=\"dot\" style=\"background:" + accent(w) + '"></span>Month ' + w + "</b>" +
               '<span class="mn">' + esc(m.name) + "</span><small>" + n + " items" + (w === NOW.month ? " · this month" : "") + "</small></a>";
           }).join("") +
+          '<a class="tile" href="#gospel"><b>📖 Gospel</b><small>' + gospelItems().length + " items</small></a>" +
           '<a class="tile" href="#christmas"><b>🎄 Christmas</b><small>' + christmasItems().length + " items</small></a>" +
         "</div>" +
       "</section>"
@@ -215,6 +226,7 @@
       if (!matchesAge(item, f.age)) return false;
       if (f.type !== "all" && item.type !== f.type) return false;
       if (f.month === "christmas") { if (!isChristmas(item)) return false; }
+      else if (f.month === "gospel") { if (!isGospel(item)) return false; }
       else if (f.month === "anytime") { if (item.month != null) return false; }
       else if (f.month !== "all" && String(item.month) !== String(f.month)) return false;
       if (f.q && !haystack(item).includes(f.q.toLowerCase())) return false;
@@ -225,7 +237,7 @@
   function filterBar(f, includeTypes) {
     const ages = [["all", "All"], ["age8", "Age 8"], ["age6", "Age 6"], ["age4", "Age 4"], ["family", "Family/Any"]];
     const types = includeTypes || [["all", "All"], ["game", "Game"], ["app", "App"], ["video", "Video"], ["printable", "Printable"]];
-    const months = [["all", "All months"], ["anytime", "Anytime"], ["christmas", "Christmas"]].concat(
+    const months = [["all", "All months"], ["anytime", "Anytime"], ["gospel", "Gospel"], ["christmas", "Christmas"]].concat(
       [...new Set(ALL.filter((x) => x.month != null).map((x) => x.month))].sort((a, b) => a - b).map((w) => [String(w), shortMonth(w)])
     );
     const chip = (group, value, text, on) =>
@@ -290,6 +302,12 @@
       '<p class="themes">' + esc(m.themes) + "</p></section>" + groupedMonth(itemsForMonth(w));
   }
 
+  function renderGospel() {
+    return '<section class="viewhead"><p class="kicker">📖 Gospel</p><h2>Gospel &amp; Church History</h2>' +
+      '<p class="lead">Articles of Faith, Doctrinal Mastery, Early Church History, and the Plan of Salvation.</p></section>' +
+      groupedMonth(gospelItems());
+  }
+
   function renderChristmas() {
     return '<section class="viewhead"><p class="kicker">🎄 Christmas</p><h2>Christmas collection</h2>' +
       '<p class="lead">Christ-centered Christmas stories, names of the Savior, and evergreen traditions.</p></section>' +
@@ -309,6 +327,7 @@
     if (path === "home" || path === "") return "home";
     if (path === "this-month") return "this-month";
     if (path === "games") return "games";
+    if (path === "gospel") return "gospel";
     if (path === "studio-coach") return "studio-coach";
     if (path === "printables") return "printables";
     if (path === "library" || path === "videos" || path === "anytime" || path === "christmas" || /^month-\d+$/.test(path)) return path === "printables" ? "printables" : "library";
@@ -334,6 +353,7 @@
     if (path === "home") html = renderHome();
     else if (path === "this-month") html = renderThisMonth();
     else if (path === "games") html = renderGames();
+    else if (path === "gospel") html = renderGospel();
     else if (path === "studio-coach") html = renderStudio();
     else if (path === "library") html = renderLibrary(params);
     else if (path === "printables") html = renderPrintables(params);
