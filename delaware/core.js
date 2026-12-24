@@ -19,7 +19,15 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&(t.clientX
 /* ---------- sound (all made in the browser) ---------- */
 let AC=null,MASTER=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MASTER=AC.createGain();MASTER.gain.value=.8;MASTER.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
-function unlockAudio(){if(!unlockAudio.sp&&'speechSynthesis' in window){unlockAudio.sp=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}const c=ac();if(c&&!unlockAudio.done){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(MASTER);s.start(0);unlockAudio.done=true}}
+const SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+const AUDIO=typeof Audio!=='undefined'?new Audio():null;
+if(AUDIO){AUDIO.preload='auto';AUDIO.playsInline=true}
+let audioPlaying=false;
+function unlockAudio(){
+  if(AUDIO&&!unlockAudio.el&&!audioPlaying){unlockAudio.el=true;try{AUDIO.muted=true;AUDIO.src=SILENT_WAV;const p=AUDIO.play();if(p&&p.then)p.then(()=>{if(!audioPlaying){AUDIO.pause();AUDIO.currentTime=0}AUDIO.muted=false}).catch(()=>{AUDIO.muted=false})}catch(e){AUDIO.muted=false}}
+  if(!unlockAudio.sp&&'speechSynthesis' in window){unlockAudio.sp=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  const c=ac();if(c&&!unlockAudio.done){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(MASTER);s.start(0);unlockAudio.done=true}
+}
 let NOISE=null;function noiseBuf(){const c=ac();if(!NOISE){NOISE=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NOISE}
 function env(g,t,a,peak,dec,end=0.0001){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end,t+a+dec)}
 function noise({t=0,dur=.4,type='lowpass',f=1200,f2=null,q=1,vol=.5,a=.01}={}){const c=ac();if(!c)return;const T=c.currentTime+t;const s=c.createBufferSource();s.buffer=noiseBuf();s.loop=true;
@@ -57,17 +65,126 @@ const SFX={
 };
 function shipSound(k){(SFX[k]||SFX.waves)()}
 
-/* ---------- read aloud (device voice) ---------- */
+/* ---------- read aloud (James recorded audio + device voice fallback) ---------- */
 let VOICE=null;
 function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samantha|Karen|Moira|Daniel/.test(x.name)&&/^en/.test(x.lang))||v.find(x=>/^en[-_]US/i.test(x.lang)&&/Google|Natural|Enhanced|Premium/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-let speakBtn=null;
-function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel();if(speakBtn){speakBtn.classList.remove('speaking');speakBtn=null}}
-function speak(text,btn,opts={}){if(!('speechSynthesis' in window)||!text)return;
-  if(btn&&btn===speakBtn&&speechSynthesis.speaking){stopSpeak();return}
-  stopSpeak();const u=new SpeechSynthesisUtterance(text);if(VOICE)u.voice=VOICE;u.rate=opts.rate||.9;u.pitch=opts.pitch||1.05;
+const AUDIO_EXACT={
+  "It is Christmas night, 1776. A storm is blowing, and the river is full of ice. General George Washington and his soldiers must cross the Delaware River in the dark. Tap a picture to start. Tap the speaker any time to hear me talk. The famous painting. Cross the river. The Durham boat. The long night. The story of Trenton. And Washington the leader.":"00_home_read_aloud_button",
+  "Drag your finger to steer the boat across the icy Delaware River. Bring the soldiers, the horses, and the cannons to the lantern on the New Jersey side.":"01_cross_the_river_help_first_visit",
+  "This is a Durham boat. Tap the buttons to learn its parts, see how big it is, and load it with soldiers.":"02_the_durham_boat_help_first_visit",
+  "Follow the long, stormy night, hour by hour. Tap a time, or the arrow, to see what happened next.":"03_the_long_night_help_first_visit",
+  "George Washington was the leader of the American army. What made him a good leader? Tap each medal to find out.":"04_washington_the_leader_help_first_visit_washington_the_leader_intro",
+  "This famous painting was made by Emanuel Leutze in 1851. It is huge: 12 feet tall and 21 feet wide! It shows General Washington crossing the Delaware River on Christmas night, 1776. Tap a glowing circle to look closer.":"05_the_painting_intro",
+  "This is General George Washington, standing tall in the boat. He was the leader of the American army. He crossed the icy river with his soldiers, not after them. In a real rocking boat he probably held on tight!":"06_the_painting_general_washington",
+  "This is General George Washington, standing tall in the boat. He was the leader of the American army. He crossed the icy river with his soldiers, not after them. In a real rocking boat he probably held on tight! Washington was 44 years old. His army had lost battle after battle that year, but he did not give up.":"07_the_painting_general_washington_read_aloud_button",
+  "The young man holding the flag is James Monroe. He was only 18 years old! Many years later, he became the fifth President of the United States.":"08_the_painting_james_monroe",
+  "The young man holding the flag is James Monroe. He was only 18 years old! Many years later, he became the fifth President of the United States. At Trenton, Monroe was hurt in the shoulder. A doctor helped him, and he got well.":"09_the_painting_james_monroe_read_aloud_button",
+  "Look at the flag! A flag with stars in a circle was not made until 1777, half a year after the crossing. The painter put it in to show that a new country was being born.":"10_the_painting_the_flag",
+  "Look at the flag! A flag with stars in a circle was not made until 1777, half a year after the crossing. The painter put it in to show that a new country was being born. Leutze painted this 75 years later, in 1851, in Germany. Painters often change small things to tell a bigger story.":"11_the_painting_the_flag_read_aloud_button",
+  "In front, a soldier pushes the ice away with a long pole, and another kicks at it with his boot. Crash! Big chunks of ice could crack a wooden boat.":"12_the_painting_pushing_the_ice",
+  "In front, a soldier pushes the ice away with a long pole, and another kicks at it with his boot. Crash! Big chunks of ice could crack a wooden boat. The ice was moving with the river current, so the boats had to dodge it in the dark.":"13_the_painting_pushing_the_ice_read_aloud_button",
+  "The river was full of floating ice, cold and sharp. It was so cold that the river was starting to freeze.":"14_the_painting_chunks_of_ice",
+  "The river was full of floating ice, cold and sharp. It was so cold that the river was starting to freeze. Two other groups of soldiers tried to cross farther south that night, but the ice was too thick and they had to turn back.":"15_the_painting_chunks_of_ice_read_aloud_button",
+  "Many of the rowers were fishermen and sailors from Marblehead, Massachusetts, led by Colonel John Glover. Black and white sailors rowed side by side. They knew how to handle boats in rough water.":"16_the_painting_sailors_at_the_oars",
+  "Many of the rowers were fishermen and sailors from Marblehead, Massachusetts, led by Colonel John Glover. Black and white sailors rowed side by side. They knew how to handle boats in rough water. Glover's men had rescued the army once before, rowing it across the East River in New York on a foggy night in August.":"17_the_painting_sailors_at_the_oars_read_aloud_button",
+  "This man in the fur hat and green hunting shirt is a rifleman from the frontier woods. The soldiers came from farms, towns, forests and the sea. Together, they were Americans.":"18_the_painting_a_frontier_rifleman",
+  "This man in the fur hat and green hunting shirt is a rifleman from the frontier woods. The soldiers came from farms, towns, forests and the sea. Together, they were Americans. Many soldiers did not have real uniforms. They wore their own coats, hats and hunting shirts.":"19_the_painting_a_frontier_rifleman_read_aloud_button",
+  "Behind them, more boats carry soldiers and horses. Washington needed his 18 cannons on the other side, too. The heavy cannons and horses went across on flat ferry boats.":"20_the_painting_horses_and_cannons",
+  "Behind them, more boats carry soldiers and horses. Washington needed his 18 cannons on the other side, too. The heavy cannons and horses went across on flat ferry boats. Henry Knox, the chief of the cannons, had a big booming voice. He shouted directions across the river all night.":"21_the_painting_horses_and_cannons_read_aloud_button",
+  "The real boats were bigger than this! They were Durham boats, about as long as a school bus, with high sides. The painter made the boat small so we could see everyone.":"22_the_painting_a_bigger_boat",
+  "The real boats were bigger than this! They were Durham boats, about as long as a school bus, with high sides. The painter made the boat small so we could see everyone. Durham boats were made to carry iron ore and grain down the Delaware River. Each one could carry about 40 soldiers.":"23_the_painting_a_bigger_boat_read_aloud_button",
+  "The real crossing happened in the dark of night, in a howling storm of snow and sleet. The painter made the sky look like the sunrise, bright with hope.":"24_the_painting_night_or_day",
+  "The real crossing happened in the dark of night, in a howling storm of snow and sleet. The painter made the sky look like the sunrise, bright with hope. The storm made the crossing hard, but it also hid the army, so the enemy did not see them coming.":"25_the_painting_night_or_day_read_aloud_button",
+  "It is a dark, stormy night. Help the soldiers cross the Delaware River in a Durham boat. Drag your finger where you want the boat to go. Try not to bump the ice!":"26_cross_the_river_intro",
+  "First, the soldiers! Drag your finger to steer the boat across the icy river to the lantern on the other side.":"27_cross_the_river_trip_1_start_soldiers",
+  "Soldiers across! About 2,400 soldiers crossed that night, boat after boat. They were cold and wet, but they kept going.":"28_cross_the_river_trip_1_done_soldiers",
+  "Now the horses. They are scared of the rocking boat, so steer gently!":"29_cross_the_river_trip_2_start_horses",
+  "Horses across! The horses were frightened by the cracking ice, but the soldiers calmed them and led them safely to shore.":"30_cross_the_river_trip_2_done_horses",
+  "Last, the heavy cannons! The boat is slower now. Watch out for the ice!":"31_cross_the_river_trip_3_start_cannons",
+  "Cannons across! Henry Knox brought all 18 cannons over the river. The last one landed about 3 o'clock in the morning, three hours late. Hooray! The whole army is across the Delaware! But the hardest part is still ahead: a nine mile march through the snow to Trenton.":"32_cross_the_river_all_trips_done",
+  "This is a Durham boat, the kind of boat Washington's army used to cross the river. Tap the buttons to learn its parts. Tap the soldier button to load the boat!":"33_the_durham_boat_intro",
+  "This is a copy of a real Durham boat. It is kept at Washington Crossing Historic Park in Pennsylvania, right where the army crossed.":"34_the_durham_boat_real_boat_photo",
+  "A Durham boat is pointed at both ends, like a giant canoe. It could go forward or backward without turning around!":"35_the_durham_boat_two_pointy_ends",
+  "A Durham boat is pointed at both ends, like a giant canoe. It could go forward or backward without turning around! That was handy on a narrow, crowded river.":"36_the_durham_boat_two_pointy_ends_read_aloud_button",
+  "Durham boats were long and skinny: about 40 to 60 feet long, but only about 8 feet wide. That is as long as a school bus!":"37_the_durham_boat_long_and_narrow",
+  "Durham boats were long and skinny: about 40 to 60 feet long, but only about 8 feet wide. That is as long as a school bus! Tap \"How big?\" to see it next to a bus and you.":"38_the_durham_boat_long_and_narrow_read_aloud_button",
+  "The bottom of the boat was flat, so it could float in water only a few feet deep, even with a heavy load.":"39_the_durham_boat_flat_bottom",
+  "The bottom of the boat was flat, so it could float in water only a few feet deep, even with a heavy load. They were built to carry iron ore and grain down the Delaware River from the mines and farms.":"40_the_durham_boat_flat_bottom_read_aloud_button",
+  "In shallow water, men walked along the sides of the boat and pushed long poles against the river bottom. Push, walk, push, walk!":"41_the_durham_boat_poles",
+  "In shallow water, men walked along the sides of the boat and pushed long poles against the river bottom. Push, walk, push, walk! In deep water, they used oars instead.":"42_the_durham_boat_poles_read_aloud_button",
+  "Strong rowers pulled big oars to move the boat across the river. Many were fishermen from Marblehead, Massachusetts.":"43_the_durham_boat_oars",
+  "Strong rowers pulled big oars to move the boat across the river. Many were fishermen from Marblehead, Massachusetts. The rowers had to dodge chunks of ice all night long.":"44_the_durham_boat_oars_read_aloud_button",
+  "At the back, one man steered with a very long oar called a sweep. He kept the boat pointed the right way while the current pushed it downstream.":"45_the_durham_boat_steering_oar",
+  "At the back, one man steered with a very long oar called a sweep. He kept the boat pointed the right way while the current pushed it downstream. The boats crossed in the dark, aiming for a lantern on the far shore.":"46_the_durham_boat_steering_oar_read_aloud_button",
+  "A Durham boat could be 60 feet long. A school bus is about 40 feet long. Look how small Luke, Ian and Eliza are next to it! A grown up soldier was about as tall as your dad.":"47_the_durham_boat_how_big",
+  "Forty soldiers! The boat is full, and it sits low in the water. Durham boats carried about 40 soldiers on every trip.":"48_the_durham_boat_40_soldiers_loaded",
+  "It is Christmas Day, 1776. Washington's soldiers march to the river at McConkey's Ferry. Each one carries food for three days. The secret password is: Victory or Death!":"49_the_long_night_1_off_to_the_river",
+  "It is Christmas Day, 1776. Washington's soldiers march to the river at McConkey's Ferry. Each one carries food for three days. The secret password is: Victory or Death! Washington had about 2,400 soldiers with him.":"50_the_long_night_1_off_to_the_river_read_aloud_button",
+  "The sun goes down, and the boats begin to cross. It is very cold, and the river is full of floating ice.":"51_the_long_night_2_the_crossing_begins",
+  "The sun goes down, and the boats begin to cross. It is very cold, and the river is full of floating ice. Henry Knox shouts directions with his big booming voice so everyone can hear.":"52_the_long_night_2_the_crossing_begins_read_aloud_button",
+  "Now a big storm blows in, called a nor'easter. The wind howls. Snow falls, and then sleet. Sleet is rain that freezes into tiny balls of ice. It stings your face!":"53_the_long_night_3_the_storm_comes",
+  "Now a big storm blows in, called a nor'easter. The wind howls. Snow falls, and then sleet. Sleet is rain that freezes into tiny balls of ice. It stings your face! The storm made everything slow and hard, but it also hid the army from the enemy.":"54_the_long_night_3_the_storm_comes_read_aloud_button",
+  "At 3 in the morning, the last cannon finally lands in New Jersey. They are three hours late! Washington could have turned back. But he decided to keep going.":"55_the_long_night_4_the_last_cannon",
+  "At 3 in the morning, the last cannon finally lands in New Jersey. They are three hours late! Washington could have turned back. But he decided to keep going. He knew they might reach Trenton in daylight and lose the surprise. He went anyway.":"56_the_long_night_4_the_last_cannon_read_aloud_button",
+  "Now the soldiers march nine miles through the snow and sleet to Trenton. Some have no shoes, so they wrap rags around their feet. Washington rides along beside them and tells them: Press on, boys! Press on!":"57_the_long_night_5_the_long_march",
+  "Now the soldiers march nine miles through the snow and sleet to Trenton. Some have no shoes, so they wrap rags around their feet. Washington rides along beside them and tells them: Press on, boys! Press on! The army split into two groups, so it could reach Trenton from two sides at once.":"58_the_long_night_5_the_long_march_read_aloud_button",
+  "At 8 in the morning, in the falling snow, the American army reaches Trenton from two sides at once. Surprise! Go to The Story to find out what happened next.":"59_the_long_night_6_morning_at_trenton",
+  "At 8 in the morning, in the falling snow, the American army reaches Trenton from two sides at once. Surprise! Go to The Story to find out what happened next. The night was over. The army had done something very hard together.":"60_the_long_night_6_morning_at_trenton_read_aloud_button",
+  "In the summer of 1776, America said it would be a free country. But that fall, the American army lost battle after battle. The British army pushed them out of New York and chased them all the way across New Jersey.":"61_the_story_slide_1_a_hard_year",
+  "In December, Washington's army crossed the Delaware River into Pennsylvania to be safe. It was cold. Many soldiers had worn out shoes and thin coats. And many planned to go home on December 31st, when their time in the army was over.":"62_the_story_slide_2_cold_and_tired",
+  "Thomas Paine wrote words to give the soldiers courage. Washington had them read out loud to his army: These are the times that try men's souls. That means: this is a very hard time, and it tests how brave and faithful we are.":"63_the_story_slide_3_words_of_courage",
+  "Across the river, in the town of Trenton, were about 1,500 Hessian soldiers. They came from Germany and were paid to fight for the British king. Washington made a bold plan: cross the river on Christmas night, and surprise them in the morning.":"64_the_story_slide_4_a_bold_plan",
+  "On Christmas night, the army crossed the icy Delaware River in a howling storm of snow and sleet. Washington crossed with his men. This painting by Thomas Sully shows him on the riverbank, watching the boats. Tap the boat button to steer a boat yourself!":"65_the_story_slide_5_christmas_night",
+  "Then the soldiers marched nine miles through the snow to Trenton. Some had no shoes and wrapped rags around their feet. Today, people dress like the soldiers of 1776 to remember them.":"66_the_story_slide_6_the_long_march",
+  "At 8 in the morning, the Americans came into Trenton from two sides. The Hessians were surprised! The fight was short, less than an hour. Most of the Hessian soldiers surrendered, which means they gave up. Very few Americans were hurt.":"67_the_story_slide_7_surprise_at_trenton",
+  "About 900 Hessians became prisoners. Washington told his soldiers to treat them kindly. In this painting by John Trumbull, Washington reaches out his hand to the Hessian commander, Colonel Rall, who was badly hurt.":"68_the_story_slide_8_kind_to_prisoners",
+  "A week later, Washington surprised the British army again, at the town of Princeton, and won again. The painter Charles Willson Peale was a soldier there. He painted Washington after the battle.":"69_the_story_slide_9_princeton",
+  "The army had almost given up. After Trenton, hope came back! Many soldiers agreed to stay longer, and new soldiers joined. The war went on for years, but the new country was alive. Every Christmas, people row across the Delaware River to remember that brave night.":"70_the_story_slide_10_why_it_mattered",
+  "Washington was brave. He crossed the icy river in the same storm and the same cold as his soldiers. A good leader does not ask others to do what he will not do himself.":"71_washington_the_leader_brave",
+  "After losing battle after battle, many people thought the war was over. Washington did not give up. He made a new plan and tried again. And it worked!":"72_washington_the_leader_never_gives_up",
+  "Washington cared about his soldiers. When their time in the army was almost over, he asked them to stay six more weeks. A soldier remembered him saying: My brave fellows, you have done all I asked you to do, and more. But your country is at stake. Many of them stayed.":"73_washington_the_leader_cares_for_others",
+  "Washington was kind, even to the enemy soldiers he captured. He told his officers to treat the prisoners with humanity. That means with kindness and respect.":"74_washington_the_leader_kind_to_all",
+  "Washington listened to his helpers and let each one do what he did best. Henry Knox, in this painting, was in charge of the cannons. John Glover and his sailors handled the boats.":"75_washington_the_leader_works_together",
+  "Washington believed God was watching over America. Later, he wrote that the hand of Providence was easy to see in the war. Providence means God's loving help.":"76_washington_the_leader_faith_in_god",
+  "You earned all six medals! The Book of Mormon tells that God would help the people in America become free. And the Lord said He set up the Constitution of this land by the hands of wise men whom He raised up for this very purpose. Like Washington, you can be brave, keep trying, care for others, be kind, work together, and trust in God.":"77_washington_the_leader_all_six_medals"
+};
+function resolveAudioClip(text){const t=(typeof text==='string'?text:String(text||'')).replace(/\s+/g,' ').trim();return AUDIO_EXACT[t]||null}
+let speakBtn=null,speakText='',speakSeqId=0;
+function stopSpeak(){
+  speakSeqId++;
+  if(AUDIO){AUDIO.onended=null;AUDIO.onerror=null;try{AUDIO.pause();AUDIO.currentTime=0}catch(e){}}
+  audioPlaying=false;
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(speakBtn){speakBtn.classList.remove('speaking');speakBtn=null}speakText='';
+}
+function speakDevice(text,btn,opts={}){
+  if(!('speechSynthesis' in window)||!text)return;
+  const u=new SpeechSynthesisUtterance(text);if(VOICE)u.voice=VOICE;u.rate=opts.rate||.9;u.pitch=opts.pitch||1.05;
   if(btn){btn.classList.add('speaking');speakBtn=btn;u.onend=u.onerror=()=>{btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null}}
-  speechSynthesis.speak(u)}
+  speechSynthesis.speak(u);
+}
+function speak(text,btn,opts={}){
+  if(typeof text==='function')text=text();
+  if(!text)return;
+  const wasSpeaking=audioPlaying||('speechSynthesis' in window&&speechSynthesis.speaking);
+  if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
+  stopSpeak();
+  speakText=text;
+  const id=AUDIO?resolveAudioClip(text):null;
+  if(!id){speakDevice(text,btn,opts);return}
+  const myId=++speakSeqId;
+  if(btn){btn.classList.add('speaking');speakBtn=btn}
+  const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
+  const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
+  audioPlaying=true;
+  AUDIO.muted=false;
+  AUDIO.onended=finish;
+  AUDIO.onerror=fallback;
+  AUDIO.src='audio/'+id+'.mp3';
+  const p=AUDIO.play();
+  if(p&&p.catch)p.catch(fallback);
+}
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 
 /* ---------- views ---------- */
