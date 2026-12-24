@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1633">
+<title>Symbols of the Temple &amp; the Manger</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6v2H2z" fill="currentColor"/><path d="M4 12h2.4v8H4zM9 12h2.4v8H9zM13.6 12H16v8h-2.4zM17.6 12H20v8h-2.4z" fill="currentColor"/><path d="M2 20.5h20V23H2z" fill="currentColor"/></symbol>
+  <symbol id="i-manger" viewBox="0 0 24 24"><path d="M3 9h18l-2 8H5z" fill="currentColor"/><path d="M6 17l-2 5M18 17l2 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 9c1-3 3-4 6-4s5 1 6 4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 6.5l1.5-1.5a4 4 0 015.5 5.5L18.5 12M11 17.5L9.5 19a4 4 0 01-5.5-5.5L5.5 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 1.5c1.8 2.2 2.2 3.6 2.2 4.5a2.2 2.2 0 01-4.4 0c0-.9.4-2.3 2.2-4.5z" fill="currentColor"/><path d="M3 12c0-2 4-3.5 9-3.5s9 1.5 9 3.5-4 3.5-9 3.5-9-1.5-9-3.5z" fill="currentColor"/><path d="M12 15.5V20M7 21.5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+<div id="app">
+  <header class="topbar">
+    <button class="tb-btn home" id="homeBtn" aria-label="Back to menu"><svg><use href="#i-home"/></svg></button>
+    <div class="tb-title"><svg class="tb-ico" id="tbIco"><use href="#i-star"/></svg><span id="tbTitle">Symbols of the Temple &amp; the Manger</span></div>
+    <div class="tb-extra" id="tbExtra"></div>
+    <button class="tb-btn" id="helpBtn" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+  </header>
+
+  <!-- HOME -->
+  <main class="view on" id="v-home">
+    <svg class="hero-svg" id="heroSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <a class="site-home" href="../" aria-label="Stewart Homeschool home"><svg><use href="#i-home"/></svg><span>Stewart Homeschool</span></a>
+    <div class="home-inner">
+      <div class="home-head">
+        <div class="kicker">Luke 2 &middot; Covenant Symbols of Christmas</div>
+        <h1>Symbols of the Temple <span class="amp">&amp;</span> the Manger</h1>
+        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+      </div>
+      <div class="tiles">
+        <button class="tile" data-go="manger"><span class="tile-img" id="tileManger"></span><span class="tile-badge"><svg><use href="#i-manger"/></svg></span><b>Inside the Manger</b><small>Hidden Symbols</small></button>
+        <button class="tile" data-go="temple"><span class="tile-img" id="tileTemple"></span><span class="tile-badge"><svg><use href="#i-temple"/></svg></span><b>At the Jerusalem Temple</b><small>Simeon &amp; Anna</small></button>
+        <button class="tile" data-go="connect"><span class="tile-img" id="tileConnect"></span><span class="tile-badge"><svg><use href="#i-link"/></svg></span><b>Manger to Temple</b><small>Connector</small></button>
+        <button class="tile" data-go="lamps"><span class="tile-img" id="tileLamps"></span><span class="tile-badge"><svg><use href="#i-lamp"/></svg></span><b>Light the Temple Courtyard</b><small>Closing Reflection</small></button>
+      </div>
+      <button class="credits-link" id="creditsBtn">About this activity</button>
+    </div>
+  </main>
+
+  <!-- 1. INSIDE THE MANGER -->
+  <main class="view" id="v-manger">
+    <section class="stage" id="mgStage"><svg id="mgSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"></svg></section>
+    <aside class="panel" id="mgPanel"></aside>
+  </main>
+
+  <!-- 2. JERUSALEM TEMPLE -->
+  <main class="view" id="v-temple">
+    <section class="stage" id="tpStage"><svg id="tpSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"></svg></section>
+    <aside class="panel" id="tpPanel"></aside>
+  </main>
+
+  <!-- 3. CONNECTOR -->
+  <main class="view" id="v-connect">
+    <section class="cn-wrap" id="cnWrap">
+      <svg class="cn-lines" id="cnLines"></svg>
+      <div class="cn-col left" id="cnLeft"></div>
+      <div class="cn-mid"><div class="cn-mid-title">How we remember<br>Jesus today</div></div>
+      <div class="cn-col right" id="cnRight"></div>
+    </section>
+    <div class="cn-msg" id="cnMsg"></div>
+  </main>
+
+  <!-- 4. LAMPS -->
+  <main class="view" id="v-lamps">
+    <section class="stage full" id="lpStage"><svg id="lpSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"></svg></section>
+    <div class="lp-card" id="lpCard"></div>
+  </main>
+
+  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
+  <div class="toast" id="toast"></div>
+  <div class="sparkles" id="sparkles"></div>
+</div>
+<script src="art.js"></script>
+<script src="core.js"></script>
+<script src="manger.js"></script>
+<script src="temple.js"></script>
+<script src="connect.js"></script>
+<script src="lamps.js"></script>
+</body>
+</html>

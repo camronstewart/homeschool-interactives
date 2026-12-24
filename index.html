@@ -355,10 +355,15 @@ const WEH = [
   {weh:3,  name:"November",  themes:"1700s Independence · Britain & Legends · Rocks & Earth"},
   {weh:4,  name:"December",  themes:"George Washington · Rome & Italy · Plants & Trees · Art"}
 ];
-const ACCENT = {anytime:"#6b5a3e", 2:"#2f5f78", 3:"#8a5a2b", 4:"#8a3b32"};
+const ACCENT = {anytime:"#6b5a3e", 2:"#2f5f78", 3:"#8a5a2b", 4:"#8a3b32", christmas:"#1f5f45"};
 const DEFAULT_ACCENT = "#5b6b4a";
 
 const APPS = [
+  {slug:"two-worlds/",           title:"Two Worlds, One Night",           summary:"See the night Jesus was born in Bethlehem and in Zarahemla side by side, match Samuel the Lamanite's signs, meet the people who heard the good news, and light stars for the one Savior of the whole world.", wehMonth:null, category:"christmas", strand:"Luke 2 · 3 Nephi 1", addedOrder:27, added:"Dec 24", icon:"⭐", img:"two-worlds/screenshot.jpg"},
+  {slug:"names-of-the-savior/",    title:"Names of the Savior",             summary:"Light eight stained-glass lanterns of the Savior's names from Isaiah 9:6 and the Book of Mormon, match each name to a moment, echo Isaiah 9:6 phrase by phrase, and make a Christmas name card.", wehMonth:null, category:"christmas", strand:"Isaiah 9:6 · Names of Christ", addedOrder:26, added:"Dec 24", icon:"🕯️", img:"names-of-the-savior/screenshot.jpg"},
+  {slug:"journey-to-bethlehem/",   title:"Journey to Bethlehem",            summary:"Pack for the journey, walk the map from Nazareth to Bethlehem, follow the road to Egypt and home, and see how far Mary and Joseph traveled.", wehMonth:null, category:"christmas", strand:"Luke 2 · Matthew 2", addedOrder:25, added:"Dec 24", icon:"🗺️", img:"journey-to-bethlehem/screenshot.jpg"},
+  {slug:"prophets-birth/",        title:"Prophets Who Saw His Birth",      summary:"Unroll a prophecy scroll from 740 BC to Bethlehem and meet eight Bible and Book of Mormon prophets who saw Jesus' birth, then match their clues to Christmas night, compare the Old World and New World witnesses, and open the golden seal on the night every promise came true.", wehMonth:null, category:"christmas", strand:"Prophecy · Old & New World", addedOrder:24, added:"Dec 24", icon:"📜", img:"prophets-birth/screenshot.jpg"},
+  {slug:"temple-and-manger/",      title:"Symbols of the Temple & the Manger", summary:"Discover the hidden covenant symbols in the Bethlehem manger and meet Simeon and Anna at the Jerusalem temple, then match each symbol to how we remember Jesus today and light the temple courtyard.", wehMonth:null, category:"christmas", strand:"Symbols · Luke 2", addedOrder:23, added:"Dec 24", icon:"🛕", img:"temple-and-manger/screenshot.jpg"},
   {slug:"studio-coach/",      title:"Studio Coach",                  summary:"Draw 8 real-world subjects on paper, from basic shapes to finished polish.",            wehMonth:null, strand:"Skill Studio",       addedOrder:22, added:"Dec 20", icon:"✏️", img:"studio-coach/screenshot.jpg"},
   {slug:"squire-to-knight/",  title:"Squire to Knight",              summary:"Grow from page to squire to knight, and earn a virtue name.",                 wehMonth:3,    strand:"Britain & Legends",  addedOrder:21, added:"Dec 16", icon:"🛡️", img:"squire-to-knight/screenshot.jpg"},
   {slug:"round-table/",       title:"The Round Table",               summary:"Meet King Arthur's knights and learn why the table was round.",               wehMonth:3,    strand:"Britain & Legends",  addedOrder:20, added:"Dec 16", icon:"⚔️", img:"round-table/screenshot.jpg"},
@@ -371,7 +376,7 @@ const APPS = [
   {slug:"valley-forge/",      title:"Valley Forge Winter",           summary:"Help Washington's army through the cold winter at Valley Forge.",             wehMonth:4,    strand:"George Washington",  addedOrder:13, icon:"🏕️", img:"valley-forge/screenshot.jpg"},
   {slug:"venice/",            title:"Venice by Gondola!",            summary:"Ride a gondola past Venice's canals, bridges and islands.",                   wehMonth:4,    strand:"Rome & Italy",       addedOrder:12, icon:"🛶", img:"venice/screenshot.jpg"},
   {slug:"delaware/",          title:"Crossing the Delaware",         summary:"Cross the icy Delaware with Washington on Christmas night, 1776.",            wehMonth:4,    strand:"George Washington",  addedOrder:11, icon:"🚣", img:"delaware/screenshot.jpg"},
-  {slug:"christmas-tree/",    title:"O Christmas Tree!",             summary:"Trim an evergreen tree and learn what its decorations mean.",                 wehMonth:4,    strand:"Plants & Trees",     addedOrder:10, icon:"🎄", img:"christmas-tree/screenshot.jpg"},
+  {slug:"christmas-tree/",    title:"O Christmas Tree!",             summary:"Trim an evergreen tree and learn what its decorations mean.",                 wehMonth:4,    strand:"Plants & Trees",     addedOrder:10, icon:"🎄", alsoChristmas:true, img:"christmas-tree/screenshot.jpg"},
   {slug:"man-of-war/",        title:"Man-of-War!",                   summary:"Explore a great warship's decks, cannons and a sailor's day.",                wehMonth:2,    strand:"Ocean & Ships",      addedOrder:9,  icon:"⚓", img:"man-of-war/screenshot.jpg"},
   {slug:"ships/",             title:"Ships Ahoy!",                   summary:"Sail through ships of history, test floating, and build a ship.",             wehMonth:2,    strand:"Ocean & Ships",      addedOrder:8,  icon:"⛵", img:"ships/screenshot.jpg"},
   {slug:"rock-cycle/",        title:"Rock Cycle Machine",            summary:"Melt, cool, press and squeeze rocks through the rock cycle.",                 wehMonth:3,    strand:"Rocks & Earth",      addedOrder:7,  icon:"🪨", img:"rock-cycle/screenshot.jpg"},
@@ -445,7 +450,10 @@ const shortLabel = w => { const m = monthInfo(w); return "Month " + w + " · " +
 const accent = w => ACCENT[w == null ? "anytime" : w] || DEFAULT_ACCENT;
 const byNewest = (a,b) => b.addedOrder - a.addedOrder;
 const appsFor = w => APPS.filter(a => a.wehMonth === w).sort(byNewest);
-const anytime = () => APPS.filter(a => a.wehMonth == null).sort(byNewest);
+const anytime = () => APPS.filter(a => a.wehMonth == null && a.category !== "christmas").sort(byNewest);
+// Christmas category: apps whose home shelf is Christmas, plus Month 4 apps marked alsoChristmas (shown in both).
+const christmasApps = () => APPS.filter(a => a.category === "christmas" || a.alsoChristmas).sort(byNewest);
+const cardAccent = a => a.category === "christmas" ? ACCENT.christmas : accent(a.wehMonth);
 
 // Allow ?month=1..12 to preview another month (handy for checking future months).
 function calendarMonth(){
@@ -461,10 +469,10 @@ const monthsWithApps = [...new Set(APPS.concat(PRINTABLES, VIDEOS).filter(a => a
 // Order shelves by the WEH year starting in September: 1,2,3,...12
 const shelfMonths = monthsWithApps.sort((a,b) => b - a); // newest WEH month first
 
-function sectionName(a){ return a.wehMonth == null ? "Anytime" : shortLabel(a.wehMonth); }
+function sectionName(a){ return a.category === "christmas" ? "Christmas" : a.wehMonth == null ? "Anytime" : shortLabel(a.wehMonth); }
 
 function card(a){
-  return '<a class="card" href="' + a.slug + '" style="--accent:' + accent(a.wehMonth) + '">' +
+  return '<a class="card" href="' + a.slug + '" style="--accent:' + cardAccent(a) + '">' +
     '<span class="pic"><img src="' + a.img + '" alt="" decoding="async"><span class="ico" aria-hidden="true">' + a.icon + '</span></span>' +
     '<span class="txt"><h3>' + esc(a.title) + '</h3><p>' + esc(a.summary) + '</p>' +
     '<span class="strand">' + esc(a.strand) + '</span></span></a>';
@@ -537,6 +545,7 @@ function renderHighlights(){
 
 function renderShelves(){
   let html = shelf("anytime", "Anytime", "Skill studios and our home in Utah, good in any month", anytime(), printsAnytime(), vidsAnytime(), accent(null), false);
+  html += shelf("christmas", "Christmas", "Christ-centered Christmas: the birth of Jesus in Bethlehem and among the Nephites, His names, and the prophets who saw His coming", christmasApps(), [], [], ACCENT.christmas, false);
   shelfMonths.forEach(w => {
     const m = monthInfo(w);
     html += shelf("month-" + w, label(w), m.themes, appsFor(w), printsFor(w), vidsFor(w), accent(w), w === NOW.weh);
@@ -550,6 +559,7 @@ function renderPills(){
   FILTERS.push({id:"all", text:"All", n:APPS.length + PRINTABLES.length + VIDEOS.length});
   FILTERS.push({id:"this", text:"This Month", n: (appsFor(NOW.weh).length + printsFor(NOW.weh).length + vidsFor(NOW.weh).length) || null});
   FILTERS.push({id:"anytime", text:"Anytime", n: anytime().length + printsAnytime().length + vidsAnytime().length});
+  FILTERS.push({id:"christmas", text:"Christmas", n: christmasApps().length});
   shelfMonths.forEach(w => FILTERS.push({id:"m" + w, text: shortLabel(w), n: appsFor(w).length + printsFor(w).length + vidsFor(w).length}));
   FILTERS.push({id:"printables", text:"Printables", n:PRINTABLES.length});
   FILTERS.push({id:"videos", text:"Videos", n:VIDEOS.length});
@@ -617,6 +627,7 @@ function refreshShelves(){
     let show = true;
     if (f === "anytime") show = s.id === "anytime";
     else if (/^m\d+$/.test(f)) show = s.id === "month-" + f.slice(1);
+    else if (f === "christmas") show = s.id === "christmas";
     else if (f === "this-empty") show = false;
     const grid = s.querySelector(".grid");
     if (grid) grid.hidden = onlyP || onlyV;
@@ -683,7 +694,7 @@ function applyFilter(f, scroll){
       bar.scrollTo({left: Math.max(0, left), behavior: "smooth"});
     }
   }
-  const hash = f === "all" ? "" : f === "printables" ? "#printables" : f === "videos" ? "#videos" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : "month-" + f.slice(1));
+  const hash = f === "all" ? "" : f === "printables" ? "#printables" : f === "videos" ? "#videos" : "#" + (pressedThis && f === "m" + NOW.weh ? "this-month" : f === "this-empty" ? "this-month" : f === "anytime" ? "anytime" : f === "christmas" ? "christmas" : "month-" + f.slice(1));
   history.replaceState(null, "", location.pathname + location.search + hash);
 }
 let pressedThis = false;
@@ -693,6 +704,7 @@ function fromHash(){
   pressedThis = false;
   if (h === "this-month"){ pressedThis = true; return "this"; }
   if (h === "anytime") return "anytime";
+  if (h === "christmas") return "christmas";
   if (h === "printables") return "printables";
   if (h === "videos") return "videos";
   const m = h.match(/^month-(\d+)$/);
