@@ -25,12 +25,23 @@
   const NOW_CAL = calendarMonth();
   const NOW = MONTHS.find((m) => m.calendar === NOW_CAL + 1) || MONTHS[NOW_CAL];
 
-  const isChristmas = (item) => item.category === "christmas" || item.alsoChristmas;
+  const isAdventPrintable = (item) => item.type === "printable" && /^advent-/.test(item.id || "");
+  const isChristmas = (item) => item.category === "christmas" || item.alsoChristmas || isAdventPrintable(item);
   const isGospel = (item) => item.category === "gospel" || item.alsoGospel;
   const itemsForMonth = (w) => ALL.filter((x) => x.month === w);
   const games = () => APPS.filter((a) => a.type === "game").sort(byNewest);
   const christmasItems = () => ALL.filter(isChristmas);
+  const christmasApps = () => APPS.filter(isChristmas);
+  const adventPrintables = () => PRINTABLES.filter(isAdventPrintable);
   const gospelItems = () => ALL.filter(isGospel).sort(byNewest);
+
+  function christmasHighlightActive(now) {
+    const d = now || new Date();
+    const year = d.getFullYear();
+    const month = d.getMonth();
+    const day = d.getDate();
+    return year === 2026 && month === 11 && day >= 24 && day <= 27;
+  }
 
   function haystack(item) {
     const month = item.month ? label(item.month) + " " + monthInfo(item.month).name : "Anytime";
@@ -105,6 +116,43 @@
 
   let gameAge = "all";
 
+  function christmasAppTile(a) {
+    return '<a class="xmas-app" href="' + a.href + '">' +
+      '<span class="xmas-pic"><img src="' + a.img + '" alt="" decoding="async"></span>' +
+      '<span class="xmas-name">' + esc(a.title) + "</span></a>";
+  }
+
+  function adventPrintLink(p) {
+    const sunday = /^advent-(\d)-/.exec(p.id || "");
+    const kicker = p.id === "advent-2026-all" ? "Complete set" : sunday ? "Sunday " + sunday[1] : "Advent";
+    const name = p.id === "advent-2026-all" ? "All four Sundays" : (p.title.replace(/^Advent \d+:\s*/, "") || p.title);
+    return '<a class="xmas-print" href="' + p.href + '" target="_blank" rel="noopener" aria-label="Open ' + esc(p.title) + ' PDF">' +
+      '<span class="xmas-print-kicker">' + esc(kicker) + "</span><b>" + esc(name) + "</b></a>";
+  }
+
+  function renderChristmasHighlight() {
+    if (!christmasHighlightActive()) return "";
+    const apps = christmasApps();
+    const prints = adventPrintables();
+    return (
+      '<section class="block xmas-home" id="christmas-home" aria-labelledby="xmas-home-title">' +
+        '<div class="xmas-panel">' +
+          '<div class="xmas-head">' +
+            "<div>" +
+              '<p class="kicker xmas-kicker">Christmas</p>' +
+              '<h2 id="xmas-home-title">A Christmas collection</h2>' +
+              '<p class="lead">Stories, names of the Savior, evergreen traditions, and Advent pages.</p>' +
+            "</div>" +
+            '<a class="xmas-cta" href="#christmas">Open full Christmas collection</a>' +
+          "</div>" +
+          '<div class="xmas-apps">' + apps.map(christmasAppTile).join("") + "</div>" +
+          '<div class="xmas-prints-head"><h3>Advent printables</h3></div>' +
+          '<div class="xmas-prints">' + prints.map(adventPrintLink).join("") + "</div>" +
+        "</div>" +
+      "</section>"
+    );
+  }
+
   function renderHome() {
     const monthItems = itemsForMonth(NOW.month);
     const recent = [...APPS].sort(byNewest).slice(0, 6);
@@ -114,6 +162,7 @@
     const utah = APPS.find((a) => a.id === "utah-valley");
 
     return (
+      renderChristmasHighlight() +
       '<section class="block" id="this-month-home">' +
         '<div class="rowhead"><div><p class="kicker">📅 This Month</p><h2>' + esc(label(NOW.month)) + "</h2>" +
         '<p class="themes">' + esc(NOW.themes) + "</p></div>" +
@@ -310,7 +359,7 @@
 
   function renderChristmas() {
     return '<section class="viewhead"><p class="kicker">🎄 Christmas</p><h2>Christmas collection</h2>' +
-      '<p class="lead">Christ-centered Christmas stories, names of the Savior, and evergreen traditions.</p></section>' +
+      '<p class="lead">Christ-centered Christmas stories, names of the Savior, evergreen traditions, and Advent printables.</p></section>' +
       groupedMonth(christmasItems());
   }
 
