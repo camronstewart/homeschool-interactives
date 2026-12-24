@@ -48,8 +48,92 @@ let VOICE=null;
 function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samantha|Karen|Moira|Daniel/.test(x.name)&&/^en/.test(x.lang))||v.find(x=>/^en[-_]US/i.test(x.lang)&&/Google|Natural|Enhanced|Premium/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 // Map each exact narration line to a recorded clip name in audio/ (without .mp3). Empty until clips are recorded.
-const AUDIO_EXACT={};
-function resolveAudioClip(text){const t=(text||'').replace(/\s+/g,' ').trim();return AUDIO_EXACT[t]||null}
+const AUDIO_EXACT={
+  "Welcome to Prophets Who Saw His Birth! Long before the first Christmas, prophets in the Bible and the Book of Mormon saw that Jesus would be born. Tap a picture to begin. Unroll the prophecy scroll. Connect the clue to Christmas night. Old World and New World together. And the night every promise came true.":"01_home",
+  "Unroll the prophecy scroll. Tap each prophet to hear the clue he saw about the birth of Jesus, and see how many years before Bethlehem he lived. Swipe the scroll to see all eight prophets.":"02_scroll_help",
+  "You met all eight prophets! The golden seal on the night every promise came true is ready to open.":"03_scroll_done",
+  "This is Bethlehem, where Jesus was born. 1 more prophet to meet on the scroll.":"04_scroll_beth_1",
+  "This is Bethlehem, where Jesus was born. 2 more prophets to meet on the scroll.":"05_scroll_beth_2",
+  "This is Bethlehem, where Jesus was born. 3 more prophets to meet on the scroll.":"06_scroll_beth_3",
+  "This is Bethlehem, where Jesus was born. 4 more prophets to meet on the scroll.":"07_scroll_beth_4",
+  "This is Bethlehem, where Jesus was born. 5 more prophets to meet on the scroll.":"08_scroll_beth_5",
+  "This is Bethlehem, where Jesus was born. 6 more prophets to meet on the scroll.":"09_scroll_beth_6",
+  "This is Bethlehem, where Jesus was born. 7 more prophets to meet on the scroll.":"10_scroll_beth_7",
+  "This is Bethlehem, where Jesus was born. 8 more prophets to meet on the scroll.":"11_scroll_beth_8",
+  "Isaiah lived in Jerusalem about seven hundred forty years before Jesus was born. Isaiah saw that a virgin would bring forth a son, and His name would be called Immanuel, which means God with us. Isaiah said He would be called Wonderful, Counsellor, and The Prince of Peace.":"12_prophet_isaiah",
+  "Micah lived about seven hundred years before Jesus was born. He saw that out of little Bethlehem, a small town, would come the ruler of Israel. That ruler was Jesus.":"13_prophet_micah",
+  "Lehi was a prophet in Jerusalem. The Lord told him to take his family into the wilderness, and they sailed across the sea to a promised land. Lehi saw that six hundred years after he left Jerusalem, a Messiah would come, a Savior of the world. That Savior is Jesus Christ.":"14_prophet_lehi",
+  "Nephi was Lehi's son. In a vision, an angel showed Nephi a beautiful virgin in the city of Nazareth. Her name was Mary. Then Nephi saw her holding a child in her arms. The angel said, behold the Lamb of God, the Son of the Eternal Father.":"15_prophet_nephi",
+  "Abinadi was a brave prophet. He testified that God Himself would come down among the children of men and redeem His people. God's Son, Jesus Christ, came down to earth as a baby.":"16_prophet_abinadi",
+  "King Benjamin was a good king and a prophet. An angel told him the good news. He taught that the Savior would be called Jesus Christ, the Son of God, and His mother would be called Mary.":"17_prophet_benjamin",
+  "Alma was a prophet and the leader of the church in the new land. He taught that the Son of God would be born of Mary, at Jerusalem, the land of their forefathers. Bethlehem is very close to Jerusalem.":"18_prophet_alma",
+  "Samuel was a Lamanite prophet. He stood on the city wall and told the people that in five years the Son of God would come. He said there would be great lights in heaven, and one day, one night, and one day with no darkness, as if it were day. And a new star would appear.":"19_prophet_samuel",
+  "Connect the clue to Christmas night. Read the clue, then tap the prophet who saw it. Next, tap what happened on the night Jesus was born. There are eight clues to match!":"20_match_help",
+  "Who saw it?":"21_match_who_saw_it",
+  "What happened on Christmas night?":"22_match_what_happened",
+  "Yes! You found the prophet who saw it.":"23_match_right1",
+  "Not quite. Listen to the clue again, and try another prophet.":"24_match_wrong1",
+  "That's right! The clue came true on Christmas night.":"25_match_right2",
+  "Not quite. Try another picture of Christmas night.":"26_match_wrong2",
+  "You matched every clue! All the prophets saw the same Savior, and every promise came true.":"27_match_done",
+  "Clue: A virgin shall bring forth a son, and His name shall be called Immanuel. He shall be called Wonderful, Counsellor, and The Prince of Peace.":"28_match_clue_isaiah",
+  "Isaiah saw it. Now, what happened on Christmas night?":"29_match_saw_isaiah",
+  "The angel told Mary she would have a son named Jesus. He is Immanuel, God with us, and the Prince of Peace.":"30_match_fulfill_isaiah",
+  "Clue: Out of little Bethlehem would come the ruler of Israel.":"31_match_clue_micah",
+  "Micah saw it. Now, what happened on Christmas night?":"32_match_saw_micah",
+  "Mary and Joseph went to Bethlehem, and there Jesus was born.":"33_match_fulfill_micah",
+  "Clue: Six hundred years from the time Lehi left Jerusalem, the Messiah would come.":"34_match_clue_lehi",
+  "Lehi saw it. Now, what happened on Christmas night?":"35_match_saw_lehi",
+  "About six hundred years after Lehi left Jerusalem, Jesus was born, just as Lehi said.":"36_match_fulfill_lehi",
+  "Clue: In a vision, Nephi saw a beautiful virgin in Nazareth, and then a mother holding a child, the Lamb of God.":"37_match_clue_nephi",
+  "Nephi saw it. Now, what happened on Christmas night?":"38_match_saw_nephi",
+  "Mary, who lived in Nazareth, gave birth to Jesus, the Lamb of God.":"39_match_fulfill_nephi",
+  "Clue: God Himself would come down among the children of men and redeem His people.":"40_match_clue_abinadi",
+  "Abinadi saw it. Now, what happened on Christmas night?":"41_match_saw_abinadi",
+  "God's Son came down to earth. Jesus was born as a little baby.":"42_match_fulfill_abinadi",
+  "Clue: He shall be called Jesus Christ, and His mother shall be called Mary.":"43_match_clue_benjamin",
+  "King Benjamin saw it. Now, what happened on Christmas night?":"44_match_saw_benjamin",
+  "The baby was named Jesus Christ, and His mother was Mary.":"45_match_fulfill_benjamin",
+  "Clue: He shall be born of Mary, at Jerusalem, which is the land of our forefathers.":"46_match_clue_alma",
+  "Alma saw it. Now, what happened on Christmas night?":"47_match_saw_alma",
+  "Jesus was born of Mary in Bethlehem, near Jerusalem, the land of their forefathers.":"48_match_fulfill_alma",
+  "Clue: In five years the Son of God would come. There would be a day, a night, and a day with no darkness, and a new star.":"49_match_clue_samuel",
+  "Samuel the Lamanite saw it. Now, what happened on Christmas night?":"50_match_saw_samuel",
+  "Five years later, when Jesus was born, the night in the New World stayed light, and a new star appeared.":"51_match_fulfill_samuel",
+  "Look at the two sides. Isaiah and Micah lived in the Old World, in the land of Jerusalem. Lehi and his family traveled across the sea to the New World, and their prophets wrote in the Book of Mormon. Tap a prophet on either side to hear his witness. Both sides testified of the same Savior, Jesus Christ.":"52_worlds_help",
+  "Did you notice? Prophets on both sides of the ocean saw the same Savior, Jesus Christ. The Book of Mormon is another testament of Jesus Christ.":"53_worlds_same",
+  "The night every promise came true. Tap the golden seal to open it.":"54_night_help",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 0 of eight.":"55_night_locked_0",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 1 of eight.":"56_night_locked_1",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 2 of eight.":"57_night_locked_2",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 3 of eight.":"58_night_locked_3",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 4 of eight.":"59_night_locked_4",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 5 of eight.":"60_night_locked_5",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 6 of eight.":"61_night_locked_6",
+  "The golden seal is still closed. Meet all eight prophets on the scroll first. You have met 7 of eight.":"62_night_locked_7",
+  "The seal is opening! Look, the night every promise came true.":"63_night_open",
+  "Jesus was born in Bethlehem, just as the prophets said. The angels sang, the shepherds came, a new star shone, and a night in the New World stayed light. Every promise came true, because God always keeps His promises. Merry Christmas!":"64_night_close",
+  "Isaiah said: A virgin shall bring forth a son, and His name shall be called Immanuel. He shall be called Wonderful, Counsellor, and The Prince of Peace. It came true! The angel told Mary she would have a son named Jesus. He is Immanuel, God with us, and the Prince of Peace.":"65_night_isaiah",
+  "Micah said: Out of little Bethlehem would come the ruler of Israel. It came true! Mary and Joseph went to Bethlehem, and there Jesus was born.":"66_night_micah",
+  "Lehi said: Six hundred years from the time Lehi left Jerusalem, the Messiah would come. It came true! About six hundred years after Lehi left Jerusalem, Jesus was born, just as Lehi said.":"67_night_lehi",
+  "Nephi said: In a vision, Nephi saw a beautiful virgin in Nazareth, and then a mother holding a child, the Lamb of God. It came true! Mary, who lived in Nazareth, gave birth to Jesus, the Lamb of God.":"68_night_nephi",
+  "Abinadi said: God Himself would come down among the children of men and redeem His people. It came true! God's Son came down to earth. Jesus was born as a little baby.":"69_night_abinadi",
+  "King Benjamin said: He shall be called Jesus Christ, and His mother shall be called Mary. It came true! The baby was named Jesus Christ, and His mother was Mary.":"70_night_benjamin",
+  "Alma said: He shall be born of Mary, at Jerusalem, which is the land of our forefathers. It came true! Jesus was born of Mary in Bethlehem, near Jerusalem, the land of their forefathers.":"71_night_alma",
+  "Samuel the Lamanite said: In five years the Son of God would come. There would be a day, a night, and a day with no darkness, and a new star. It came true! Five years later, when Jesus was born, the night in the New World stayed light, and a new star appeared.":"72_night_samuel"
+};
+function resolveAudioClips(text){
+  const raw=typeof text==='function'?text():text;
+  const t=(typeof raw==='string'?raw:String(raw||'')).replace(/\s+/g,' ').trim();
+  if(!t)return null;
+  if(AUDIO_EXACT[t])return [AUDIO_EXACT[t]];
+  for(let i=t.indexOf(' ');i!==-1;i=t.indexOf(' ',i+1)){
+    const a=AUDIO_EXACT[t.slice(0,i)],b=AUDIO_EXACT[t.slice(i+1)];
+    if(a&&b)return [a,b];
+  }
+  return null;
+}
+function resolveAudioClip(text){const c=resolveAudioClips(text);return c?c[0]:null}
 let speakBtn=null,speakText='',speakSeqId=0;
 function stopSpeak(){
   speakSeqId++;
@@ -71,19 +155,24 @@ function speak(text,btn,opts={}){
   if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
   stopSpeak();
   speakText=text;
-  const id=AUDIO?resolveAudioClip(text):null;
-  if(!id){speakDevice(text,btn,opts);return}
+  const clips=AUDIO?resolveAudioClips(text):null;
+  if(!clips){speakDevice(text,btn,opts);return}
   const myId=++speakSeqId;
   if(btn){btn.classList.add('speaking');speakBtn=btn}
   const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
   const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
-  audioPlaying=true;
-  AUDIO.muted=false;
-  AUDIO.onended=finish;
-  AUDIO.onerror=fallback;
-  AUDIO.src='audio/'+id+'.mp3';
-  const p=AUDIO.play();
-  if(p&&p.catch)p.catch(fallback);
+  let idx=0;
+  const playNext=()=>{
+    if(myId!==speakSeqId)return;
+    audioPlaying=true;
+    AUDIO.muted=false;
+    AUDIO.onended=()=>{if(myId!==speakSeqId)return;idx++;if(idx<clips.length)playNext();else finish()};
+    AUDIO.onerror=fallback;
+    AUDIO.src='audio/'+clips[idx]+'.mp3';
+    const p=AUDIO.play();
+    if(p&&p.catch)p.catch(fallback);
+  };
+  playNext();
 }
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 

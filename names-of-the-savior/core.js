@@ -50,8 +50,78 @@ function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samant
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 // Map exact narration text -> clip file name in audio/ (without .mp3). Empty until the lines are recorded.
 const AUDIO_EXACT={
+  "Welcome to Names of the Savior! Jesus has many beautiful names, and each name tells us something wonderful about Him. Tap a picture to begin. Tap the speaker any time to hear me talk. Lantern Gallery. Match the Name. Isaiah 9 verse 6. And My Christmas Name Card.":"01_home",
+  "This is the Lantern Gallery. Tap any stained glass window to light it up. You will hear one of the names of Jesus and a scripture about Him.":"02_gallery_help",
+  "Wonderful. And his name shall be called Wonderful. Isaiah 9:6. Jesus is Wonderful. Everything He does is full of wonder and love. He healed the sick, calmed the storm, and He can fill our hearts with wonder too.":"03_gallery_wonderful",
+  "Counsellor. And his name shall be called Counsellor. Isaiah 9:6. A counsellor is a wise friend who listens and helps us choose what is right. Jesus is our Counsellor. When we pray, He can guide us and help us know what to do.":"04_gallery_counsellor",
+  "Prince of Peace. The Prince of Peace. Isaiah 9:6. Jesus is the Prince of Peace. He can calm our hearts when we feel worried, and He helps us be kind and make peace with others.":"05_gallery_peace",
+  "Good Shepherd. I am the good shepherd: the good shepherd giveth his life for the sheep. John 10:11. The good shepherd doth call you; yea, and in his own name he doth call you, which is the name of Christ. Alma 5:38. Jesus is the Good Shepherd. A shepherd knows every sheep, calls them, and keeps them safe. Jesus knows you by name, and He watches over you with love.":"06_gallery_shepherd",
+  "Light of the World. I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life. John 8:12. I am the light and the life of the world. 3 Nephi 11:11. Jesus is the Light of the World. When we follow Him, we do not have to walk in darkness. His light shows us the way and helps us feel safe and happy.":"07_gallery_light",
+  "Lamb of God. Behold the Lamb of God, which taketh away the sin of the world. John 1:29. Behold the Lamb of God, yea, even the Son of the Eternal Father! 1 Nephi 11:21. Jesus is the Lamb of God. He was gentle and pure. He gave His life for us so we can be forgiven and come back to live with Heavenly Father.":"08_gallery_lamb",
+  "Redeemer. I the Lord am thy Saviour and thy Redeemer, the mighty One of Jacob. Isaiah 49:26. He hath sent his angels to declare the tidings of the conditions of repentance, which bringeth unto the power of the Redeemer, unto the salvation of their souls. Helaman 5:11. To redeem means to rescue and bring back home. Jesus is our Redeemer. When we make a mistake, He helps us repent, be forgiven, and come home to Heavenly Father.":"09_gallery_redeemer",
+  "Bread of Life. I am the bread of life: he that cometh to me shall never hunger. John 6:35. Bread helps our bodies grow strong. Jesus is the Bread of Life. He feeds our spirits with His love and His words. Bethlehem, the town where He was born, means House of Bread.":"10_gallery_bread",
+  "How does Jesus do this for you? What wonderful thing has Jesus done that fills your heart with wonder?":"11_reflect_wonderful",
+  "How does Jesus do this for you? When do you like to ask Jesus for help and guidance?":"12_reflect_counsellor",
+  "How does Jesus do this for you? When has Jesus helped you feel peaceful inside?":"13_reflect_peace",
+  "How does Jesus do this for you? How does it feel to know that Jesus knows you and cares for you?":"14_reflect_shepherd",
+  "How does Jesus do this for you? How can you follow the light of Jesus today?":"15_reflect_light",
+  "How does Jesus do this for you? How can you thank Jesus for giving His life for you?":"16_reflect_lamb",
+  "How does Jesus do this for you? How does Jesus help you when you make a mistake?":"17_reflect_redeemer",
+  "How does Jesus do this for you? How does Jesus feed your spirit and fill your heart?":"18_reflect_bread",
+  "You lit every window in the gallery! Each name shines because of Jesus Christ, the Light of the World.":"19_gallery_all",
+  "Match the Name to the Moment. Listen to the little story, then tap the name of Jesus that fits. Every right answer lights a star on your window.":"20_match_help",
+  "When I feel scared in the dark and need someone to show me the way.":"21_match_story_light",
+  "Yes! Jesus is the Light of the World. When I feel scared in the dark and need someone to show me the way.":"22_match_right_light",
+  "When two brothers are arguing, and they need help to be calm and kind.":"23_match_story_peace",
+  "Yes! Jesus is the Prince of Peace. When two brothers are arguing, and they need help to be calm and kind.":"24_match_right_peace",
+  "When a little lamb wanders away, and someone loving goes to find it and bring it home.":"25_match_story_shepherd",
+  "Yes! Jesus is the Good Shepherd. When a little lamb wanders away, and someone loving goes to find it and bring it home.":"26_match_right_shepherd",
+  "When I have a hard choice to make and need wise help to know what is right.":"27_match_story_counsellor",
+  "Yes! Jesus is Counsellor. When I have a hard choice to make and need wise help to know what is right.":"28_match_right_counsellor",
+  "When I look up at the stars and feel wonder at all the beautiful things God made.":"29_match_story_wonderful",
+  "Yes! Jesus is Wonderful. When I look up at the stars and feel wonder at all the beautiful things God made.":"30_match_right_wonderful",
+  "When I am sorry for a mistake, and I need Jesus to forgive me and help me come back.":"31_match_story_redeemer",
+  "Yes! Jesus is the Redeemer. When I am sorry for a mistake, and I need Jesus to forgive me and help me come back.":"32_match_right_redeemer",
+  "When John the Baptist saw Jesus coming and said, Behold the Lamb of God!":"33_match_story_lamb",
+  "Yes! Jesus is the Lamb of God. When John the Baptist saw Jesus coming and said, Behold the Lamb of God!":"34_match_right_lamb",
+  "When my tummy is full of bread, and I remember that Jesus fills my heart too. Bethlehem, where He was born, means House of Bread.":"35_match_story_bread",
+  "Yes! Jesus is the Bread of Life. When my tummy is full of bread, and I remember that Jesus fills my heart too. Bethlehem, where He was born, means House of Bread.":"36_match_right_bread",
+  "Good try! That is a beautiful name of Jesus too. Listen to the story once more, and find the name that fits.":"37_match_wrong",
+  "You lit all eight stars! Jesus has many names, and every one of them is a gift to us. Merry Christmas!":"38_match_done",
+  "Let's learn Isaiah chapter 9, verse 6. Tap the glowing phrase, and it will light up. Then tap the next one, until the whole verse shines.":"39_echo_help",
+  "For unto us a child is born":"40_echo_1",
+  "unto us a son is given":"41_echo_2",
+  "and the government shall be upon his shoulder":"42_echo_3",
+  "and his name shall be called":"43_echo_4",
+  "Wonderful":"44_echo_5",
+  "Counsellor":"45_echo_6",
+  "The mighty God":"46_echo_7",
+  "The everlasting Father":"47_echo_8",
+  "The Prince of Peace.":"48_echo_9",
+  "Not that one yet. Tap the glowing phrase.":"49_echo_wrong",
+  "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace. Isaiah chapter 9, verse 6. You lit the whole verse! Now try saying it all together.":"50_echo_done",
+  "My Christmas Name Card. Pick one name of Jesus that you want to remember this Christmas. Then see your glowing keepsake card.":"51_card_help",
+  "Your Christmas name is Wonderful. And his name shall be called Wonderful. This Christmas, remember that Jesus is Wonderful. May His love fill your days with wonder and joy.":"52_card_wonderful",
+  "Your Christmas name is Counsellor. And his name shall be called Counsellor. This Christmas, remember that Jesus is your Counsellor. When you need help, you can pray, and He will guide you.":"53_card_counsellor",
+  "Your Christmas name is Prince of Peace. The Prince of Peace. This Christmas, remember that Jesus is the Prince of Peace. May His peace fill your heart and your home.":"54_card_peace",
+  "Your Christmas name is Good Shepherd. I am the good shepherd: the good shepherd giveth his life for the sheep. This Christmas, remember that Jesus is the Good Shepherd. He knows you by name and watches over you.":"55_card_shepherd",
+  "Your Christmas name is Light of the World. I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life. This Christmas, remember that Jesus is the Light of the World. Follow Him, and His light will show you the way.":"56_card_light",
+  "Your Christmas name is Lamb of God. Behold the Lamb of God, which taketh away the sin of the world. This Christmas, remember that Jesus is the Lamb of God. He gave His life for you because He loves you.":"57_card_lamb",
+  "Your Christmas name is Redeemer. I the Lord am thy Saviour and thy Redeemer, the mighty One of Jacob. This Christmas, remember that Jesus is your Redeemer. He can rescue you, forgive you, and bring you home.":"58_card_redeemer",
+  "Your Christmas name is Bread of Life. I am the bread of life: he that cometh to me shall never hunger. This Christmas, remember that Jesus is the Bread of Life. Come unto Him, and He will fill your heart.":"59_card_bread"
 };
-function resolveAudioClip(text){const t=(text||'').replace(/\s+/g,' ').trim();return AUDIO_EXACT[t]||null}
+function resolveAudioClips(text){
+  const raw=typeof text==='function'?text():text;
+  const t=(typeof raw==='string'?raw:String(raw||'')).replace(/\s+/g,' ').trim();
+  if(!t)return null;
+  if(AUDIO_EXACT[t])return [AUDIO_EXACT[t]];
+  for(let i=t.indexOf(' ');i!==-1;i=t.indexOf(' ',i+1)){
+    const a=AUDIO_EXACT[t.slice(0,i)],b=AUDIO_EXACT[t.slice(i+1)];
+    if(a&&b)return [a,b];
+  }
+  return null;
+}
+function resolveAudioClip(text){const c=resolveAudioClips(text);return c?c[0]:null}
 let speakBtn=null,speakText='',speakSeqId=0;
 function stopSpeak(){
   speakSeqId++;
@@ -63,30 +133,34 @@ function stopSpeak(){
 function speakDevice(text,btn,opts={}){
   if(!('speechSynthesis' in window)||!text)return;
   const u=new SpeechSynthesisUtterance(text);if(VOICE)u.voice=VOICE;u.rate=opts.rate||.9;u.pitch=opts.pitch||1.05;
-  if(opts.onend)u.onend=opts.onend;
-  if(btn){btn.classList.add('speaking');speakBtn=btn;const off=()=>{btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};u.addEventListener('end',off);u.addEventListener('error',off)}
+  if(btn){btn.classList.add('speaking');speakBtn=btn;u.onend=u.onerror=()=>{btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null}}
   speechSynthesis.speak(u);
 }
 function speak(text,btn,opts={}){
   if(typeof text==='function')text=text();
   if(!text)return;
   const wasSpeaking=audioPlaying||('speechSynthesis' in window&&speechSynthesis.speaking);
-  if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking&&!opts.force){stopSpeak();return}
+  if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
   stopSpeak();
   speakText=text;
-  const id=AUDIO?resolveAudioClip(text):null;
-  if(!id){speakDevice(text,btn,opts);return}
+  const clips=AUDIO?resolveAudioClips(text):null;
+  if(!clips){speakDevice(text,btn,opts);return}
   const myId=++speakSeqId;
   if(btn){btn.classList.add('speaking');speakBtn=btn}
-  const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null;if(opts.onend)opts.onend()};
+  const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
   const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
-  audioPlaying=true;
-  AUDIO.muted=false;
-  AUDIO.onended=finish;
-  AUDIO.onerror=fallback;
-  AUDIO.src='audio/'+id+'.mp3';
-  const p=AUDIO.play();
-  if(p&&p.catch)p.catch(fallback);
+  let idx=0;
+  const playNext=()=>{
+    if(myId!==speakSeqId)return;
+    audioPlaying=true;
+    AUDIO.muted=false;
+    AUDIO.onended=()=>{if(myId!==speakSeqId)return;idx++;if(idx<clips.length)playNext();else finish()};
+    AUDIO.onerror=fallback;
+    AUDIO.src='audio/'+clips[idx]+'.mp3';
+    const p=AUDIO.play();
+    if(p&&p.catch)p.catch(fallback);
+  };
+  playNext();
 }
 function speakBtnHTML(cls='mini-speak'){return '<button class="'+cls+'" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>'}
 

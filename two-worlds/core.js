@@ -59,8 +59,60 @@ function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samant
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 // Map each spoken line (whitespace-normalized) to a clip name in audio/, e.g. "Welcome! ...":"00_home". Empty until clips are recorded.
 const AUDIO_EXACT={
+  "Welcome to Two Worlds, One Night! On the night Jesus was born in Bethlehem, the sky stayed bright all night long in the land of Zarahemla, far across the sea. Tap a picture to begin. Tap the speaker any time to hear me talk.":"01_home_help",
+  "Welcome to Two Worlds, One Night! On the night Jesus was born in Bethlehem, the sky stayed bright all night long in the land of Zarahemla, far across the sea. Tap a picture to begin. Tap the speaker any time to hear me talk. Two Night Skies. Samuel's Five Signs. Who Heard the Good News?. One Savior for the Whole World.":"02_home_speak",
+  "Here are two skies at the very same time. On the left is Bethlehem, where Jesus was born. On the right is Zarahemla, far across the sea. Slide the sun, or press play, to watch the day turn into night. In Bethlehem the sky grows dark, but in Zarahemla the night stays bright! Tap a sky to hear its story.":"03_sky_help",
+  "Bethlehem. It is afternoon in Bethlehem, the little town where King David was born long ago.":"04_sky_day_beth",
+  "Zarahemla. Five years ago, the prophet Samuel the Lamanite stood on the wall of Zarahemla. He promised that in five years, Jesus Christ would come into the world, and he told the signs to watch for.":"05_sky_day_zar",
+  "Bethlehem. The sun begins to go down over the hills of Judea. Shepherds are out in the fields, watching their flocks.":"06_sky_set_beth",
+  "Zarahemla. The sun begins to go down over Zarahemla. The believers are watching the sky. Will Samuel’s words come true?":"07_sky_set_zar",
+  "Bethlehem. Night comes to Bethlehem. The shepherds keep watch over their flock by night, just as Luke tells us.":"08_sky_night_beth",
+  "Zarahemla. In Zarahemla, the believers are praying. Some people said that if the sign did not come, the believers would be put to death. Still, they kept watching and praying.":"09_sky_night_zar",
+  "Bethlehem. Look! The angel of the Lord came upon the shepherds, and the glory of the Lord shone round about them, and they were sore afraid. The angel said, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.":"10_sky_angel_beth",
+  "Zarahemla. Nephi, the son of Nephi, went out and bowed down and prayed mightily for his people. And the voice of the Lord came to him: Lift up your head and be of good cheer; for behold, the time is at hand, and on this night shall the sign be given, and on the morrow come I into the world.":"11_sky_angel_zar",
+  "Bethlehem. Suddenly there was with the angel a multitude of the heavenly host, praising God and saying, Glory to God in the highest, and on earth peace, good will toward men.":"12_sky_sign_beth",
+  "Zarahemla. At the going down of the sun, there was no darkness! The night was as light as if it were midday. Slide back and forth and watch: the sun goes down, but the sky stays bright.":"13_sky_sign_zar",
+  "Bethlehem. The shepherds said, Let us now go even unto Bethlehem. They came with haste and found Mary and Joseph, and the babe lying in a manger.":"14_sky_star_beth",
+  "Zarahemla. And behold, a new star appeared, just as the prophets had said. It was a day and a night and a day, as if it were one day. Jesus was coming into the world!":"15_sky_star_zar",
+  "Samuel the Lamanite stood on the wall and told the people what signs would come when Jesus was born. Tap a sign Samuel prophesied on the left. Then tap the card on the right that shows what happened in Zarahemla. Find all five!":"16_signs_help",
+  "First tap one of Samuel’s signs on the left. Then find what happened.":"17_signs_tap_left_first",
+  "Samuel said: There shall be no darkness. Now find what happened in Zarahemla!":"18_signs_prompt_night",
+  "Samuel said there would be no darkness in the night before Jesus came. And it happened! When the sun went down in Zarahemla, there was no darkness. The night was as light as midday.":"19_signs_match_night",
+  "Not that one. Listen again: Samuel said, There shall be no darkness. Try another card.":"20_signs_wrong_night",
+  "Samuel said: A day and a night and a day. Now find what happened in Zarahemla!":"21_signs_prompt_days",
+  "Samuel said there would be a day and a night and a day, as if it were one day. And it happened! The people saw the sun rise and set, but the night was never dark.":"22_signs_match_days",
+  "Not that one. Listen again: Samuel said, A day and a night and a day. Try another card.":"23_signs_wrong_days",
+  "Samuel said: A new star shall arise. Now find what happened in Zarahemla!":"24_signs_prompt_star",
+  "Samuel said a new star would arise, one that no one had ever seen before. And it happened! A new star appeared, according to the word.":"25_signs_match_star",
+  "Not that one. Listen again: Samuel said, A new star shall arise. Try another card.":"26_signs_wrong_star",
+  "Samuel said: Great lights in heaven. Now find what happened in Zarahemla!":"27_signs_prompt_lights",
+  "Samuel said there would be great lights in heaven. And it happened! The heavens were filled with light, and the people were astonished.":"28_signs_match_lights",
+  "Not that one. Listen again: Samuel said, Great lights in heaven. Try another card.":"29_signs_wrong_lights",
+  "Samuel said: The Son of God cometh. Now find what happened in Zarahemla!":"30_signs_prompt_born",
+  "Samuel promised that in five years, the Son of God would come. And it happened! The Lord told Nephi, On the morrow come I into the world. Every word of the prophets came true.":"31_signs_match_born",
+  "Not that one. Listen again: Samuel said, The Son of God cometh. Try another card.":"32_signs_wrong_born",
+  "You found all five signs! Every word Samuel prophesied came true. Heavenly Father keeps His promises, and Jesus Christ came into the world just as the prophets said.":"33_signs_all_done",
+  "People in Bethlehem and people in Zarahemla heard the good news that Jesus was born. Tap a person to meet them and hear their story. Then talk together about the question.":"34_heard_help",
+  "Mary & Joseph. Mary and Joseph traveled from Nazareth to Bethlehem, the city of David. There was no room for them in the inn, so Mary laid her newborn baby, Jesus, in a manger. Mary kept all these things and pondered them in her heart. Mary pondered the good news in her heart. What is something about Jesus that you like to think about?":"35_heard_mary",
+  "The Shepherds. The shepherds were keeping watch over their flocks by night when the angel came. They were afraid, but the angel said, Fear not! Then the heavenly host sang, Glory to God in the highest. The shepherds hurried to Bethlehem, found the baby Jesus, and told everyone the good news. Then they went back, glorifying and praising God. The shepherds told everyone what they had heard. Who could you tell about Jesus?":"36_heard_shepherd",
+  "Nephi, Son of Nephi. Nephi was sad because of the wickedness of the people. On the day the believers were to be put to death if the sign did not come, he went out, bowed down on the earth, and prayed mightily for his people. Then he heard the voice of the Lord: Lift up your head and be of good cheer! On the morrow come I into the world. The Lord told Nephi to be of good cheer. When has praying helped you feel better?":"37_heard_nephi",
+  "The Believers. The believers in Zarahemla watched steadfastly for the signs Samuel had promised. When the sun went down and there was no darkness, they knew the Son of God would soon appear. They fell down and worshiped, and there was great joy. Many people who had not believed began to believe too. The believers watched and waited with faith. How can you get ready for Jesus this Christmas?":"38_heard_believers",
+  "Samuel the Lamanite. Five years before that night, Samuel the Lamanite climbed up on the city wall. He bravely told the people that in five years the Son of God would come, and he told them the signs to watch for: no darkness at night, a new star, and great lights in heaven. The believers remembered Samuel’s words. Samuel was brave and told the truth. When can you be brave and do what is right?":"39_heard_samuel",
+  "Tap the stars to light up the sky over Bethlehem and over Zarahemla. Jesus Christ came for every child of God, everywhere in the world.":"40_world_intro",
+  "The angel said, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord. And the Lord told Nephi, On the morrow come I into the world, to show unto the world that I will fulfill all that which I have caused to be spoken by the mouth of my holy prophets. Two worlds, one night, one Savior. Jesus Christ came for every child of God, everywhere. Merry Christmas!":"41_world_end"
 };
-function resolveAudioClip(text){const t=(text||'').replace(/\s+/g,' ').trim();return AUDIO_EXACT[t]||null}
+function resolveAudioClips(text){
+  const raw=typeof text==='function'?text():text;
+  const t=(typeof raw==='string'?raw:String(raw||'')).replace(/\s+/g,' ').trim();
+  if(!t)return null;
+  if(AUDIO_EXACT[t])return [AUDIO_EXACT[t]];
+  for(let i=t.indexOf(' ');i!==-1;i=t.indexOf(' ',i+1)){
+    const a=AUDIO_EXACT[t.slice(0,i)],b=AUDIO_EXACT[t.slice(i+1)];
+    if(a&&b)return [a,b];
+  }
+  return null;
+}
+function resolveAudioClip(text){const c=resolveAudioClips(text);return c?c[0]:null}
 let speakBtn=null,speakText='',speakSeqId=0;
 function stopSpeak(){
   speakSeqId++;
@@ -82,19 +134,24 @@ function speak(text,btn,opts={}){
   if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
   stopSpeak();
   speakText=text;
-  const id=AUDIO?resolveAudioClip(text):null;
-  if(!id){speakDevice(text,btn,opts);return}
+  const clips=AUDIO?resolveAudioClips(text):null;
+  if(!clips){speakDevice(text,btn,opts);return}
   const myId=++speakSeqId;
   if(btn){btn.classList.add('speaking');speakBtn=btn}
   const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
   const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
-  audioPlaying=true;
-  AUDIO.muted=false;
-  AUDIO.onended=finish;
-  AUDIO.onerror=fallback;
-  AUDIO.src='audio/'+id+'.mp3';
-  const p=AUDIO.play();
-  if(p&&p.catch)p.catch(fallback);
+  let idx=0;
+  const playNext=()=>{
+    if(myId!==speakSeqId)return;
+    audioPlaying=true;
+    AUDIO.muted=false;
+    AUDIO.onended=()=>{if(myId!==speakSeqId)return;idx++;if(idx<clips.length)playNext();else finish()};
+    AUDIO.onerror=fallback;
+    AUDIO.src='audio/'+clips[idx]+'.mp3';
+    const p=AUDIO.play();
+    if(p&&p.catch)p.catch(fallback);
+  };
+  playNext();
 }
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 

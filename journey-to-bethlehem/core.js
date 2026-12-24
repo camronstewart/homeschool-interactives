@@ -52,8 +52,50 @@ function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samant
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 // Clip-ready: map a narration line (exact text) to an audio file name in audio/, e.g. "Welcome! ...":"01_welcome"
 const AUDIO_EXACT={
+  "Welcome to Journey to Bethlehem! Tap a picture to begin, and tap the speaker any time to hear me talk.":"01_home_help",
+  "Welcome to Journey to Bethlehem! Long ago, Mary and Joseph traveled from Nazareth to the little town of Bethlehem, where Jesus was born. Tap a picture to begin. Pack for a first-century journey. Walk the map from Nazareth to Bethlehem. Follow the road to Egypt and home again. And find out how far they walked.":"02_home_speak",
+  "Mary and Joseph are getting ready to leave Nazareth. Tap each thing on the table. If it belongs in a first-century travel bundle, it will hop into the bundle. Watch out for silly things from today!":"03_pack_help",
+  "Wonderful! The bundle is packed. Mary and Joseph have water, food, a warm cloak, a little lamp, and soft swaddling cloths for the baby. Now they are ready to walk to Bethlehem.":"04_pack_done",
+  "A waterskin! It is a bag made from goatskin that holds water. There were no water bottles back then, so travelers carried their water like this. Into the bundle it goes!":"05_pack_waterskin",
+  "Flatbread and dried figs! These foods kept well on a long walk and gave strength for many miles. A good choice for the bundle.":"06_pack_bread",
+  "A wool cloak! Nights in the hill country could be cold, and a thick cloak kept travelers warm. It could even be a blanket when they stopped to rest.":"07_pack_cloak",
+  "A little clay oil lamp! It burned olive oil and gave a gentle glow after dark. There were no street lights on the road to Bethlehem.":"08_pack_lamp",
+  "Swaddling cloths! These are long strips of soft cloth for wrapping a newborn baby snug and warm. Luke tells us that Mary wrapped baby Jesus in swaddling clothes.":"09_pack_swaddle",
+  "A flashlight? Flashlights run on batteries, and they would not be invented for almost two thousand years! Mary and Joseph used a little oil lamp instead.":"10_pack_flashlight",
+  "A rolling suitcase with wheels? Suitcases like this are from our time. Long ago, travelers tied their things into bundles or carried them in bags, sometimes on a donkey.":"11_pack_suitcase",
+  "Sneakers? These sporty shoes did not exist yet. People in Bible times wore simple sandals made of leather, good for dusty, rocky roads.":"12_pack_sneakers",
+  "Slide along the days, or tap a stop on the map, to walk with Mary and Joseph from Nazareth to Bethlehem. Watch the miles and days add up.":"13_walk_help",
+  "Nazareth, in the hills of Galilee. Here the angel Gabriel came to Mary and told her she would be the mother of Jesus, the Son of God. Later, Caesar Augustus sent out a decree that everyone should be counted and taxed. So Joseph took Mary and went up from Nazareth to Bethlehem, the city of David, because Joseph was of the house and lineage of David.":"14_walk_day_0",
+  "Day one. Mary and Joseph set out from Nazareth and walked down through the hills of Galilee. Travelers in Bible times often walked about fifteen to twenty miles in a day, along dusty paths, with their bundles.":"15_walk_day_1",
+  "Day two. Many travelers went around Samaria by walking down into the warm Jordan Valley, beside the Jordan River. The road was long, but Mary and Joseph kept going, one step at a time.":"16_walk_day_2",
+  "Day three. By the third day they were far south in the valley, near Jericho. Mary was soon to have her baby, so the long walk was tiring. Joseph cared for her, and Heavenly Father watched over them.":"17_walk_day_3",
+  "Day four. The road climbed up out of the valley into the hill country of Judea. From the hills, travelers could see Jerusalem on the horizon, with the temple of the Lord. Bethlehem was only about six miles farther.":"18_walk_day_4",
+  "Day five. At last they reached Bethlehem! But the town was crowded with travelers, and there was no room for them in the inn. Mary brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger. The Savior of the world was born.":"19_walk_day_5",
+  "After Jesus was born, the journey was not over. Tap each stop, or press Next, to follow the Wise Men, the warning dream, the night flight to Egypt, and the way home to Nazareth.":"20_road_help",
+  "The Wise Men visit. Wise men from the east saw a new star and followed it to find the newborn King. They came into the house, saw the young child with Mary his mother, and fell down and worshipped him. They gave him gifts of gold, frankincense, and myrrh.":"21_road_step_0",
+  "Joseph's warning dream. King Herod wanted to hurt the young child. The Wise Men were warned in a dream not to go back to Herod, so they went home another way. Then the angel of the Lord appeared to Joseph in a dream and said to take the young child and his mother and flee into Egypt.":"22_road_step_1",
+  "The night flight to Egypt. Joseph got up in the night, took the young child and his mother, and they left for Egypt. The road was long, across the desert, but Heavenly Father kept Jesus safe. They stayed in Egypt until Herod died.":"23_road_step_2",
+  "Home again to Nazareth. When Herod was dead, an angel appeared to Joseph in a dream in Egypt and told him to go back. Joseph was warned in another dream, so he took his family to Galilee, to the town of Nazareth.":"24_road_step_3",
+  "Jesus grows up in Nazareth. In Nazareth, Jesus grew up with Mary and Joseph. The child grew, and waxed strong in spirit, filled with wisdom. And Jesus increased in wisdom and stature, and in favour with God and man.":"25_road_step_4",
+  "How far is about ninety miles on foot? Tap each picture to compare, and press Walk to watch the little travelers go.":"26_far_help",
+  "About ninety miles is about four or five full days of walking. Mary and Joseph walked about fifteen to twenty miles each day, and rested at night.":"27_far_days",
+  "Spanish Fork is about forty-five miles from Salt Lake City. Walking from Spanish Fork to Salt Lake City and back again is about ninety miles, just about as far as Mary and Joseph walked!":"28_far_utah",
+  "Ninety miles is about one hundred eighty thousand steps! Imagine how tired their feet must have been. Mary and Joseph kept walking because they trusted Heavenly Father.":"29_far_steps",
+  "Today, a car could drive ninety miles in about an hour and a half. Mary and Joseph had no cars, buses, or trains. They walked, or perhaps rode a donkey, for many days.":"30_far_today",
+  "Mary and Joseph made this long journey because they were obedient and trusted God. Because of their faith, Jesus was born in Bethlehem, just as the prophets had said.":"31_far_faith"
 };
-function resolveAudioClip(text){const t=(text||'').replace(/\s+/g,' ').trim();return AUDIO_EXACT[t]||null}
+function resolveAudioClips(text){
+  const raw=typeof text==='function'?text():text;
+  const t=(typeof raw==='string'?raw:String(raw||'')).replace(/\s+/g,' ').trim();
+  if(!t)return null;
+  if(AUDIO_EXACT[t])return [AUDIO_EXACT[t]];
+  for(let i=t.indexOf(' ');i!==-1;i=t.indexOf(' ',i+1)){
+    const a=AUDIO_EXACT[t.slice(0,i)],b=AUDIO_EXACT[t.slice(i+1)];
+    if(a&&b)return [a,b];
+  }
+  return null;
+}
+function resolveAudioClip(text){const c=resolveAudioClips(text);return c?c[0]:null}
 let speakBtn=null,speakText='',speakSeqId=0;
 function stopSpeak(){
   speakSeqId++;
@@ -75,19 +117,24 @@ function speak(text,btn,opts={}){
   if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
   stopSpeak();
   speakText=text;
-  const id=AUDIO?resolveAudioClip(text):null;
-  if(!id){speakDevice(text,btn,opts);return}
+  const clips=AUDIO?resolveAudioClips(text):null;
+  if(!clips){speakDevice(text,btn,opts);return}
   const myId=++speakSeqId;
   if(btn){btn.classList.add('speaking');speakBtn=btn}
   const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
   const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
-  audioPlaying=true;
-  AUDIO.muted=false;
-  AUDIO.onended=finish;
-  AUDIO.onerror=fallback;
-  AUDIO.src='audio/'+id+'.mp3';
-  const p=AUDIO.play();
-  if(p&&p.catch)p.catch(fallback);
+  let idx=0;
+  const playNext=()=>{
+    if(myId!==speakSeqId)return;
+    audioPlaying=true;
+    AUDIO.muted=false;
+    AUDIO.onended=()=>{if(myId!==speakSeqId)return;idx++;if(idx<clips.length)playNext();else finish()};
+    AUDIO.onerror=fallback;
+    AUDIO.src='audio/'+clips[idx]+'.mp3';
+    const p=AUDIO.play();
+    if(p&&p.catch)p.catch(fallback);
+  };
+  playNext();
 }
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 

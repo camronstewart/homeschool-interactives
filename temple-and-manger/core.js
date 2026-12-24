@@ -47,8 +47,52 @@ if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 // Clip-ready: map each exact narration line to an mp3 file name (without .mp3) inside audio/.
 // Empty for now, so every line uses the device voice. Add entries later to play recorded clips.
 const AUDIO_EXACT={
+  "Welcome! On the night Jesus was born in Bethlehem, and when Mary and Joseph brought Him to the temple in Jerusalem, there were quiet symbols that teach us about Him. Tap a picture to begin. Tap the speaker any time to hear me talk.":"01_home_help",
+  "Welcome! On the night Jesus was born in Bethlehem, and when Mary and Joseph brought Him to the temple in Jerusalem, there were quiet symbols that teach us about Him. Tap a picture to begin. Tap the speaker any time to hear me talk. Inside the manger, hidden symbols. At the Jerusalem temple, Simeon and Anna. Manger to temple connector. And light the temple courtyard.":"02_home_speak",
+  "This is Bethlehem, the night Jesus was born. Tap the glowing numbered circles to find six hidden symbols, and hear what each one teaches us about Him.":"03_manger_help",
+  "Look at the little town of Bethlehem. Bethlehem means House of Bread. Jesus said, I am the bread of life. Every week, when we take the sacrament, we remember Him with bread.":"04_manger_town",
+  "This is the manger. A manger is a feeding trough, where animals eat their food. Baby Jesus was laid in a manger. The One who feeds and nourishes our souls came in the humblest place.":"05_manger_manger",
+  "See the swaddling cloths. Mary wrapped baby Jesus snugly in soft linen cloths, with tender love and care. That was the sign the shepherds were told to look for. Later, His body was wrapped in clean linen. Jesus knows how to care for us, tenderly.":"06_manger_swaddle",
+  "Here are the shepherds and their lambs. Shepherds near Bethlehem watched over lambs that were raised to be offered at the temple. Angels invited these shepherds to be the first to see the newborn Savior, Jesus, the Lamb of God.":"07_manger_lambs",
+  "Look up at the bright star. A new star shone over Bethlehem on the night Jesus was born. Jesus said, I am the light of the world. His light shines in darkness, and the darkness cannot put it out.":"08_manger_star",
+  "These jars hold frankincense and myrrh. Later, Wise Men brought gifts of gold, frankincense, and myrrh. Frankincense was burned as incense in the temple, like prayers rising to God. Myrrh was used in holy anointing oil, and it points us to the Atonement of Jesus Christ.":"09_manger_gifts",
+  "You found all six hidden symbols! The town, the manger, the cloths, the lambs, the star, and the gifts all point to Jesus Christ. He is the Bread of Life, the Lamb of God, and the Light of the World.":"10_manger_done",
+  "Forty days after Jesus was born, Mary and Joseph brought Him to the temple in Jerusalem, with a humble offering of two turtledoves. Tap Simeon, who waited faithfully and held baby Jesus, and tap Anna, who shared the good news with everyone.":"11_temple_help",
+  "Mary and Joseph brought baby Jesus to the temple in Jerusalem, to present Him to the Lord.":"12_temple_family",
+  "Here are two turtledoves in a little basket. The law asked for an offering, and Mary and Joseph brought a pair of turtledoves, or two young pigeons. It was the humble offering of a family who could not bring a lamb.":"13_temple_doves",
+  "This is Simeon. Simeon was a good man, and the Holy Ghost was upon him. The Spirit promised him that he would not die before he had seen the Lord’s Christ. He waited faithfully. Then the Spirit led him into the temple. He took baby Jesus in his arms and blessed God, saying that his eyes had seen the salvation of the Lord, a light to lighten the Gentiles, and the glory of thy people Israel.":"14_temple_simeon",
+  "This is Anna. Anna was a prophetess who served God in the temple with fastings and prayers, night and day. She came in at that very moment and gave thanks to the Lord. Then she shared the good news, speaking of Jesus to everyone who was looking for redemption in Jerusalem.":"15_temple_anna",
+  "Simeon and Anna both recognized the baby Jesus as the promised Savior, right there in the temple, the House of the Lord.":"16_temple_done",
+  "Let’s connect the manger to the temple. Tap a symbol from the story of Jesus’ birth on the left. Then tap how we remember Him today on the right.":"17_connect_help",
+  "Bethlehem means House of Bread. Today we remember Jesus, the Bread of Life, when we take the sacrament each week.":"18_connect_bread",
+  "The lambs near Bethlehem were cared for by shepherds, and some were raised for temple offerings. Jesus is the Lamb of God, who gave Himself for us.":"19_connect_lamb",
+  "Simeon and Anna rejoiced when they saw baby Jesus in the temple. Today our temples are Houses of the Lord, where we can feel close to Him and make sacred covenants.":"20_connect_temple",
+  "The star led people to the newborn Jesus. Today we follow Jesus, the Light of the World, and His light helps us find the way.":"21_connect_star",
+  "Baby Jesus was laid in a manger, a humble feeding trough. Today we remember that Jesus feeds our souls and cares for us, the way a good shepherd cares for his flock.":"22_connect_manger",
+  "Frankincense was burned as incense in the temple, and the smoke rose up. Today our prayers can rise to Heavenly Father, in the name of Jesus Christ.":"23_connect_incense",
+  "Those two don’t go together yet. Try again!":"24_connect_wrong",
+  "You connected them all! The manger and the temple both teach us about Jesus Christ, and we remember Him every week and in His holy temples.":"25_connect_done",
+  "The temple courtyard is waiting for light. Tap each golden oil lamp to light it, and listen. Each lamp tells how the baby born in Bethlehem is the Lord of the Temple, who loves you and knows you.":"26_lamps_help",
+  "The baby born in Bethlehem is Jesus Christ, the Son of God.":"27_lamp_1",
+  "He is the Lord of the Temple, the promised Savior Simeon and Anna rejoiced to see.":"28_lamp_2",
+  "Jesus knows your name, and He knows your heart.":"29_lamp_3",
+  "He is the Light of the World. His light can shine in our home.":"30_lamp_4",
+  "He is the Bread of Life. He nourishes our souls.":"31_lamp_5",
+  "He is the Lamb of God. Because of Him, we can live with Heavenly Father again.":"32_lamp_6",
+  "All six lamps are shining. The baby in the manger is the Lord of the Temple. He loves you, and He knows you. Merry Christmas!":"33_lamps_done"
 };
-function resolveAudioClip(text){const t=(text||'').replace(/\s+/g,' ').trim();return AUDIO_EXACT[t]||null}
+function resolveAudioClips(text){
+  const raw=typeof text==='function'?text():text;
+  const t=(typeof raw==='string'?raw:String(raw||'')).replace(/\s+/g,' ').trim();
+  if(!t)return null;
+  if(AUDIO_EXACT[t])return [AUDIO_EXACT[t]];
+  for(let i=t.indexOf(' ');i!==-1;i=t.indexOf(' ',i+1)){
+    const a=AUDIO_EXACT[t.slice(0,i)],b=AUDIO_EXACT[t.slice(i+1)];
+    if(a&&b)return [a,b];
+  }
+  return null;
+}
+function resolveAudioClip(text){const c=resolveAudioClips(text);return c?c[0]:null}
 let speakBtn=null,speakText='',speakSeqId=0;
 function stopSpeak(){
   speakSeqId++;
@@ -70,19 +114,24 @@ function speak(text,btn,opts={}){
   if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
   stopSpeak();
   speakText=text;
-  const id=AUDIO?resolveAudioClip(text):null;
-  if(!id){speakDevice(text,btn,opts);return}
+  const clips=AUDIO?resolveAudioClips(text):null;
+  if(!clips){speakDevice(text,btn,opts);return}
   const myId=++speakSeqId;
   if(btn){btn.classList.add('speaking');speakBtn=btn}
   const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
   const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
-  audioPlaying=true;
-  AUDIO.muted=false;
-  AUDIO.onended=finish;
-  AUDIO.onerror=fallback;
-  AUDIO.src='audio/'+id+'.mp3';
-  const p=AUDIO.play();
-  if(p&&p.catch)p.catch(fallback);
+  let idx=0;
+  const playNext=()=>{
+    if(myId!==speakSeqId)return;
+    audioPlaying=true;
+    AUDIO.muted=false;
+    AUDIO.onended=()=>{if(myId!==speakSeqId)return;idx++;if(idx<clips.length)playNext();else finish()};
+    AUDIO.onerror=fallback;
+    AUDIO.src='audio/'+clips[idx]+'.mp3';
+    const p=AUDIO.play();
+    if(p&&p.catch)p.catch(fallback);
+  };
+  playNext();
 }
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 
