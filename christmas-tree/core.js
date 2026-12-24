@@ -19,7 +19,15 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&(t.clientX
 /* ---------- sound (all made in the browser) ---------- */
 let AC=null,MASTER=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MASTER=AC.createGain();MASTER.gain.value=.8;MASTER.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
-function unlockAudio(){if(!unlockAudio.sp&&'speechSynthesis' in window){unlockAudio.sp=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}const c=ac();if(c&&!unlockAudio.done){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(MASTER);s.start(0);unlockAudio.done=true}}
+const SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+const AUDIO=typeof Audio!=='undefined'?new Audio():null;
+if(AUDIO){AUDIO.preload='auto';AUDIO.playsInline=true}
+let audioPlaying=false;
+function unlockAudio(){
+  if(AUDIO&&!unlockAudio.el&&!audioPlaying){unlockAudio.el=true;try{AUDIO.muted=true;AUDIO.src=SILENT_WAV;const p=AUDIO.play();if(p&&p.then)p.then(()=>{if(!audioPlaying){AUDIO.pause();AUDIO.currentTime=0}AUDIO.muted=false}).catch(()=>{AUDIO.muted=false})}catch(e){AUDIO.muted=false}}
+  if(!unlockAudio.sp&&'speechSynthesis' in window){unlockAudio.sp=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  const c=ac();if(c&&!unlockAudio.done){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(MASTER);s.start(0);unlockAudio.done=true}
+}
 let NOISE=null;function noiseBuf(){const c=ac();if(!NOISE){NOISE=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NOISE}
 function env(g,t,a,peak,dec,end=0.0001){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end,t+a+dec)}
 function noise({t=0,dur=.4,type='lowpass',f=1200,f2=null,q=1,vol=.5,a=.01}={}){const c=ac();if(!c)return;const T=c.currentTime+t;const s=c.createBufferSource();s.buffer=noiseBuf();s.loop=true;
@@ -57,17 +65,128 @@ const SFX={
 };
 function shipSound(k){(SFX[k]||SFX.waves)()}
 
-/* ---------- read aloud (device voice) ---------- */
+/* ---------- read aloud (Clara recorded audio + device voice fallback) ---------- */
 let VOICE=null;
 function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samantha|Karen|Moira|Daniel/.test(x.name)&&/^en/.test(x.lang))||v.find(x=>/^en[-_]US/i.test(x.lang)&&/Google|Natural|Enhanced|Premium/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-let speakBtn=null;
-function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel();if(speakBtn){speakBtn.classList.remove('speaking');speakBtn=null}}
-function speak(text,btn,opts={}){if(!('speechSynthesis' in window)||!text)return;
-  if(btn&&btn===speakBtn&&speechSynthesis.speaking){stopSpeak();return}
-  stopSpeak();const u=new SpeechSynthesisUtterance(text);if(VOICE)u.voice=VOICE;u.rate=opts.rate||.9;u.pitch=opts.pitch||1.05;
+const AUDIO_EXACT={
+  "Welcome! Let's learn about the Christmas tree: why evergreens stay green all winter, and how the Christmas tree can remind us of Jesus Christ. Tap a picture to start. Tap the speaker any time to hear me talk. Trim the tree. Ever green. The giving tree. The tree story. Grow a fir. And the light of the world.":"00_home_read_aloud_button",
+  "Tap a decoration to put it on the tree, or drag it to the spot you like. Each one tells what it means. When every kind is on, tap the candle to light the tree!":"01_trim_the_tree_help_first_visit",
+  "Tap the seasons to watch the two trees change. Tap a tree to hear about it. In winter, tap Why to learn the fir tree's secrets!":"02_ever_green_help_first_visit",
+  "Long ago, people all over the world told about a special tree of life, a tree that gives gifts. Every part of a tree gives us something! Tap the glowing gifts on the tree to open them.":"03_the_giving_tree_help_first_visit",
+  "Long, long ago, in the cold lands of the north, winter was long and dark. People brought green branches into their homes. Green in the middle of winter reminded them that life would come back again.":"04_the_tree_story_slide_1_green_in_winter",
+  "Every Christmas tree starts as a tiny seed. Tap the cone at the top of the big tree to let the seeds fly!":"05_grow_a_fir_help_first_visit",
+  "It is dark. Tap each candle to light it. Each one tells how a part of the Christmas tree points to Jesus Christ.":"06_the_light_of_the_world_help_first_visit",
+  "The star on top reminds us of the bright new star that shone when Jesus was born. Wise men followed it to find Him. In the Book of Mormon, people far away in America saw the new star too!":"07_trim_the_tree_the_star",
+  "A favorite story says Martin Luther saw stars twinkling through the fir trees one winter night, so he put little candles on his tree. Lights remind us that Jesus said, I am the light of the world.":"08_trim_the_tree_little_lights",
+  "Long ago, people hung red apples on an evergreen called the paradise tree, to remember the Garden of Eden and the tree of life. Our round, shiny ornaments come from those apples!":"09_trim_the_tree_red_apples",
+  "An angel told the shepherds the good news: unto you is born this day a Saviour, which is Christ the Lord! The angel reminds us of that happy night.":"10_trim_the_tree_the_angel",
+  "Bells ring to share good news. The angel said, I bring you good tidings of great joy. Christmas bells ring for joy, because Jesus came.":"11_trim_the_tree_bells",
+  "A candy cane looks like a shepherd's crook. Shepherds were the first to visit baby Jesus. And Jesus called Himself the Good Shepherd, who takes care of His sheep.":"12_trim_the_tree_shepherds_crooks",
+  "The wise men brought gifts to Jesus: gold, frankincense and myrrh. Frankincense and myrrh come from the sap of trees! Our gifts remind us of the greatest gift of all: God gave us His Son.":"13_trim_the_tree_gifts",
+  "This is an evergreen tree. It stays green all winter long, when other trees look bare. Green that never fades can remind us of everlasting life, which Jesus gives us. Long ago, people all over the world told stories about a special tree of life. A Christmas tree is a little like that tree, and it can remind us of Jesus Christ.":"14_trim_the_tree_the_evergreen",
+  "Put every kind of decoration on the tree first. Look for the glowing buttons!":"15_trim_the_tree_not_finished_yet",
+  "Beautiful! Every part of our tree points to Jesus: the evergreen, the star, the lights, the apples, the angel, the bells, the shepherd's crooks and the gifts. Listen: this is the old German song, O Tannenbaum. O Christmas tree, how faithful are your branches!":"16_trim_the_tree_finished",
+  "In spring, the maple grows soft new green leaves.":"17_ever_green_tap_the_maple_spring",
+  "In summer, the maple's big flat leaves soak up sunshine to make food for the tree.":"18_ever_green_tap_the_maple_summer",
+  "In fall, the days get short and cold. The maple's leaves turn red, orange and yellow, and then they fall off!":"19_ever_green_tap_the_maple_fall",
+  "In winter, the maple is bare. It dropped its leaves and is resting. It is still alive, waiting for spring!":"20_ever_green_tap_the_maple_winter",
+  "In spring, the fir tree grows bright new tips on its branches.":"21_ever_green_tap_the_fir_spring",
+  "In summer, the fir tree is green.":"22_ever_green_tap_the_fir_summer",
+  "In fall, the maple changes color. But the fir tree stays green!":"23_ever_green_tap_the_fir_fall",
+  "In winter, the fir tree is still green! That is why it is called an evergreen: it is ever green, always green. Tap it to shake off the snow!":"24_ever_green_tap_the_fir_winter",
+  "Winter! The maple is bare, but the fir tree is still green. Why? Tap the Why button to find out its secrets!":"25_ever_green_season_change",
+  "Fall! Look at the maple's colors. What about the fir tree?":"26_ever_green_season_change",
+  "Spring! New leaves are growing.":"27_ever_green_season_change",
+  "Summer! Both trees are green and full of leaves.":"28_ever_green_season_change",
+  "Fir leaves are skinny needles. They are like tiny rolled-up leaves, so they lose very little water when winter air is cold and dry.":"29_ever_green_why_skinny_needles",
+  "Every needle wears a shiny, waxy coat, like a raincoat. The wax keeps water in, and keeps ice and frost from hurting the needle.":"30_ever_green_why_a_waxy_coat",
+  "Inside, evergreens have special sugary sap that works like antifreeze. It keeps the needles from freezing solid, even in the snow.":"31_ever_green_why_antifreeze_sap",
+  "A fir tree is shaped like a cone, and its bendy branches point down. Heavy snow slides right off, so the branches don't break.":"32_ever_green_why_snow_slide_shape",
+  "A maple has big, flat, thin leaves. In freezing winter, they would dry out and freeze. So in fall the maple drops its leaves and rests all winter. Tiny buds on its twigs wait for spring.":"33_ever_green_why_is_the_maple_bare",
+  "Because evergreens stay green all through winter, people long ago saw them as a sign of life that never ends. That is called everlasting life. The Bible says: For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life. An evergreen Christmas tree can remind us of that promise.":"34_ever_green_finish",
+  "The tree gives us wood: for houses, boats, tables, and toys. Jesus grew up learning to work with wood, like Joseph the carpenter.":"35_the_giving_tree_wood",
+  "Its branches give cool shade on hot days, and a safe home for birds. Jesus said heaven is like a tiny seed that grows into a tree, where the birds come and rest in its branches.":"36_the_giving_tree_shade_and_a_home",
+  "The Bible says the leaves of the tree of life are for the healing of the nations. Leaves can be like medicine. And Adam and Eve made their very first clothes from leaves!":"37_the_giving_tree_healing_leaves",
+  "When a tree gets a cut, sticky sap flows out and seals it, so the tree can heal. Long ago, people used sweet-smelling tree sap, like myrrh, as a healing balm for hurts.":"38_the_giving_tree_healing_sap",
+  "Frankincense and myrrh are dried tree sap that smells sweet. The wise men brought them, with gold, as gifts to baby Jesus: gifts fit for a King!":"39_the_giving_tree_gifts_for_a_king",
+  "In the Book of Mormon, Lehi dreamed of a tree with white fruit, sweeter than anything he ever tasted. It filled him with great joy, and he wanted his family to taste it too.":"40_the_giving_tree_the_sweetest_fruit",
+  "Open all six gifts of the tree first!":"41_the_giving_tree_finish_button_too_early",
+  "Nephi wanted to know what his father's tree meant. An angel showed him Mary, holding baby Jesus. The tree means the love of God, the most joyful thing of all. A tree that gives and gives and gives is a picture of Jesus Christ. He gives us healing, shelter, light and life. That is why a Christmas tree can remind us of Him.":"42_the_giving_tree_finish",
+  "About 600 years ago in Germany, people put on a play about Adam and Eve every year on December 24th. On the stage stood an evergreen tree hung with red apples. It was called the paradise tree, and it stood for the tree of life in the Garden of Eden. Tap the tree to hang the apples!":"43_the_tree_story_slide_2_the_paradise_tree",
+  "A favorite story says that Martin Luther was walking home through a forest on a winter night. Stars twinkled through the branches of the fir trees. It was so beautiful that he brought a tree home and put little candles on it for his children.":"44_the_tree_story_slide_3_candles_and_stars",
+  "Soon many German families had a Christmas tree, with candles, apples, cookies and paper stars. In 1824 a teacher wrote new words for an old song: O Tannenbaum! It means: O Christmas tree, how faithful are your leaves! You are green in summer, and green in winter too. Tap the music button to hear it.":"45_the_tree_story_slide_4_o_tannenbaum",
+  "In 1848, a newspaper in England printed this picture of Queen Victoria, Prince Albert and their children around their Christmas tree. Prince Albert grew up in Germany, and he loved Christmas trees. Soon families all over England wanted one too!":"46_the_tree_story_slide_5_a_queens_tree",
+  "German families who moved to America brought the Christmas tree with them. This painting from about 1812 shows a family in Pennsylvania with a little Christmas tree on the table.":"47_the_tree_story_slide_6_coming_to_america",
+  "In 1850, an American magazine printed the Queen's tree picture, so it looked like an American family. Families across America loved it, and Christmas trees spread everywhere.":"48_the_tree_story_slide_7_trees_everywhere",
+  "Families went out to the snowy woods to cut a tree and gather evergreen branches for their homes. Winslow Homer drew this picture in 1858.":"49_the_tree_story_slide_8_gathering_evergreens",
+  "In 1882, a friend of Thomas Edison made the first electric Christmas lights. They were much safer than candles! Today, millions of families have a Christmas tree. Every green branch and every light can remind us of Jesus Christ.":"50_the_tree_story_slide_9_our_trees_today",
+  "The paradise tree! The apples remind us of the tree of life. Later, people made shiny glass balls instead of apples. That is where our round ornaments come from!":"51_the_tree_story_paradise_tree",
+  "Whee! The wind spun the seeds through the air like little helicopters. One landed in the soft ground. Press play to watch it grow!":"52_grow_a_fir_seed_flies",
+  "The seed is tucked in the soil. Press play to watch the years go by!":"53_grow_a_fir_year_0",
+  "Year one: a tiny sprout, smaller than your finger!":"54_grow_a_fir_year_1",
+  "Year two: about as tall as a crayon.":"55_grow_a_fir_year_2",
+  "Year three: about one foot tall. Count the rings of branches: each year, the fir grows one new ring!":"56_grow_a_fir_year_3",
+  "Year four: as tall as your knee.":"57_grow_a_fir_year_4",
+  "Year five: about as tall as a kitchen chair.":"58_grow_a_fir_year_5",
+  "Year six: about as tall as Luke!":"59_grow_a_fir_year_6",
+  "Year seven: taller than Ian and Eliza!":"60_grow_a_fir_year_7",
+  "Year eight: big enough to be a Christmas tree! Most Christmas trees grow for seven to ten years.":"61_grow_a_fir_year_8",
+  "Year nine: almost as tall as a grown-up.":"62_grow_a_fir_year_9",
+  "Year ten: taller than Dad! And it can keep growing for a hundred years.":"63_grow_a_fir_year_10",
+  "First, tap the cone at the top of the big tree to let a seed fly!":"64_grow_a_fir_play_before_seed",
+  "Real fir seeds have a thin wing, like a tiny helicopter blade. The wind spins them far from their mother tree.":"65_grow_a_fir_fir_seeds",
+  "Fir cones stand straight up on the branches, like candles. When the seeds are ripe, the cone falls apart and lets them fly.":"66_grow_a_fir_a_fir_cone",
+  "This is a real baby fir tree, peeking up through the moss. It is only a few weeks old.":"67_grow_a_fir_a_baby_fir",
+  "On a Christmas tree farm, farmers plant rows and rows of baby trees, and take care of them for seven to ten years.":"68_grow_a_fir_a_tree_farm",
+  "Inside the trunk, a tree grows one new ring of wood every year. Count the rings to find out how old a tree is!":"69_grow_a_fir_tree_rings",
+  "Here is something wonderful. In the Book of Mormon, Alma taught that God's word is like a seed. If we plant it in our hearts and take care of it with faith and patience, it grows and grows into a tree springing up unto everlasting life. Alma 32, verse 41.":"70_grow_a_fir_a_seed_of_faith_alma",
+  "The evergreen tree reminds us of everlasting life.":"71_the_light_of_the_world_candle_1_evergreen",
+  "The star reminds us of the new star that showed the way to Jesus.":"72_the_light_of_the_world_candle_2_star",
+  "The lights remind us that Jesus is the Light of the World.":"73_the_light_of_the_world_candle_3_lights",
+  "The red apples remind us of the tree of life, and of God's love.":"74_the_light_of_the_world_candle_4_apples",
+  "The angel reminds us of the good news on the night Jesus was born.":"75_the_light_of_the_world_candle_5_angel",
+  "The bells ring for joy, because the Saviour came.":"76_the_light_of_the_world_candle_6_bells",
+  "The gifts remind us that God gave the greatest gift: His Son.":"77_the_light_of_the_world_candle_7_gifts",
+  "Look! This painting shows the night Jesus was born. All the light comes from the baby. Jesus said: I am the light of the world. He that followeth me shall not walk in darkness, but shall have the light of life. Every time you see a Christmas tree, you can think of Him. Merry Christmas!":"78_the_light_of_the_world_all_candles_lit",
+  "Press play, or slide the little sprout along the line, to watch the fir tree grow year by year. Count the rings of branches!":"79_grow_a_fir_help_while_growing"
+};
+function resolveAudioClip(text){const t=(text||'').replace(/\s+/g,' ').trim();return AUDIO_EXACT[t]||null}
+let speakBtn=null,speakText='',speakSeqId=0;
+function stopSpeak(){
+  speakSeqId++;
+  if(AUDIO){AUDIO.onended=null;AUDIO.onerror=null;try{AUDIO.pause();AUDIO.currentTime=0}catch(e){}}
+  audioPlaying=false;
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(speakBtn){speakBtn.classList.remove('speaking');speakBtn=null}speakText='';
+}
+function speakDevice(text,btn,opts={}){
+  if(!('speechSynthesis' in window)||!text)return;
+  const u=new SpeechSynthesisUtterance(text);if(VOICE)u.voice=VOICE;u.rate=opts.rate||.9;u.pitch=opts.pitch||1.05;
   if(btn){btn.classList.add('speaking');speakBtn=btn;u.onend=u.onerror=()=>{btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null}}
-  speechSynthesis.speak(u)}
+  speechSynthesis.speak(u);
+}
+function speak(text,btn,opts={}){
+  if(typeof text==='function')text=text();
+  if(!text)return;
+  const wasSpeaking=audioPlaying||('speechSynthesis' in window&&speechSynthesis.speaking);
+  if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
+  stopSpeak();
+  speakText=text;
+  const id=AUDIO?resolveAudioClip(text):null;
+  if(!id){speakDevice(text,btn,opts);return}
+  const myId=++speakSeqId;
+  if(btn){btn.classList.add('speaking');speakBtn=btn}
+  const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
+  const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
+  audioPlaying=true;
+  AUDIO.muted=false;
+  AUDIO.onended=finish;
+  AUDIO.onerror=fallback;
+  AUDIO.src='audio/'+id+'.mp3';
+  const p=AUDIO.play();
+  if(p&&p.catch)p.catch(fallback);
+}
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 
 /* ---------- views ---------- */
