@@ -14,7 +14,7 @@ onTap($('#aboutBtn'), () => {
   openModal(`
     <button class="modal-close" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
     <div class="about-body">
-      <h3>About Two Worlds, One Night (v2)</h3>
+      <h3>About Two Worlds, One Night</h3>
       <p>This illustrated storybook edition was created for <strong>Stewart Homeschooling Resources</strong> to help children experience the night Jesus Christ was born across two hemispheres at once.</p>
       <p>In <strong>Bethlehem</strong> (Luke 2), shepherds kept watch over their flocks under a dark Judean night sky until an angel and a multitude of the heavenly host announced the birth of the Savior.</p>
       <p>Far across the sea in <strong>Zarahemla</strong> (Helaman 14 &amp; 3 Nephi 1), believers watched and prayed for the five signs prophesied by Samuel the Lamanite: when the sun went down, there was no darkness, and a new star shone in the sky.</p>

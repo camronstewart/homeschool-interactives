@@ -2,93 +2,309 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#070c26">
-<title>Two Worlds, One Night</title>
+<meta name="theme-color" content="#0b132b">
+<title>Two Worlds, One Night — Stewart Homeschooling Resources</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/bethlehem-night.webp" as="image" type="image/webp">
+<link rel="preload" href="img/zarahemla-light.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Inline SVG symbol sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-<symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
- <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
- <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
- <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
- <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
- <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></symbol>
-  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v1h-3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6h3V5a2 2 0 0 1 0-2z" fill="currentColor"/><path d="M9 9h6M9 12h6M9 15h4" stroke="#1a2248" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="currentColor"/><circle cx="16.5" cy="9.5" r="2.8" fill="currentColor"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5z" fill="currentColor"/><path d="M15 14c3.5 0 6.5 2 6.5 6H16.8c0-2.3-.7-4.3-1.8-6z" fill="currentColor"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-split" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 4v16" stroke="currentColor" stroke-width="2.2"/><path d="M7 8l.8 1.8 1.8.8-1.8.8L7 13.2l-.8-1.8L4.4 10.6l1.8-.8zM17 11l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="currentColor"/></symbol>
- </defs>
+  <defs>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.4l2.4 7.2 7.6 1.4-6.1 4.3 1.7 7.7-5.6-4.4-5.6 4.4 1.7-7.7L2 10l7.6-1.4z" fill="currentColor"/></symbol>
+    <symbol id="i-star8" viewBox="0 0 24 24"><path d="M12 0.8L14.2 8.2L21.5 5.5L16.3 11.4L23.2 12L16.3 12.6L21.5 18.5L14.2 15.8L12 23.2L9.8 15.8L2.5 18.5L7.7 12.6L0.8 12L7.7 11.4L2.5 5.5L9.8 8.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v1h-3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6h3V5a2 2 0 0 1 0-2z" fill="currentColor"/><path d="M9 9h6M9 12h6M9 15h4" stroke="#18203f" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="currentColor"/><circle cx="16.5" cy="9.5" r="2.8" fill="currentColor"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5z" fill="currentColor"/><path d="M15 14c3.5 0 6.5 2 6.5 6H16.8c0-2.3-.7-4.3-1.8-6z" fill="currentColor"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
 </svg>
-<div id="app">
-  <header class="topbar">
-    <button class="tb-btn home" id="homeBtn" aria-label="Home"><svg><use href="#i-home"/></svg></button>
-    <div class="tb-title"><svg class="tb-ico" id="tbIco"><use href="#i-star"/></svg><span id="tbTitle">Two Worlds, One Night</span></div>
-    <div class="tb-extra" id="tbExtra"></div>
-    <button class="tb-btn" id="helpBtn" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
-  </header>
 
-  <!-- HOME -->
-  <main class="view on" id="v-home">
-    <div class="hero" id="homeHero"></div>
-    <a class="site-home" href="../" aria-label="Stewart Homeschool home"><svg><use href="#i-home"/></svg><span>Stewart Homeschool</span></a>
-    <div class="home-inner">
-      <div class="home-head">
-        <div class="kicker">Luke 2 &middot; 3 Nephi 1</div>
-        <h1>Two Worlds, One Night</h1>
-        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
-      </div>
-      <div class="tiles" id="homeTiles"></div>
-      <button class="credits-link" id="aboutBtn">About this story</button>
+<!-- Ambient Starlight & Golden Stardust Layer -->
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- Top Navigation Bar (shown on inner chapters) -->
+<header id="topbar" class="topbar hidden" role="banner">
+  <div class="tb-left">
+    <button id="tbHome" class="tb-btn" aria-label="Back to cover">
+      <svg><use href="#i-home"/></svg>
+      <span class="tb-lbl">Cover</span>
+    </button>
+    <a class="tb-site" href="../" aria-label="Back to Stewart Homeschooling Resources">
+      <span class="tb-site-txt">Stewart Homeschool</span>
+    </a>
+  </div>
+  <div class="tb-center">
+    <svg id="tbIco" class="tb-ico"><use href="#i-star8"/></svg>
+    <h2 id="tbTitle">Two Worlds, One Night</h2>
+  </div>
+  <div class="tb-right">
+    <div id="tbExtra"></div>
+    <button id="tbSpeak" class="tb-btn tb-speak" aria-label="Listen to instructions">
+      <svg><use href="#i-speak"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- ==================== HOME / COVER ==================== -->
+  <section id="v-home" class="view active" aria-label="Two Worlds, One Night Cover">
+    <div class="home-backdrop" aria-hidden="true">
+      <div class="home-bg-half home-bg-beth"></div>
+      <div class="home-bg-half home-bg-zar"></div>
+      <div class="home-seam-glow"></div>
+      <div class="home-vignette"></div>
     </div>
-  </main>
 
-  <!-- TWO NIGHT SKIES -->
-  <main class="view" id="v-sky">
-    <section class="sky-stage" id="skyStage"></section>
-    <nav class="sky-bar" id="skyBar"></nav>
-  </main>
+    <div class="home-chrome">
+      <a class="home-back" href="../">
+        <svg><use href="#i-home"/></svg>
+        <span>Stewart Homeschool</span>
+      </a>
+      <div class="home-badge">
+        <svg><use href="#i-star8"/></svg>
+        <span>Illustrated Edition</span>
+      </div>
+    </div>
 
-  <!-- SAMUEL'S SIGNS -->
-  <main class="view" id="v-signs">
-    <section class="sg-stage">
-      <div class="sg-col"><h2 class="sg-h beth">Samuel prophesied <small>Helaman 14:2&ndash;6</small></h2><div class="sg-list" id="sgProphecies"></div></div>
-      <div class="sg-mid"><button class="sg-reset" id="sgReset" aria-label="Start again"><svg><use href="#i-reset"/></svg></button></div>
-      <div class="sg-col"><h2 class="sg-h zar">What happened <small>3 Nephi 1</small></h2><div class="sg-list" id="sgFulfilled"></div></div>
-    </section>
-  </main>
+    <div class="home-content">
+      <div class="home-hero">
+        <div class="home-eyebrow">LUKE 2 &nbsp;&middot;&nbsp; HELAMAN 14 &nbsp;&middot;&nbsp; 3 NEPHI 1</div>
+        <div class="home-title-row">
+          <h1 class="home-title">Two Worlds, One Night</h1>
+          <button id="homeSpeak" class="gold-speak-btn" aria-label="Listen to story introduction">
+            <svg><use href="#i-speak"/></svg>
+          </button>
+        </div>
+        <p class="home-sub">On the night Jesus was born in Bethlehem, the sky stayed bright across the sea in Zarahemla.</p>
+      </div>
 
-  <!-- WHO HEARD -->
-  <main class="view" id="v-heard">
-    <section class="hd-stage"><div class="hd-grid" id="hdGrid"></div></section>
-  </main>
+      <nav class="chapter-grid" aria-label="Story Chapters">
+        <button class="chap-plate" data-go="sky">
+          <div class="chap-art chap-art-split">
+            <span class="split-l" style="background-image:url('img/bethlehem-night.webp')"></span>
+            <span class="split-r" style="background-image:url('img/zarahemla-light.webp')"></span>
+            <span class="split-star"><svg><use href="#i-star8"/></svg></span>
+          </div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter I</span>
+            <strong>Two Night Skies</strong>
+            <span class="chap-hint">Slide between Bethlehem &amp; Zarahemla</span>
+          </div>
+        </button>
 
-  <!-- ONE SAVIOR -->
-  <main class="view" id="v-world">
-    <section class="wd-stage" id="wdStage"></section>
-  </main>
+        <button class="chap-plate" data-go="signs">
+          <div class="chap-art" style="background-image:url('img/samuel-wall.webp')"></div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter II</span>
+            <strong>Samuel&rsquo;s Five Signs</strong>
+            <span class="chap-hint">Match each prophecy to what happened</span>
+          </div>
+        </button>
 
-  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
-  <div class="toast" id="toast"></div>
-  <div class="confetti" id="confetti"></div>
+        <button class="chap-plate" data-go="heard">
+          <div class="chap-art" style="background-image:url('img/manger-bethlehem.webp')"></div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter III</span>
+            <strong>Who Heard the Good News?</strong>
+            <span class="chap-hint">Meet five witnesses across two worlds</span>
+          </div>
+        </button>
+
+        <button class="chap-plate" data-go="world">
+          <div class="chap-art" style="background-image:url('img/celestial-globe.webp')"></div>
+          <div class="chap-meta">
+            <span class="chap-num">Chapter IV</span>
+            <strong>One Savior for the Whole World</strong>
+            <span class="chap-hint">Light the stars over both hemispheres</span>
+          </div>
+        </button>
+      </nav>
+
+      <footer class="home-footer">
+        <span class="brand-mark">Stewart Homeschooling Resources</span>
+        <button id="aboutBtn" class="about-link" type="button">About this story</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 1: TWO NIGHT SKIES ==================== -->
+  <section id="v-sky" class="view" aria-label="Two Night Skies">
+    <div id="skyCanvasWrap" class="sky-stage" style="--split:50%">
+      <!-- Base layer: Zarahemla (Night Without Darkness) -->
+      <div class="sky-layer sky-zar">
+        <img class="sky-img" src="img/zarahemla-light.webp" alt="Ancient Zarahemla bathed in miraculous golden light with a bright new star overhead">
+        <div id="zarAtmos" class="sky-atmos"></div>
+      </div>
+
+      <!-- Clipped top layer: Bethlehem (Judean Night Sky) -->
+      <div class="sky-layer sky-beth" id="skyBethLayer">
+        <img class="sky-img" src="img/bethlehem-night.webp" alt="Shepherds on Judean hills looking up at the Star of Bethlehem over the village">
+        <div id="bethAtmos" class="sky-atmos"></div>
+      </div>
+
+      <!-- Interactive Painted Hotspots -->
+      <button id="hotBeth" class="sky-hotspot hot-beth" type="button" aria-label="Hear Bethlehem's story">
+        <span class="hot-pulse"></span>
+        <span class="hot-core"><svg><use href="#i-speak"/></svg></span>
+        <span class="hot-tag">Bethlehem &middot; Judea</span>
+      </button>
+
+      <button id="hotZar" class="sky-hotspot hot-zar" type="button" aria-label="Hear Zarahemla's story">
+        <span class="hot-pulse"></span>
+        <span class="hot-core"><svg><use href="#i-speak"/></svg></span>
+        <span class="hot-tag">Zarahemla &middot; Americas</span>
+      </button>
+
+      <!-- Draggable Golden Star Reveal Handle -->
+      <div id="skyDivider" class="sky-divider" role="slider" tabindex="0" aria-label="Drag to reveal Bethlehem or Zarahemla sky" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50">
+        <div class="divider-line"></div>
+        <div class="divider-handle">
+          <svg class="handle-arrows"><use href="#i-drag"/></svg>
+          <svg class="handle-star"><use href="#i-star8"/></svg>
+        </div>
+      </div>
+
+      <!-- Top Floating Focus Switcher -->
+      <div class="sky-focus-bar" role="group" aria-label="Focus hemisphere">
+        <button class="f-btn" data-focus="beth" type="button">Bethlehem</button>
+        <button class="f-btn on" data-focus="both" type="button">Both Worlds</button>
+        <button class="f-btn" data-focus="zar" type="button">Zarahemla</button>
+      </div>
+    </div>
+
+    <!-- Bottom Illuminated Story & Time-of-Night Dock -->
+    <div class="sky-dock">
+      <div id="skyCard" class="parchment-ribbon"></div>
+      <div class="time-scrubber">
+        <button id="skyPlay" class="play-pill" type="button" aria-label="Play story progression">
+          <svg><use href="#i-play"/></svg>
+          <span>Play</span>
+        </button>
+        <div id="skyMoments" class="moment-track" role="tablist" aria-label="Moments of the night"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 2: SAMUEL'S FIVE SIGNS ==================== -->
+  <section id="v-signs" class="view" aria-label="Samuel's Five Signs">
+    <div class="scene-bg" style="background-image:url('img/samuel-wall.webp')" aria-hidden="true"></div>
+    <div class="scene-veil signs-veil" aria-hidden="true"></div>
+
+    <div class="signs-shell">
+      <div id="signsRibbon" class="parchment-ribbon signs-ribbon"></div>
+
+      <div class="signs-board">
+        <div class="signs-col">
+          <div class="col-banner banner-proph">
+            <span class="banner-ref">Helaman 14</span>
+            <h3>Samuel Prophesied</h3>
+          </div>
+          <div id="signsLeft" class="signs-list"></div>
+        </div>
+
+        <div class="signs-col">
+          <div class="col-banner banner-fulf">
+            <span class="banner-ref">3 Nephi 1</span>
+            <h3>What Happened in Zarahemla</h3>
+          </div>
+          <div id="signsRight" class="signs-list"></div>
+        </div>
+      </div>
+
+      <div class="signs-actions">
+        <button id="signsReset" class="ghost-gold-btn" type="button">
+          <svg><use href="#i-reset"/></svg>
+          <span>Start Over</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 3: WHO HEARD THE GOOD NEWS? ==================== -->
+  <section id="v-heard" class="view" aria-label="Who Heard the Good News?">
+    <div class="scene-bg heard-bg" style="background-image:url('img/celestial-globe.webp')" aria-hidden="true"></div>
+    <div class="scene-veil heard-veil" aria-hidden="true"></div>
+
+    <div class="heard-shell">
+      <div class="heard-intro">
+        <p>Tap a witness from Bethlehem or Zarahemla to read their story, hear Clara narrate, and talk together.</p>
+      </div>
+      <div id="heardGallery" class="heard-gallery"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 4: ONE SAVIOR FOR THE WHOLE WORLD ==================== -->
+  <section id="v-world" class="view" aria-label="One Savior for the Whole World">
+    <div class="world-stage">
+      <div class="world-frame" id="worldFrame">
+        <img class="world-img" src="img/celestial-globe.webp" alt="Illuminated celestial globe uniting Zarahemla and Bethlehem under one radiant golden star">
+        <svg id="worldSvg" class="world-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Interactive stars over Zarahemla and Bethlehem">
+          <defs>
+            <radialGradient id="starHalo">
+              <stop offset="0%" stop-color="#fff9dc" stop-opacity="1"/>
+              <stop offset="35%" stop-color="#ffd56b" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#ffd56b" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldenArc" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.2"/>
+              <stop offset="50%" stop-color="#fff7d1" stop-opacity="0.98"/>
+              <stop offset="100%" stop-color="#ffd97d" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <!-- Animated light rays connecting lit stars to the central star -->
+          <g id="worldRays"></g>
+          <!-- Grand Finale Arc & Radiance -->
+          <g id="worldFinale" opacity="0">
+            <path d="M 430 430 Q 800 85 1170 430" fill="none" stroke="url(#goldenArc)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="800" cy="118" r="150" fill="url(#starHalo)"/>
+          </g>
+          <!-- Hemisphere Gilded Labels -->
+          <g class="globe-label">
+            <rect x="285" y="758" width="330" height="44" rx="22" fill="rgba(14,21,48,0.78)" stroke="rgba(246,204,116,0.65)" stroke-width="1.5"/>
+            <text x="450" y="786" text-anchor="middle" fill="#fbe3a4" font-family="Fraunces,Georgia,serif" font-size="22" font-weight="600">Zarahemla &middot; Americas</text>
+          </g>
+          <g class="globe-label">
+            <rect x="985" y="758" width="330" height="44" rx="22" fill="rgba(14,21,48,0.78)" stroke="rgba(246,204,116,0.65)" stroke-width="1.5"/>
+            <text x="1150" y="786" text-anchor="middle" fill="#fbe3a4" font-family="Fraunces,Georgia,serif" font-size="22" font-weight="600">Bethlehem &middot; Judea</text>
+          </g>
+          <!-- 10 Interactive Stars -->
+          <g id="worldStars"></g>
+        </svg>
+      </div>
+
+      <div class="world-dock">
+        <div id="worldCard" class="parchment-ribbon world-ribbon"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Storybook Modal (Witness details & About) -->
+<div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="modalSheet" class="modal-sheet"></div>
 </div>
+
+<!-- Celebration Stardust Overlay -->
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
 <script src="core.js"></script>
-<script src="art.js"></script>
-<script src="home.js"></script>
-<script src="sky.js"></script>
-<script src="signs.js"></script>
-<script src="heard.js"></script>
-<script src="world.js"></script>
+<script src="scenes.js"></script>
 </body>
 </html>
