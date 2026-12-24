@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>A Real Dutch Windmill · De Westermolen</title>
+<title>A Real Dutch Windmill · De Westermolen — Stewart Homeschooling Resources</title>
 <style>
 :root{--glass:rgba(255,255,255,.66);--ink:#1f2a37;--accent:#c2410c}
 html,body{margin:0;height:100%;overflow:hidden;font-family:"Nunito","Avenir Next","Segoe UI Rounded","Segoe UI",system-ui,sans-serif;background:#a9c6de;color:var(--ink)}
@@ -42,6 +42,11 @@ input[type=range]{width:min(22vw,120px);height:36px;accent-color:#ea580c}
 #err{position:fixed;top:0;left:0;color:#b91c1c;background:#fff;font-size:14px;z-index:10}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../site-home.css">
 </head><body>
 <canvas id="c"></canvas>
 <div id="load">🌷 Loading the real windmill…<small id="lp">0%</small></div>
@@ -225,4 +230,5 @@ function loop(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  ctl.update();R.render(S,cam);updHS();requestAnimationFrame(loop)}
 loop();window.__ready=true;
 </script>
+<script src="../site-home.js" defer></script>
 </body></html>

@@ -1,0 +1,93 @@
+/* Shared ← Home pill for every Stewart Homeschooling Resources app. */
+.shr-home{
+  position:fixed;
+  z-index:2147483000;
+  top:max(10px, env(safe-area-inset-top, 0px));
+  left:max(10px, env(safe-area-inset-left, 0px));
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:48px;
+  min-height:48px;
+  padding:8px 14px 8px 12px;
+  border-radius:999px;
+  background:#fffdf8;
+  color:#23201c;
+  border:2px solid #23201c;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+  text-decoration:none;
+  font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.shr-home:focus-visible{outline:3px solid #b08a3e;outline-offset:2px}
+.shr-home .shr-ico{font-size:18px;line-height:1}
+.shr-home .shr-txt{font-size:15px}
+html.shr-home-on a[href="../"]:not(.shr-home),
+html.shr-home-on a[href="../index.html"]:not(.shr-home),
+html.shr-home-on a[href="/"]:not(.shr-home){display:none !important}
+
+/* Keep the pill from covering each app's own top-left controls. */
+html[data-shr-app="windmill"] #title,
+html[data-shr-app="utah-valley"] #title{
+  top:calc(max(10px, env(safe-area-inset-top, 0px)) + 56px) !important;
+}
+html[data-shr-app="colonial-town"] .top,
+html[data-shr-app="rock-cycle"] .top,
+html[data-shr-app="rock-lab"] .topbar,
+html[data-shr-app="liberty-hall"] .topbar{
+  padding-left:118px !important;
+}
+html[data-shr-app="earth-layers"] .layer{
+  padding-top:72px !important;
+}
+html[data-shr-app="earth-layers"] #gauge{
+  top:calc(12px + 56px) !important;
+}
+html.shr-home-on .topbar{
+  padding-left:max(118px, calc(108px + env(safe-area-inset-left, 0px))) !important;
+}
+html.shr-home-on .home-chrome,
+html.shr-home-on .home-topbar,
+html.shr-home-on header.topbar{
+  padding-left:max(12px, env(safe-area-inset-left, 0px));
+}
+/* Cover screens that hide the in-app topbar still need room at the top-left. */
+html.shr-home-on .home-inner,
+html.shr-home-on #v-home{
+  scroll-padding-top:64px;
+}
+/* Cover screens whose original Home link sat on the left; keep remaining controls clear of the pill. */
+html[data-shr-app="number-bond-shop"] .home-topbar,
+html[data-shr-app="poetry-rhyme-builder"] .home-topbar,
+html[data-shr-app="letter-sound-hunt"] .topbar,
+html[data-shr-app="math-trail"] .topbar,
+html[data-shr-app="rhythm-echo"] .topbar,
+html[data-shr-app="pattern-train"] .topbar,
+html[data-shr-app="studio-coach"] .topbar{
+  padding-left:118px !important;
+}
+html[data-shr-app="venice"] .home-music,
+html[data-shr-app="roman-clock"] .home-tick{
+  top:calc(68px + env(safe-area-inset-top, 0px)) !important;
+  left:14px !important;
+  bottom:auto !important;
+}
+html[data-shr-app="valley-forge"] .credits-link{
+  top:calc(68px + env(safe-area-inset-top, 0px)) !important;
+  left:14px !important;
+  right:auto !important;
+  bottom:auto !important;
+}
+
+@media (max-width:430px){
+  .shr-home{padding:8px 12px 8px 10px}
+  html[data-shr-app="colonial-town"] .top,
+  html[data-shr-app="rock-cycle"] .top,
+  html[data-shr-app="rock-lab"] .topbar,
+  html[data-shr-app="liberty-hall"] .topbar,
+  html.shr-home-on .topbar{
+    padding-left:108px !important;
+  }
+}
