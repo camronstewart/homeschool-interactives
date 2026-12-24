@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1e2a22">
+<title>Doctrinal Mastery Explorer · Stewart Homeschooling Resources</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IMFell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site-home.css">
+</head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 2h6v2H9zM7 5h10l1 3H6z" fill="currentColor"/><path d="M7 8h10v11H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10c1.6 1.8 2 2.8 2 3.6a2 2 0 01-4 0c0-.8.4-1.8 2-3.6z" fill="currentColor"/><path d="M6 19h12v2H6z" fill="currentColor"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a3 3 0 013 3v1H9a2 2 0 00-2 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V7a3 3 0 014-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 10h11v7a3 3 0 01-3 3H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13h5M10 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="currentColor"/></symbol>
+    <symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 5h4v13H4zM10 7h4v11h-4zM16 4h4v14h-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 20h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-cover" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 2L5.5 5 9 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="scene-bg" id="sceneBg" aria-hidden="true"></div>
+<canvas id="lightCanvas" aria-hidden="true"></canvas>
+
+<div id="app">
+  <header class="topbar" id="topbar" hidden>
+    <button class="tb-btn" id="coverBtn" type="button" aria-label="Explorer Cover">
+      <svg><use href="#i-cover"/></svg><span>Cover</span>
+    </button>
+    <div class="tb-title" id="tbTitle">Scripture Lanterns</div>
+    <nav class="tb-nav" aria-label="Activities">
+      <button class="tb-tab" data-nav="explore" type="button">Lanterns</button>
+      <button class="tb-tab" data-nav="builder" type="button">Builder</button>
+      <button class="tb-tab" data-nav="interleave" type="button">Compass</button>
+      <button class="tb-tab" data-nav="progress" type="button">Library</button>
+    </nav>
+    <button class="tb-btn icon-only" id="soundBtn" type="button" aria-label="Toggle sound effects and narration">
+      <svg id="soundIcon"><use href="#i-speak"/></svg>
+    </button>
+  </header>
+
+  <main id="stage" tabindex="-1">
+    <!-- 1. FULL-BLEED ILLUSTRATED COVER -->
+    <section class="view view-home active" id="v-home" aria-label="Doctrinal Mastery Explorer Cover">
+      <div class="home-wrap">
+        <div class="cover-card">
+          <div class="cover-kicker">Stewart Homeschooling Resources · Gospel Study</div>
+          <h1 class="cover-title">Doctrinal Mastery Explorer</h1>
+          <p class="cover-sub">Light sixteen scripture lanterns across all four Standard Works through chunking, retrieval, and interleaved practice.</p>
+          <div class="cover-actions">
+            <button class="pill-btn gold" id="welcomeAudioBtn" type="button">
+              <svg><use href="#i-speak"/></svg><span>Listen to Welcome</span>
+            </button>
+            <div class="mastery-pill" id="homeMasteryPill">
+              <svg><use href="#i-lantern"/></svg><span id="homeMasteryText">0 / 16 Lanterns Lit</span>
+            </div>
+            <button class="pill-btn ghost" id="homeSoundBtn" type="button" aria-label="Toggle audio">
+              <svg id="homeSoundIcon"><use href="#i-speak"/></svg><span id="homeSoundLabel">Sound On</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card" data-open="explore" type="button">
+            <span class="mode-ico amber"><svg><use href="#i-lantern"/></svg></span>
+            <span class="mode-body">
+              <span class="mode-tag">Explore &amp; Chunk</span>
+              <span class="mode-name">Scripture Lanterns</span>
+              <span class="mode-desc">Filter by Standard Work or Doctrinal Topic, see color-coded phrase chunks, and hear Clara read each passage.</span>
+            </span>
+          </button>
+
+          <button class="mode-card" data-open="builder" type="button">
+            <span class="mode-ico sage"><svg><use href="#i-scroll"/></svg></span>
+            <span class="mode-body">
+              <span class="mode-tag">Chunked Retrieval</span>
+              <span class="mode-name">Phrase Builder</span>
+              <span class="mode-desc">Snap phrase tiles onto the illuminated scroll in Easy (3 chunks) or Challenge (5–6 chunks + reference match).</span>
+            </span>
+          </button>
+
+          <button class="mode-card" data-open="interleave" type="button">
+            <span class="mode-ico navy"><svg><use href="#i-compass"/></svg></span>
+            <span class="mode-body">
+              <span class="mode-tag">Interleaved Spaced Practice</span>
+              <span class="mode-name">Doctrine Compass</span>
+              <span class="mode-desc">Mix all four books together with real-life kid stories and key-phrase clues. Surfaces due &amp; missed verses first.</span>
+            </span>
+          </button>
+
+          <button class="mode-card" data-open="progress" type="button">
+            <span class="mode-ico rose"><svg><use href="#i-shelf"/></svg></span>
+            <span class="mode-body">
+              <span class="mode-tag">Track &amp; Smart Review</span>
+              <span class="mode-name">Mastery Library</span>
+              <span class="mode-desc">See every lit lantern across the four Standard Works and eight Doctrinal Topics, plus start a 5-question Smart Practice.</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SCRIPTURE LANTERNS (EXPLORE & CHUNK) -->
+    <section class="view view-explore" id="v-explore" hidden aria-label="Scripture Lanterns">
+      <div class="inner-wrap">
+        <div class="filter-panel">
+          <div class="filter-row">
+            <span class="filter-label">Standard Work</span>
+            <div class="chip-group" id="bookFilters"></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Doctrinal Topic</span>
+            <div class="chip-group" id="topicFilters"></div>
+          </div>
+        </div>
+        <div class="lantern-grid" id="lanternGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. PHRASE BUILDER (CHUNKED RETRIEVAL) -->
+    <section class="view view-builder" id="v-builder" hidden aria-label="Phrase Builder">
+      <div class="inner-wrap narrow">
+        <div class="builder-controls">
+          <div class="seg-group" role="group" aria-label="Difficulty">
+            <button class="seg-btn active" data-diff="easy" type="button">Easy · 3 Chunks (Ages 4–6)</button>
+            <button class="seg-btn" data-diff="hard" type="button">Challenge · 5–6 Chunks + Ref (Age 8+)</button>
+          </div>
+          <div class="builder-select-row">
+            <label for="builderSelect" class="sr-only">Choose scripture</label>
+            <select id="builderSelect" class="parch-select"></select>
+            <button class="pill-btn small" id="builderHearBtn" type="button"><svg><use href="#i-speak"/></svg><span>Hear</span></button>
+            <button class="pill-btn small ghost-dark" id="builderResetBtn" type="button"><svg><use href="#i-reset"/></svg><span>Reset</span></button>
+          </div>
+        </div>
+
+        <div class="scroll-stage" id="scrollStage">
+          <div class="scroll-head">
+            <span class="book-badge" id="bBookBadge">Book</span>
+            <span class="topic-badge" id="bTopicBadge">Topic</span>
+            <span class="ref-heading" id="bRefHeading">Reference</span>
+          </div>
+          <p class="scroll-prompt" id="bPrompt">Tap the parchment tiles below in order to illuminate the key scripture phrase.</p>
+          <div class="assembled-tray" id="bAssembled" aria-live="polite"></div>
+          <div class="tile-bank" id="bTiles"></div>
+          <div class="ref-match-box" id="bRefMatch" hidden>
+            <div class="ref-match-label">Challenge Step: Which scripture reference matches this phrase?</div>
+            <div class="ref-choices" id="bRefChoices"></div>
+          </div>
+          <div class="feedback-banner" id="bFeedback" hidden></div>
+          <div class="scroll-footer">
+            <button class="pill-btn gold" id="bNextBtn" type="button" hidden>Next Scripture Lantern →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DOCTRINE COMPASS (INTERLEAVED SPACED REPETITION) -->
+    <section class="view view-interleave" id="v-interleave" hidden aria-label="Doctrine Compass">
+      <div class="inner-wrap narrow">
+        <div class="compass-header">
+          <div class="compass-meta">
+            <span class="compass-pill" id="cRoundBadge">Smart Interleaved Round · 1 / 5</span>
+            <span class="compass-score" id="cScoreBadge">Score: 0</span>
+          </div>
+          <div class="compass-actions">
+            <button class="pill-btn small" id="cIntroAudioBtn" type="button"><svg><use href="#i-speak"/></svg><span>Intro</span></button>
+            <button class="pill-btn small ghost-dark" id="cNewRoundBtn" type="button"><svg><use href="#i-reset"/></svg><span>New Round</span></button>
+          </div>
+        </div>
+
+        <div class="compass-card" id="compassCard">
+          <div class="compass-kind" id="cQuestionKind">Real-Life Scenario</div>
+          <p class="compass-prompt" id="cPrompt"></p>
+          <div class="compass-hint" id="cHint" hidden></div>
+          <div class="compass-choices" id="cChoices"></div>
+          <div class="feedback-banner" id="cFeedback" hidden></div>
+          <div class="compass-foot">
+            <button class="pill-btn small" id="cHearAnswerBtn" type="button" hidden><svg><use href="#i-speak"/></svg><span>Hear Scripture</span></button>
+            <button class="pill-btn gold" id="cNextBtn" type="button" hidden>Next Question →</button>
+          </div>
+        </div>
+
+        <div class="compass-summary" id="compassSummary" hidden>
+          <div class="summary-star"><svg><use href="#i-sparkle"/></svg></div>
+          <h2 class="summary-title" id="cSumTitle">Round Complete!</h2>
+          <p class="summary-desc" id="cSumDesc"></p>
+          <div class="summary-actions">
+            <button class="pill-btn gold" id="cPlayAgainBtn" type="button">Start Another 5-Question Round</button>
+            <button class="pill-btn ghost-dark" id="cGoLibraryBtn" type="button">View Mastery Library</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MASTERY LIBRARY (PROGRESS & SMART PRACTICE) -->
+    <section class="view view-progress" id="v-progress" hidden aria-label="Mastery Library">
+      <div class="inner-wrap">
+        <div class="library-hero">
+          <div>
+            <div class="lib-kicker">Spaced-Repetition Lantern Shelf</div>
+            <h2 class="lib-title" id="libHeadline">0 of 16 Scripture Lanterns Lit</h2>
+            <p class="lib-sub" id="libSub">Practice in Phrase Builder or Doctrine Compass to light each lantern and keep your memory glowing bright.</p>
+          </div>
+          <div class="lib-cta">
+            <button class="pill-btn gold" id="smartPracticeBtn" type="button">
+              <svg><use href="#i-compass"/></svg><span>Smart Practice (5 Due)</span>
+            </button>
+            <button class="pill-btn small ghost-dark" id="resetProgressBtn" type="button">Reset Progress</button>
+          </div>
+        </div>
+
+        <div class="lib-columns">
+          <div class="lib-panel">
+            <h3 class="panel-heading">Four Standard Works</h3>
+            <div class="book-progress-list" id="bookProgressList"></div>
+          </div>
+          <div class="lib-panel">
+            <h3 class="panel-heading">Eight Doctrinal Topics</h3>
+            <div class="topic-progress-list" id="topicProgressList"></div>
+          </div>
+        </div>
+
+        <div class="lib-panel full">
+          <h3 class="panel-heading">All 16 Scripture Lanterns</h3>
+          <div class="shelf-grid" id="shelfGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../site-home.js" defer></script>
+</body>
+</html>

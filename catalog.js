@@ -92,6 +92,94 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "articles-of-faith",
+      "slug": "articles-of-faith/",
+      "title": "Articles of Faith Studio",
+      "summary": "Memorize all 13 Articles of Faith with chunking, progressive word-fade, and interleaved review.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "anytime",
+      "strand": "Gospel & Scriptures",
+      "addedOrder": 39,
+      "added": "2026-12-24",
+      "icon": "📜",
+      "img": "articles-of-faith/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "articles-of-faith/"
+    },
+    {
+      "id": "doctrinal-mastery",
+      "slug": "doctrinal-mastery/",
+      "title": "Doctrinal Mastery Explorer",
+      "summary": "Learn 16 official Doctrinal Mastery passages across all four standard works with chunked phrases and scenarios.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "anytime",
+      "strand": "Gospel & Scriptures",
+      "addedOrder": 38,
+      "added": "2026-12-24",
+      "icon": "🧭",
+      "img": "doctrinal-mastery/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "doctrinal-mastery/"
+    },
+    {
+      "id": "early-church-history",
+      "slug": "early-church-history/",
+      "title": "Early Church History Trail",
+      "summary": "Follow eight Restoration milestones from the Sacred Grove (1820) to the Salt Lake Valley (1847).",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "anytime",
+      "strand": "Church History",
+      "addedOrder": 37,
+      "added": "2026-12-24",
+      "icon": "🛤️",
+      "img": "early-church-history/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "early-church-history/"
+    },
+    {
+      "id": "plan-of-salvation",
+      "slug": "plan-of-salvation/",
+      "title": "Plan of Salvation & Covenants",
+      "summary": "Explore Heavenly Father’s Plan of Happiness centered on Jesus Christ and walk the five steps of the Covenant Path.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "anytime",
+      "strand": "Gospel & Scriptures",
+      "addedOrder": 36,
+      "added": "2026-12-24",
+      "icon": "✨",
+      "img": "plan-of-salvation/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "plan-of-salvation/"
+    },
+    {
       "id": "poetry-rhyme-builder",
       "slug": "poetry-rhyme-builder/",
       "title": "Poetry & Rhyme Builder",

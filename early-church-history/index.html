@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f2e22">
+<title>Early Church History Trail · Stewart Homeschooling Resources</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IMFell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IMFell-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site-home.css">
+</head>
+<body>
+<canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+<!-- Top navigation bar (shown on inner views; keeps top-left clear for site-home.js) -->
+<header id="topBar" class="top-bar hidden" role="banner">
+  <div class="top-bar-spacer" aria-hidden="true"></div>
+  <nav class="mode-tabs" aria-label="Activity modes">
+    <button type="button" class="mode-tab" data-view="cover">Cover</button>
+    <button type="button" class="mode-tab" data-view="trail">Storybook &amp; Map</button>
+    <button type="button" class="mode-tab" data-view="timeline">Timeline</button>
+    <button type="button" class="mode-tab" data-view="connect">Truth Connector</button>
+    <button type="button" class="mode-tab" data-view="journal">Journal</button>
+  </nav>
+  <div class="top-bar-controls">
+    <span id="topStampBadge" class="stamp-pill" aria-live="polite">0 / 8 Stamps</span>
+    <button type="button" id="soundToggleTop" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">
+      <span class="sound-icon" aria-hidden="true">🔊</span>
+    </button>
+  </div>
+</header>
+
+<main id="appRoot">
+  <!-- ==================== COVER VIEW ==================== -->
+  <section id="view-cover" class="view view-cover active" aria-label="Early Church History Trail Cover">
+    <div class="cover-bg" role="img" aria-label="Watercolor painting of morning sunbeams shining through the Sacred Grove"></div>
+    <div class="cover-vignette" aria-hidden="true"></div>
+
+    <div class="cover-top-actions">
+      <span id="coverStampBadge" class="stamp-pill stamp-pill-cover">0 / 8 Stamps</span>
+      <button type="button" id="btnWelcomeAudio" class="welcome-audio-btn">
+        <span aria-hidden="true">🎧</span> Listen to Welcome
+      </button>
+      <button type="button" id="soundToggleCover" class="icon-btn icon-btn-cover" aria-label="Toggle sound" title="Toggle sound">
+        <span class="sound-icon" aria-hidden="true">🔊</span>
+      </button>
+    </div>
+
+    <div class="cover-center">
+      <div class="cover-crest">
+        <p class="cover-eyebrow">Stewart Homeschooling Resources · 1820–1847</p>
+        <h1 class="cover-title">Early Church History Trail</h1>
+        <p class="cover-subtitle">Journey from the Sacred Grove in New York to the shining mountains of the Salt Lake Valley, and discover how Heavenly Father and Jesus Christ restored His Church.</p>
+      </div>
+
+      <div class="cover-grid" role="navigation" aria-label="Choose an adventure">
+        <button type="button" class="adventure-card" data-go="trail">
+          <span class="adv-badge">1 · Explore</span>
+          <span class="adv-title">Restoration Storybook &amp; Map</span>
+          <span class="adv-desc">Travel all 8 milestones on our painted map with narration, 3 key takeaways, and verified scriptures.</span>
+        </button>
+
+        <button type="button" class="adventure-card" data-go="timeline">
+          <span class="adv-badge">2 · Sequence</span>
+          <span class="adv-title">Timeline Builder</span>
+          <span class="adv-desc">Arrange 4 milestones in chronological order from 1820 to 1847 — with Era Hints or No-Dates Challenge.</span>
+        </button>
+
+        <button type="button" class="adventure-card" data-go="connect">
+          <span class="adv-badge">3 · Connect</span>
+          <span class="adv-title">Interleaved Truth Connector</span>
+          <span class="adv-desc">Match restored gospel truths and historical clues to the right milestone with smart spaced review.</span>
+        </button>
+
+        <button type="button" class="adventure-card" data-go="journal">
+          <span class="adv-badge">4 · Collect</span>
+          <span class="adv-title">Pioneer Keepsake Journal</span>
+          <span class="adv-desc">Inspect your 8 heirloom trail stamps and launch a Smart Review of stops that need practice.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRAIL & STORYBOOK VIEW ==================== -->
+  <section id="view-trail" class="view view-trail" aria-label="Restoration Storybook and Map">
+    <div class="trail-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">1820 to 1847 · East to West</p>
+          <h2 class="section-title">Restoration Storybook &amp; Map</h2>
+        </div>
+        <p class="section-hint">Tap any golden medallion on the map to hear its story and learn 3 key things.</p>
+      </div>
+
+      <div class="map-frame">
+        <img src="img/restoration-map.webp" alt="Hand-painted watercolor map of the Restoration trail from New York to Utah" class="map-img">
+        <svg class="map-trail-svg" viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true">
+          <path id="trailPathShadow" d="M 885 190 Q 860 165 835 208 Q 832 250 822 288 Q 785 328 738 350 Q 735 280 740 212 Q 675 230 618 258 Q 525 268 455 300 Q 305 295 162 248" fill="none" stroke="rgba(34,24,14,0.38)" stroke-width="7" stroke-dasharray="10 9" stroke-linecap="round"/>
+          <path id="trailPathLine" d="M 885 190 Q 860 165 835 208 Q 832 250 822 288 Q 785 328 738 350 Q 735 280 740 212 Q 675 230 618 258 Q 525 268 455 300 Q 305 295 162 248" fill="none" stroke="#f7d87c" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
+        </svg>
+        <div id="mapPins" class="map-pins" role="tablist" aria-label="Restoration milestones on map"></div>
+      </div>
+
+      <div id="stopStrip" class="stop-strip" aria-label="Quick stop selector"></div>
+
+      <article id="storySpread" class="story-spread" aria-live="polite">
+        <div class="story-art-col">
+          <div class="story-art-frame">
+            <img id="storyImg" src="img/sacred-grove.webp" alt="" class="story-img">
+            <span id="storyEraTag" class="story-era-tag">Stop 1 of 8 · Spring 1820</span>
+          </div>
+          <div class="story-audio-bar">
+            <button type="button" id="btnPlayStory" class="primary-btn">
+              <span aria-hidden="true">🔊</span> <span id="playStoryLabel">Listen to Story</span>
+            </button>
+            <div class="story-nav-btns">
+              <button type="button" id="btnPrevStop" class="ghost-btn">← Previous</button>
+              <button type="button" id="btnNextStop" class="ghost-btn">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-text-col">
+          <div class="story-title-row">
+            <div>
+              <p id="storyPlace" class="story-place">Sacred Grove, Palmyra, New York</p>
+              <h3 id="storyTitle" class="story-title">The First Vision</h3>
+            </div>
+            <span id="storyStampStatus" class="status-chip">Visited</span>
+          </div>
+
+          <p id="storyNarrative" class="story-narrative"></p>
+
+          <div class="remember-box">
+            <p class="remember-heading">Remember These 3 Things</p>
+            <div class="remember-grid">
+              <div class="remember-card">
+                <span class="remember-label">Who</span>
+                <p id="remWho" class="remember-val"></p>
+              </div>
+              <div class="remember-card">
+                <span class="remember-label">Where &amp; When</span>
+                <p id="remWhereWhen" class="remember-val"></p>
+              </div>
+              <div class="remember-card">
+                <span class="remember-label">What Was Restored</span>
+                <p id="remRestored" class="remember-val"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="scripture-box">
+            <p class="scripture-ref" id="storyScriptureRef"></p>
+            <p class="scripture-quote" id="storyScriptureQuote"></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== TIMELINE BUILDER VIEW ==================== -->
+  <section id="view-timeline" class="view view-parchment" aria-label="Timeline Builder">
+    <div class="parchment-shell">
+      <div class="parchment-card">
+        <div class="activity-header">
+          <div>
+            <p class="section-eyebrow">Chunked Sequencing · 1820–1847</p>
+            <h2 class="section-title">Timeline Builder</h2>
+          </div>
+          <div class="activity-actions">
+            <button type="button" id="btnTimelineIntro" class="ghost-btn">🎧 Instructions</button>
+            <div class="mode-toggle" role="group" aria-label="Timeline difficulty">
+              <button type="button" id="btnEraHintsOn" class="toggle-opt active">Era Hints</button>
+              <button type="button" id="btnNoDates" class="toggle-opt">No Dates (Age 8+)</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="activity-lead">Place these 4 Restoration milestones in order from <strong>earliest (1st)</strong> to <strong>latest (4th)</strong>. Tap a card to place it, or tap a placed card to move it back.</p>
+
+        <div id="timelineSlots" class="timeline-slots" aria-label="Chronological slots"></div>
+
+        <div class="bank-wrap">
+          <p class="bank-label">Milestone Cards to Place</p>
+          <div id="timelineBank" class="timeline-bank" aria-label="Available milestone cards"></div>
+        </div>
+
+        <div id="timelineFeedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+        <div class="activity-footer">
+          <button type="button" id="btnCheckTimeline" class="primary-btn" disabled>Check Timeline</button>
+          <button type="button" id="btnResetTimeline" class="ghost-btn">Clear Slots</button>
+          <button type="button" id="btnNewTimeline" class="ghost-btn">New 4 Milestones</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRUTH CONNECTOR VIEW ==================== -->
+  <section id="view-connect" class="view view-parchment" aria-label="Interleaved Truth Connector">
+    <div class="parchment-shell">
+      <div class="parchment-card">
+        <div class="activity-header">
+          <div>
+            <p class="section-eyebrow">Interleaving &amp; Spaced Repetition</p>
+            <h2 class="section-title">Interleaved Truth Connector</h2>
+          </div>
+          <div class="activity-actions">
+            <span id="connectProgress" class="stamp-pill">Question 1 of 6</span>
+            <span id="connectScore" class="stamp-pill">Score: 0</span>
+          </div>
+        </div>
+
+        <div id="connectStage" class="connect-stage">
+          <div class="clue-card">
+            <div class="clue-top">
+              <span id="clueKindBadge" class="clue-kind">Restored Truth</span>
+              <button type="button" id="btnReadClue" class="ghost-btn ghost-btn-sm">🔊 Read Clue</button>
+            </div>
+            <p id="clueText" class="clue-text"></p>
+          </div>
+
+          <p class="choices-prompt">Which Restoration milestone does this belong to?</p>
+          <div id="connectChoices" class="connect-choices" role="group" aria-label="Milestone choices"></div>
+
+          <div id="connectFeedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <div class="activity-footer">
+            <button type="button" id="btnHearClueStory" class="ghost-btn hidden">🎧 Hear Milestone Story</button>
+            <button type="button" id="btnNextClue" class="primary-btn hidden">Next Clue →</button>
+          </div>
+        </div>
+
+        <div id="connectSummary" class="connect-summary hidden">
+          <h3 class="summary-title">Trail Round Complete!</h3>
+          <p id="summaryText" class="summary-text"></p>
+          <div class="activity-footer">
+            <button type="button" id="btnPlayConnectAgain" class="primary-btn">Start Smart Review Round</button>
+            <button type="button" id="btnGoJournalFromConnect" class="ghost-btn">Open Keepsake Journal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KEEPSAKE JOURNAL VIEW ==================== -->
+  <section id="view-journal" class="view view-parchment" aria-label="Pioneer Keepsake Journal">
+    <div class="parchment-shell">
+      <div class="parchment-card">
+        <div class="activity-header">
+          <div>
+            <p class="section-eyebrow">8-Stamp Restoration Passport</p>
+            <h2 class="section-title">Pioneer Keepsake Journal</h2>
+          </div>
+          <div class="activity-actions">
+            <button type="button" id="btnSmartReview" class="primary-btn">✨ Smart Review</button>
+          </div>
+        </div>
+
+        <div class="journal-stats">
+          <div class="progress-track-wrap">
+            <div class="progress-labels">
+              <span id="journalStatText">0 of 8 Visited · 0 of 8 Mastered</span>
+              <span id="journalPct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="journalProgressBar">
+              <div id="journalProgressFill" class="progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="activity-lead">Explore every stop on the map to earn your <strong>Bronze Trail Stamp</strong>, and master its story in Timeline Builder or Truth Connector to upgrade it to a <strong>Golden Keepsake Stamp</strong>. Tap any stamp to revisit its story.</p>
+
+        <div id="passportGrid" class="passport-grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="../site-home.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Plan of Salvation &amp; Covenants — Stewart Homeschooling Resources</title>
+  <link rel="stylesheet" href="../site-home.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+  <!-- SVG Icon Sprite -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-speak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.6 6.4L21 9.6l-5 4.4 1.5 6.5L12 17.1 6.5 20.5 8 14 3 9.6l6.4-1.2L12 2z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4" fill="currentColor"/>
+      <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+      <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+      <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+      <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>
+    </symbol>
+    <symbol id="i-temple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v3"/>
+      <path d="M9 9l3-4 3 4"/>
+      <path d="M6 12h12"/>
+      <path d="M7 12v8M12 9v11M17 12v8"/>
+      <path d="M4 20h16"/>
+      <path d="M5 12l2-3h10l2 3"/>
+    </symbol>
+    <symbol id="i-path" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20c4-2 5-5 8-8s4-6 8-8"/>
+      <circle cx="6" cy="18" r="1.5" fill="currentColor"/>
+      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+      <circle cx="18" cy="6" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </symbol>
+    <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/>
+    </symbol>
+  </svg>
+
+  <!-- INNER-VIEW TOPBAR (hidden on Cover) -->
+  <header class="topbar" id="topbar" aria-label="Activity navigation">
+    <button class="tb-pill" id="btnCover" type="button" aria-label="Return to cover">
+      <svg class="ico"><use href="#i-back"/></svg>
+      <span>Cover</span>
+    </button>
+    <div class="tb-title" id="tbTitle">Plan of Salvation &amp; Covenants</div>
+    <nav class="tb-tabs" aria-label="Chapters">
+      <button class="tb-tab" data-go="plan" type="button">Plan</button>
+      <button class="tb-tab" data-go="covenants" type="button">Covenants</button>
+      <button class="tb-tab" data-go="review" type="button">Review</button>
+      <button class="tb-tab" data-go="keepsake" type="button">Keepsake</button>
+    </nav>
+    <button class="tb-icon-btn" id="btnMute" type="button" aria-label="Toggle sound effects" title="Toggle sound">
+      <svg class="ico" id="muteIcon"><use href="#i-speak"/></svg>
+    </button>
+  </header>
+
+  <!-- ==================== VIEW 1: COVER ==================== -->
+  <main class="view on" id="v-home">
+    <div class="scene-bg" style="background-image:url('img/cover-eternity.webp')"></div>
+    <div class="scene-scrim cover-scrim"></div>
+
+    <div class="home-chrome">
+      <div class="brand-badge">
+        <svg class="ico-sm"><use href="#i-sparkle"/></svg>
+        <span>Stewart Homeschooling Resources</span>
+      </div>
+    </div>
+
+    <div class="home-wrap">
+      <section class="home-hero">
+        <p class="home-eyebrow">HEAVENLY FATHER’S GREAT PLAN OF HAPPINESS</p>
+        <div class="home-title-row">
+          <h1 class="home-title">Plan of Salvation &amp; Covenants</h1>
+          <button class="gold-speak-btn" id="btnWelcomeSpeak" type="button" aria-label="Listen to welcome narration" title="Listen">
+            <svg class="ico"><use href="#i-speak"/></svg>
+          </button>
+        </div>
+        <p class="home-sub">Journey through the seven stages of God’s plan—with Jesus Christ shining at the center—and walk the five stepping stones of the Covenant Path.</p>
+        <div class="home-progress-pill" id="homeProgressPill">
+          <svg class="ico-sm"><use href="#i-star"/></svg>
+          <span id="homeProgressText">0 of 12 stars &amp; stones mastered</span>
+        </div>
+      </section>
+
+      <nav class="chapter-grid" aria-label="Choose an activity">
+        <button class="chap-card" data-go="plan" type="button">
+          <div class="chap-art" style="background-image:url('img/plan-panorama.webp')">
+            <span class="chap-badge">Chapter I</span>
+            <span class="chap-icon"><svg class="ico"><use href="#i-sun"/></svg></span>
+          </div>
+          <div class="chap-body">
+            <h2>The Plan of Happiness</h2>
+            <p>Explore all 7 stages with Jesus Christ’s Atonement luminous at the heart.</p>
+            <span class="chap-stat" id="statPlan">0 / 7 explored</span>
+          </div>
+        </button>
+
+        <button class="chap-card" data-go="covenants" type="button">
+          <div class="chap-art" style="background-image:url('img/covenant-path.webp')">
+            <span class="chap-badge">Chapter II</span>
+            <span class="chap-icon"><svg class="ico"><use href="#i-path"/></svg></span>
+          </div>
+          <div class="chap-body">
+            <h2>Walk the Covenant Path</h2>
+            <p>Light and order the 5 sunlit stepping stones leading to the temple.</p>
+            <span class="chap-stat" id="statCovenants">0 / 5 lit</span>
+          </div>
+        </button>
+
+        <button class="chap-card" data-go="review" type="button">
+          <div class="chap-art" style="background-image:url('img/celestial-parchment.webp')">
+            <span class="chap-badge">Chapter III</span>
+            <span class="chap-icon"><svg class="ico"><use href="#i-book"/></svg></span>
+          </div>
+          <div class="chap-body">
+            <h2>Plan &amp; Covenant Review</h2>
+            <p>Spaced-repetition &amp; interleaved questions that strengthen memory.</p>
+            <span class="chap-stat" id="statReview">Smart mix ready</span>
+          </div>
+        </button>
+
+        <button class="chap-card" data-go="keepsake" type="button">
+          <div class="chap-art" style="background-image:url('img/cover-eternity.webp')">
+            <span class="chap-badge">Chapter IV</span>
+            <span class="chap-icon"><svg class="ico"><use href="#i-temple"/></svg></span>
+          </div>
+          <div class="chap-body">
+            <h2>Eternal Family Keepsake</h2>
+            <p>Watch your 7 Plan stars and 5 Covenant stones shine as you master them.</p>
+            <span class="chap-stat" id="statKeepsake">0 / 12 mastered</span>
+          </div>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: PLAN OF HAPPINESS PANORAMA ==================== -->
+  <section class="view" id="v-plan" aria-label="The Plan of Happiness Panorama">
+    <div class="scene-bg" style="background-image:url('img/plan-panorama.webp')"></div>
+    <div class="scene-scrim panorama-scrim"></div>
+
+    <div class="view-inner plan-inner">
+      <div class="section-head light-head">
+        <div>
+          <p class="eyebrow">CHAPTER I &middot; SEVEN STAGES OF ETERNITY</p>
+          <h1 class="view-h1">The Plan of Happiness Panorama</h1>
+        </div>
+        <p class="head-note">Tap any stage along the horizon. Notice how <strong>Jesus Christ’s Atonement &amp; Resurrection</strong> shines at the very center of the entire plan.</p>
+      </div>
+
+      <div class="panorama-stage" aria-label="Seven stages of the Plan of Salvation">
+        <svg class="panorama-arc" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c9d6ff" stop-opacity="0.7"/>
+              <stop offset="35%" stop-color="#f8e3a3" stop-opacity="0.85"/>
+              <stop offset="50%" stop-color="#fff4c4" stop-opacity="1"/>
+              <stop offset="65%" stop-color="#f8e3a3" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#ffe7a8" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <path d="M 55 135 Q 250 105 500 50 Q 750 105 945 75" fill="none" stroke="url(#arcGrad)" stroke-width="4" stroke-dasharray="7 7"/>
+        </svg>
+        <div class="stage-nodes" id="planNodes"></div>
+      </div>
+
+      <article class="parchment-card stage-detail" id="stageDetail" aria-live="polite">
+        <div class="detail-top">
+          <div>
+            <div class="detail-meta">
+              <span class="pill-tag" id="stageNumTag">Stage 4 of 7</span>
+              <span class="pill-center" id="stageCenterTag" hidden>Heart of the Plan</span>
+            </div>
+            <h2 class="detail-title" id="stageTitle">The Atonement &amp; Resurrection of Jesus Christ</h2>
+            <p class="detail-scripture" id="stageScripture">Alma 7:11–13 &middot; 1 Corinthians 15:22</p>
+          </div>
+          <button class="listen-btn" id="btnStageListen" type="button">
+            <svg class="ico"><use href="#i-speak"/></svg>
+            <span>Listen</span>
+          </button>
+        </div>
+
+        <p class="detail-summary" id="stageSummary"></p>
+        <div class="truths-grid" id="stageTruths"></div>
+
+        <div class="detail-footer">
+          <button class="nav-btn" id="btnStagePrev" type="button">
+            <svg class="ico-sm"><use href="#i-back"/></svg>
+            <span>Previous Stage</span>
+          </button>
+          <span class="explored-badge" id="stageExploredBadge"></span>
+          <button class="nav-btn primary" id="btnStageNext" type="button">
+            <span>Next Stage</span>
+            <svg class="ico-sm"><use href="#i-next"/></svg>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: WALK THE COVENANT PATH ==================== -->
+  <section class="view" id="v-covenants" aria-label="Walk the Covenant Path">
+    <div class="scene-bg" style="background-image:url('img/covenant-path.webp')"></div>
+    <div class="scene-scrim covenant-scrim"></div>
+
+    <div class="view-inner cov-inner">
+      <div class="section-head light-head">
+        <div>
+          <p class="eyebrow">CHAPTER II &middot; FIVE STEPPING STONES TOWARD THE TEMPLE</p>
+          <h1 class="view-h1">Walk the Covenant Path</h1>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Covenant Path mode">
+          <button class="mode-btn on" id="covModeExplore" type="button" role="tab" aria-selected="true">Explore Stones</button>
+          <button class="mode-btn" id="covModeOrder" type="button" role="tab" aria-selected="false">Order the Path</button>
+        </div>
+      </div>
+
+      <div class="cov-explore-wrap" id="covExploreWrap">
+        <div class="stones-pathway" id="covStonesList" aria-label="Five Covenant Path stepping stones"></div>
+
+        <article class="parchment-card cov-detail" id="covDetail" aria-live="polite">
+          <div class="detail-top">
+            <div>
+              <span class="pill-tag" id="covStepTag">Step 1 of 5</span>
+              <h2 class="detail-title" id="covTitle">Faith in Jesus Christ</h2>
+              <p class="detail-scripture" id="covScripture">Articles of Faith 1:4 &middot; 2 Nephi 31:19</p>
+            </div>
+            <button class="listen-btn" id="btnCovListen" type="button">
+              <svg class="ico"><use href="#i-speak"/></svg>
+              <span>Listen</span>
+            </button>
+          </div>
+          <p class="detail-summary" id="covSummary"></p>
+          <div class="promise-pair">
+            <div class="promise-box">
+              <h3>Our Step on the Path</h3>
+              <p id="covOurPart"></p>
+            </div>
+            <div class="promise-box gold-box">
+              <h3>Heavenly Father’s Promise</h3>
+              <p id="covGodPromise"></p>
+            </div>
+          </div>
+          <div class="detail-footer">
+            <button class="nav-btn" id="btnCovPrev" type="button">
+              <svg class="ico-sm"><use href="#i-back"/></svg>
+              <span>Previous Stone</span>
+            </button>
+            <span class="explored-badge" id="covLitBadge"></span>
+            <button class="nav-btn primary" id="btnCovNext" type="button">
+              <span>Next Stone</span>
+              <svg class="ico-sm"><use href="#i-next"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="parchment-card cov-order-wrap" id="covOrderWrap" hidden>
+        <div class="order-head">
+          <div>
+            <h2>Light the Stepping Stones in Order</h2>
+            <p>Tap each Covenant Path stone from <strong>Step 1</strong> to <strong>Step 5</strong> to light the pathway up to the temple.</p>
+          </div>
+          <button class="nav-btn" id="btnOrderReset" type="button">Shuffle Again</button>
+        </div>
+
+        <div class="order-slots" id="covOrderSlots" aria-label="Ordered stepping stones"></div>
+        <div class="order-feedback" id="covOrderFeedback" aria-live="polite"></div>
+        <div class="order-bank" id="covOrderBank" aria-label="Available stepping stones"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: INTERLEAVED REVIEW ==================== -->
+  <section class="view" id="v-review" aria-label="Interleaved Plan and Covenant Review">
+    <div class="scene-bg" style="background-image:url('img/celestial-parchment.webp')"></div>
+    <div class="scene-scrim parchment-scrim"></div>
+
+    <div class="view-inner review-inner">
+      <div class="section-head dark-head">
+        <div>
+          <p class="eyebrow">CHAPTER III &middot; SPACED REPETITION &amp; INTERLEAVING</p>
+          <h1 class="view-h1">Plan &amp; Covenant Review</h1>
+        </div>
+        <button class="listen-btn dark-listen" id="btnReviewIntro" type="button">
+          <svg class="ico"><use href="#i-speak"/></svg>
+          <span>Intro</span>
+        </button>
+      </div>
+
+      <article class="parchment-card review-card" id="reviewCard">
+        <div class="review-meta">
+          <span class="pill-tag" id="revCounter">Question 1 of 6</span>
+          <span class="pill-mix" id="revCategory">Plan of Salvation</span>
+          <div class="rev-dots" id="revDots" aria-hidden="true"></div>
+        </div>
+
+        <div id="revBody">
+          <div class="rev-q-row">
+            <h2 class="rev-question" id="revQuestion"></h2>
+            <button class="mini-speak-btn" id="btnReadQuestion" type="button" aria-label="Read question aloud" title="Read question aloud">
+              <svg class="ico-sm"><use href="#i-speak"/></svg>
+            </button>
+          </div>
+          <p class="rev-hint" id="revHint"></p>
+
+          <div class="rev-choices" id="revChoices"></div>
+
+          <div class="rev-seq-wrap" id="revSeqWrap" hidden>
+            <div class="seq-picked" id="revSeqPicked"></div>
+            <div class="seq-bank" id="revSeqBank"></div>
+          </div>
+
+          <div class="rev-feedback" id="revFeedback" hidden aria-live="polite"></div>
+
+          <div class="rev-actions">
+            <button class="nav-btn primary" id="btnRevNext" type="button" hidden>
+              <span>Next Question</span>
+              <svg class="ico-sm"><use href="#i-next"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="rev-complete" id="revComplete" hidden>
+          <div class="complete-emblem"><svg class="ico-lg"><use href="#i-sun"/></svg></div>
+          <h2>Round Complete!</h2>
+          <p class="complete-score" id="revScoreText"></p>
+          <p class="complete-note" id="revNoteText"></p>
+          <div class="complete-btns">
+            <button class="nav-btn primary" id="btnRevAgain" type="button">Start Another Smart Round</button>
+            <button class="nav-btn" data-go="keepsake" type="button">View Eternal Keepsake</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: ETERNAL FAMILY KEEPSAKE ==================== -->
+  <section class="view" id="v-keepsake" aria-label="Eternal Family Keepsake">
+    <div class="scene-bg" style="background-image:url('img/celestial-parchment.webp')"></div>
+    <div class="scene-scrim parchment-scrim"></div>
+
+    <div class="view-inner keepsake-inner">
+      <div class="section-head dark-head">
+        <div>
+          <p class="eyebrow">CHAPTER IV &middot; YOUR LEARNING MAP</p>
+          <h1 class="view-h1">Eternal Family Keepsake</h1>
+        </div>
+        <button class="nav-btn primary" id="btnSmartNext" type="button">
+          <svg class="ico-sm"><use href="#i-sparkle"/></svg>
+          <span>Smart Next Review</span>
+        </button>
+      </div>
+
+      <article class="parchment-card keepsake-frame">
+        <div class="keepsake-banner">
+          <div class="ks-emblem"><svg class="ico-lg"><use href="#i-temple"/></svg></div>
+          <div>
+            <h2>Mastery Across Eternity &amp; Covenants</h2>
+            <p id="ksSummaryText">Explore each stage and answer review questions to light all 7 Plan stars and 5 Covenant stones.</p>
+          </div>
+        </div>
+
+        <div class="ks-section">
+          <h3 class="ks-heading">Seven Stars of the Plan of Happiness</h3>
+          <div class="ks-stars-grid" id="ksPlanGrid"></div>
+        </div>
+
+        <div class="ks-section">
+          <h3 class="ks-heading">Five Stepping Stones of the Covenant Path</h3>
+          <div class="ks-stones-grid" id="ksCovGrid"></div>
+        </div>
+
+        <div class="ks-legend">
+          <span><i class="dot dot-dim"></i> Not started</span>
+          <span><i class="dot dot-warm"></i> Explored</span>
+          <span><i class="dot dot-gold"></i> Mastered</span>
+        </div>
+
+        <div class="ks-reset-row">
+          <button class="text-btn" id="btnResetAsk" type="button">Reset progress</button>
+          <div class="reset-confirm" id="resetConfirm" hidden>
+            <span>Clear saved stars and stones?</span>
+            <button class="nav-btn danger" id="btnResetYes" type="button">Yes, Reset</button>
+            <button class="nav-btn" id="btnResetNo" type="button">Cancel</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="../site-home.js" defer></script>
+</body>
+</html>

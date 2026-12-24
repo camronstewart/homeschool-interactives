@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#2b1e12">
+  <title>Articles of Faith Studio · Stewart Homeschooling Resources</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IMFell.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site-home.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="view-cover">
+  <canvas id="motesCanvas" class="motes-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation Bar (shown on inner views, leaves top-left clear for ../site-home.js Home pill) -->
+  <header id="topBar" class="top-bar" hidden>
+    <div class="top-bar-inner">
+      <nav class="mode-nav" aria-label="Studio activities">
+        <button type="button" class="nav-pill" data-nav="cover" title="Back to Studio Cover">Cover</button>
+        <button type="button" class="nav-pill" data-nav="learn">Listen &amp; Chunk</button>
+        <button type="button" class="nav-pill" data-nav="recall">Fade &amp; Recall</button>
+        <button type="button" class="nav-pill" data-nav="mix">Mix &amp; Match</button>
+        <button type="button" class="nav-pill" data-nav="scroll">Mastery Scroll</button>
+      </nav>
+      <button type="button" id="sfxToggle" class="icon-btn" aria-label="Toggle sound effects" title="Toggle sound effects">
+        <span class="sfx-icon" aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="appRoot" class="app-root">
+    <!-- 1. FULL-BLEED ILLUSTRATED COVER -->
+    <section id="view-cover" class="view view-cover-section active" aria-label="Articles of Faith Studio Cover">
+      <div class="cover-backdrop" aria-hidden="true"></div>
+      <div class="cover-vignette" aria-hidden="true"></div>
+      <div class="cover-shell">
+        <div class="cover-hero">
+          <p class="eyebrow">Stewart Homeschooling Resources</p>
+          <h1 class="cover-title">Articles of Faith Studio</h1>
+          <p class="cover-sub">Listen, chunk, recall, and treasure all thirteen Articles of Faith of The Church of Jesus Christ of Latter-day Saints.</p>
+          <div class="cover-actions">
+            <button type="button" id="btnWelcomeAudio" class="btn btn-gold">
+              <span class="btn-icon" aria-hidden="true">▶</span>
+              <span class="btn-label">Listen to Welcome</span>
+            </button>
+            <button type="button" id="btnCoverSmart" class="btn btn-parchment">
+              <span class="btn-icon" aria-hidden="true">✦</span>
+              <span class="btn-label" id="coverSmartLabel">Start Article 1</span>
+            </button>
+          </div>
+          <div class="cover-progress-pill" id="coverProgressPill" aria-live="polite">
+            <span class="lantern-dot" aria-hidden="true"></span>
+            <span id="coverProgressText">0 of 13 Articles Mastered · Ready to begin</span>
+          </div>
+        </div>
+
+        <div class="mode-grid" role="list">
+          <button type="button" class="mode-card" data-open="learn" role="listitem">
+            <span class="mode-badge">1</span>
+            <span class="mode-title">Listen &amp; Chunk Studio</span>
+            <span class="mode-desc">Hear each Article read aloud, tap color-coded phrases to echo, and explore what it teaches.</span>
+          </button>
+          <button type="button" class="mode-card" data-open="recall" role="listitem">
+            <span class="mode-badge">2</span>
+            <span class="mode-title">Fade &amp; Recall Ladder</span>
+            <span class="mode-desc">Climb 4 gentle memory steps: Full Text, Gentle Fade, First-Letter Clues, and Full Recall.</span>
+          </button>
+          <button type="button" class="mode-card" data-open="mix" role="listitem">
+            <span class="mode-badge">3</span>
+            <span class="mode-title">Interleaved Mix &amp; Match</span>
+            <span class="mode-desc">Mix phrases and gospel questions across Articles with smart spaced repetition.</span>
+          </button>
+          <button type="button" class="mode-card" data-open="scroll" role="listitem">
+            <span class="mode-badge">4</span>
+            <span class="mode-title">Mastery Scroll</span>
+            <span class="mode-desc">Light all 13 golden medallions, track your review streak, and launch Smart Next Review.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LISTEN & CHUNK STUDIO -->
+    <section id="view-learn" class="view view-stage" aria-label="Listen and Chunk Studio" hidden>
+      <div class="stage-bg bg-parchment" aria-hidden="true"></div>
+      <div class="stage-shell">
+        <div class="ribbon-wrap">
+          <div id="learnRibbon" class="article-ribbon" role="tablist" aria-label="Choose an Article of Faith"></div>
+        </div>
+
+        <article class="parchment-card">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker" id="learnKicker">Article of Faith 1 of 13</p>
+              <h2 class="card-title" id="learnTitle">The Godhead</h2>
+            </div>
+            <span class="status-pill" id="learnStatus">New</span>
+          </div>
+
+          <div class="audio-bar">
+            <button type="button" id="btnLearnPlay" class="btn btn-gold">
+              <span class="btn-icon" id="learnPlayIcon" aria-hidden="true">▶</span>
+              <span class="btn-label" id="learnPlayLabel">Listen Aloud</span>
+            </button>
+            <p class="audio-hint">Tap any colored phrase below to hear &amp; echo that chunk.</p>
+          </div>
+
+          <div id="learnChunks" class="chunks-stage" aria-live="polite"></div>
+
+          <div class="meaning-box">
+            <button type="button" id="btnToggleMeaning" class="meaning-toggle" aria-expanded="false" aria-controls="learnMeaningBody">
+              <span>What This Teaches Us</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div id="learnMeaningBody" class="meaning-body" hidden>
+              <p id="learnKidText" class="kid-text"></p>
+              <p class="scripture-line">
+                <span class="scripture-label">Companion Scripture:</span>
+                <span id="learnScripture" class="scripture-ref"></span>
+              </p>
+            </div>
+          </div>
+
+          <div class="card-foot">
+            <div class="foot-nav">
+              <button type="button" id="btnLearnPrev" class="btn btn-soft">← Prev</button>
+              <button type="button" id="btnLearnNext" class="btn btn-soft">Next →</button>
+            </div>
+            <button type="button" id="btnGoRecall" class="btn btn-primary">Practice Fade &amp; Recall →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. FADE & RECALL LADDER -->
+    <section id="view-recall" class="view view-stage" aria-label="Fade and Recall Ladder" hidden>
+      <div class="stage-bg bg-garden" aria-hidden="true"></div>
+      <div class="stage-shell">
+        <div class="ribbon-wrap">
+          <div id="recallRibbon" class="article-ribbon" role="tablist" aria-label="Choose an Article to memorize"></div>
+        </div>
+
+        <article class="parchment-card recall-card">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker" id="recallKicker">Article of Faith 1 · Fade &amp; Recall Ladder</p>
+              <h2 class="card-title" id="recallTitle">The Godhead</h2>
+            </div>
+            <button type="button" id="btnRecallListen" class="btn btn-gold btn-sm">
+              <span aria-hidden="true">▶</span> Listen
+            </button>
+          </div>
+
+          <div class="ladder-steps" role="tablist" aria-label="Memorization levels">
+            <button type="button" class="step-btn" data-level="1" role="tab">
+              <span class="step-num">1</span>
+              <span class="step-name">Full Text</span>
+            </button>
+            <button type="button" class="step-btn" data-level="2" role="tab">
+              <span class="step-num">2</span>
+              <span class="step-name">Gentle Fade</span>
+            </button>
+            <button type="button" class="step-btn" data-level="3" role="tab">
+              <span class="step-num">3</span>
+              <span class="step-name">First Letters</span>
+            </button>
+            <button type="button" class="step-btn" data-level="4" role="tab">
+              <span class="step-num">4</span>
+              <span class="step-name">Full Recall</span>
+            </button>
+          </div>
+
+          <p id="recallPrompt" class="recall-prompt"></p>
+          <div id="recallStage" class="recall-stage"></div>
+          <div id="recallWordBank" class="word-bank" hidden></div>
+
+          <div id="recallSelfRate" class="self-rate" hidden>
+            <p class="self-rate-q">How did your recitation feel?</p>
+            <div class="self-rate-btns">
+              <button type="button" id="btnRateLearning" class="btn btn-soft">Still Learning — Review Soon</button>
+              <button type="button" id="btnRateGotIt" class="btn btn-gold">✦ Got It! Advance Mastery</button>
+            </div>
+          </div>
+
+          <div class="card-foot">
+            <button type="button" id="btnRecallReset" class="btn btn-soft">Reset Step</button>
+            <div class="foot-nav">
+              <button type="button" id="btnRecallReveal" class="btn btn-soft" hidden>Reveal All</button>
+              <button type="button" id="btnRecallNextStep" class="btn btn-primary">Next Step →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. INTERLEAVED MIX & MATCH -->
+    <section id="view-mix" class="view view-stage" aria-label="Interleaved Mix and Match" hidden>
+      <div class="stage-bg bg-garden" aria-hidden="true"></div>
+      <div class="stage-shell">
+        <article class="parchment-card mix-card">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker">Spaced Repetition &amp; Interleaving</p>
+              <h2 class="card-title">Interleaved Mix &amp; Match</h2>
+            </div>
+            <div class="mix-head-actions">
+              <button type="button" id="btnMixIntroAudio" class="btn btn-soft btn-sm">▶ Directions</button>
+              <span class="score-pill" id="mixProgressPill">Question 1 of 6</span>
+            </div>
+          </div>
+
+          <div id="mixPlayArea">
+            <div class="mix-prompt-card">
+              <span class="mix-type-tag" id="mixTypeTag">Phrase Match</span>
+              <p class="mix-question" id="mixQuestion"></p>
+              <button type="button" id="btnMixHintAudio" class="btn btn-soft btn-sm" hidden>▶ Hear Phrase Clue</button>
+            </div>
+
+            <div id="mixOptions" class="mix-options" role="group" aria-label="Article of Faith choices"></div>
+
+            <div id="mixFeedback" class="mix-feedback" aria-live="polite" hidden>
+              <p id="mixFeedbackText"></p>
+              <button type="button" id="btnMixNext" class="btn btn-primary">Next Question →</button>
+            </div>
+          </div>
+
+          <div id="mixSummary" class="mix-summary" hidden>
+            <div class="summary-emblem" aria-hidden="true">✦</div>
+            <h3 class="summary-title" id="mixSummaryTitle">Round Complete!</h3>
+            <p class="summary-body" id="mixSummaryBody"></p>
+            <div class="summary-actions">
+              <button type="button" id="btnMixAgain" class="btn btn-gold">Play Another Interleaved Round</button>
+              <button type="button" id="btnMixToScroll" class="btn btn-soft">View Mastery Scroll</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. MASTERY SCROLL -->
+    <section id="view-scroll" class="view view-stage" aria-label="Mastery Scroll" hidden>
+      <div class="stage-bg bg-keepsake" aria-hidden="true"></div>
+      <div class="stage-shell scroll-shell">
+        <article class="parchment-card scroll-card">
+          <div class="scroll-header">
+            <div>
+              <p class="card-kicker">Stewart Homeschooling Resources · Keepsake Board</p>
+              <h2 class="card-title">The 13 Articles Mastery Scroll</h2>
+            </div>
+            <button type="button" id="btnSmartReview" class="btn btn-gold">
+              <span aria-hidden="true">✦</span>
+              <span id="smartReviewLabel">Smart Next Review</span>
+            </button>
+          </div>
+
+          <div class="scroll-stats">
+            <div class="stat-chip">
+              <span class="stat-val" id="statMastered">0 / 13</span>
+              <span class="stat-lbl">Mastered</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val" id="statGrowing">0</span>
+              <span class="stat-lbl">Learning &amp; Growing</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val" id="statDue">13</span>
+              <span class="stat-lbl">Ready to Review</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val" id="statStreak">0</span>
+              <span class="stat-lbl">Review Streak</span>
+            </div>
+          </div>
+
+          <div class="legend-row" aria-label="Mastery legend">
+            <span class="legend-item"><i class="dot dot-new"></i>New</span>
+            <span class="legend-item"><i class="dot dot-learning"></i>Learning</span>
+            <span class="legend-item"><i class="dot dot-growing"></i>Growing</span>
+            <span class="legend-item"><i class="dot dot-mastered"></i>Mastered</span>
+          </div>
+
+          <div id="medallionGrid" class="medallion-grid" role="list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../site-home.js" defer></script>
+</body>
+</html>
