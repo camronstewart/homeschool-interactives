@@ -92,6 +92,28 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "living-prophets",
+      "slug": "living-prophets/",
+      "title": "Living Prophets & Apostles",
+      "summary": "Match faces, names, real General Conference voices, and verified life events for all 15 living leaders.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "gospel",
+      "strand": "Gospel & Scriptures",
+      "addedOrder": 41,
+      "added": "2026-12-24",
+      "icon": "🎙️",
+      "img": "living-prophets/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "living-prophets/"
+    },
+    {
       "id": "gospel-symbols",
       "slug": "gospel-symbols/",
       "title": "LDS Symbols",

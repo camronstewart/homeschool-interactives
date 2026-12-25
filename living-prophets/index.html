@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living Prophets &amp; Apostles — Stewart Homeschooling Resources</title>
+  <link rel="stylesheet" href="../site-home.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="hero-kicker">Stewart Homeschooling Resources · Gospel Study</div>
+      <h1 class="hero-title">Living Prophets &amp; Apostles</h1>
+      <p class="hero-sub">Learn to recognize the faces, names, real General Conference voices, and inspiring life stories of all 15 living special witnesses of Jesus Christ.</p>
+
+      <div class="hero-controls">
+        <div class="stat-pill">Mastered: <strong id="stat-mastered">0 / 15</strong></div>
+        <div class="stat-pill">Due for Review: <strong id="stat-due">15</strong></div>
+        <button type="button" class="sfx-btn" id="sfx-toggle">&#128276; Sound Effects: On</button>
+      </div>
+
+      <nav class="mode-nav" role="tablist" aria-label="Study Modes">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="deck">&#127183; Study Flash Cards</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="voice">&#127908; Who Is Speaking?</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="quiz">&#10024; Interleaved Mix</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="board">&#127963; Quorum Wall &amp; Print</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- 1. STUDY FLASH CARDS -->
+    <section id="view-deck" class="view-panel active" aria-label="Study Flash Cards">
+      <div class="filter-bar">
+        <button type="button" class="filter-chip active" data-filter="all">All Leaders (15)</button>
+        <button type="button" class="filter-chip" data-filter="fp">First Presidency (3)</button>
+        <button type="button" class="filter-chip" data-filter="q12">Quorum of the Twelve (12)</button>
+        <button type="button" class="filter-chip" data-filter="due">Due for Review (<span id="filter-due-count">15</span>)</button>
+      </div>
+
+      <div class="deck-wrap">
+        <div class="deck-meta">
+          <span id="deck-counter">Card 1 of 15</span>
+          <span id="deck-box-label">New / Needs Review</span>
+        </div>
+
+        <div class="card-scene">
+          <div class="flashcard" id="study-flashcard">
+            <!-- FRONT -->
+            <div class="card-face card-front">
+              <div class="front-top-row">
+                <div id="front-quorum"></div>
+                <div class="mastery-stars" id="front-stars"></div>
+              </div>
+
+              <div class="portrait-frame" id="front-portrait-frame" title="Tap to flip card">
+                <img id="front-portrait" src="img/oaks.webp" alt="Portrait of President Dallin H. Oaks">
+              </div>
+
+              <p class="front-prompt">Can you name him and remember his voice and life story?</p>
+
+              <div class="front-actions">
+                <button type="button" class="btn-voice" id="btn-voice-front">
+                  <span class="wave-bars"><span></span><span></span><span></span><span></span></span>
+                  Hear His Voice
+                </button>
+                <button type="button" class="btn-primary" id="btn-flip-front">Flip Card &rarr;</button>
+              </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face card-back">
+              <div class="back-header">
+                <img class="back-thumb" id="back-thumb" src="img/oaks.webp" alt="">
+                <div>
+                  <h2 class="back-name" id="back-name">President Dallin H. Oaks</h2>
+                  <p class="back-title" id="back-title">President of the Church</p>
+                </div>
+              </div>
+
+              <div class="quote-box">
+                <p class="quote-text" id="back-quote"></p>
+                <div class="quote-source">
+                  <span id="back-talk"></span>
+                  <button type="button" class="btn-voice" id="btn-voice-back" style="padding:6px 14px;font-size:0.82rem;">
+                    <span class="wave-bars"><span></span><span></span><span></span><span></span></span>
+                    Replay Voice
+                  </button>
+                </div>
+              </div>
+
+              <div class="facts-grid" id="back-facts"></div>
+
+              <div class="back-footer">
+                <a class="bio-link" id="back-bio-link" href="https://www.churchofjesuschrist.org/learn/dallin-h-oaks?lang=eng" target="_blank" rel="noopener noreferrer">Official Church Biography &nearr;</a>
+                <div class="rate-row">
+                  <button type="button" class="btn-secondary" id="btn-flip-back">Show Face</button>
+                  <button type="button" class="btn-again" id="btn-rate-again">Practice Again</button>
+                  <button type="button" class="btn-good" id="btn-rate-good">I Know Him!</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-nav-row">
+          <button type="button" class="btn-secondary" id="btn-prev">&larr; Previous</button>
+          <span style="font-size:0.82rem;color:var(--ink-muted);font-weight:700;">Tip: Press Space to flip · V for voice</span>
+          <button type="button" class="btn-secondary" id="btn-next">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WHO IS SPEAKING? -->
+    <section id="view-voice" class="view-panel" aria-label="Who Is Speaking Voice Quiz">
+      <div class="quiz-panel">
+        <div class="quiz-header">
+          <span class="quiz-badge">&#127908; Voice &rarr; Face &amp; Name</span>
+          <strong id="voice-score" style="color:var(--slate);font-size:0.9rem;">Score: 0 / 0 · Streak: 0</strong>
+        </div>
+
+        <div class="quiz-prompt-box">
+          <h2 class="quiz-question">Listen carefully — which prophet or apostle is speaking?</h2>
+          <div class="front-actions">
+            <button type="button" class="btn-voice" id="voice-play-btn">
+              <span class="wave-bars"><span></span><span></span><span></span><span></span></span>
+              Play General Conference Voice
+            </button>
+            <button type="button" class="btn-secondary" id="voice-skip-btn">New Voice</button>
+          </div>
+        </div>
+
+        <div class="choices-grid portraits-4" id="voice-choices"></div>
+        <div class="feedback-banner" id="voice-feedback"></div>
+      </div>
+    </section>
+
+    <!-- 3. INTERLEAVED MIX CHALLENGE -->
+    <section id="view-quiz" class="view-panel" aria-label="Interleaved Mix Challenge">
+      <div class="quiz-panel">
+        <div class="quiz-header">
+          <span class="quiz-badge" id="mix-type-badge">&#10024; Interleaved Mix</span>
+          <strong id="mix-progress" style="color:var(--slate);font-size:0.9rem;">Question 1 of 10 · Score: 0</strong>
+        </div>
+        <div id="mix-body"></div>
+      </div>
+    </section>
+
+    <!-- 4. QUORUM MASTERY WALL & PRINT -->
+    <section id="view-board" class="view-panel" aria-label="Quorum Mastery Wall">
+      <div class="board-actions">
+        <div>
+          <strong style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--slate-deep);">All 15 Living Prophets &amp; Apostles</strong>
+          <div style="font-size:0.84rem;color:var(--ink-muted);">Tap any portrait to study his card, or tap &#128266; to hear his voice.</div>
+        </div>
+        <div class="front-actions">
+          <button type="button" class="btn-primary" id="btn-smart-review">&#10024; Smart Interleaved Review</button>
+          <button type="button" class="btn-secondary" id="btn-print-deck">&#128424; Print Flash Cards</button>
+        </div>
+      </div>
+
+      <h2 class="board-section-title">
+        <span>Highest Governing Body of the Church</span>
+        The First Presidency
+      </h2>
+      <div class="fp-grid" id="board-fp"></div>
+
+      <h2 class="board-section-title">
+        <span>Exact Seniority Order</span>
+        The Quorum of the Twelve Apostles
+      </h2>
+      <div class="q12-grid" id="board-q12"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Stewart Homeschooling Resources · Portraits, biographies, and General Conference voice clips verified from
+    <a href="https://www.churchofjesuschrist.org/learn/global-leadership-of-the-church?lang=eng" target="_blank" rel="noopener noreferrer">churchofjesuschrist.org</a>
+    (December 2026).
+  </footer>
+
+  <section class="print-deck" id="print-deck" aria-hidden="true"></section>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../site-home.js" defer></script>
+</body>
+</html>
