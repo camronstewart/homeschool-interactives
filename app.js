@@ -169,6 +169,21 @@
     );
   }
 
+  function renderArtMusicFeature(amd) {
+    if (!amd) return "";
+    return (
+      '<section class="block amd-home" id="art-music-home" aria-labelledby="amd-home-title">' +
+        '<div class="feature amd-feature">' +
+          '<a class="amd-pic" href="' + amd.href + '" tabindex="-1" aria-hidden="true"><img src="' + amd.img + '" alt="" decoding="async" width="1280" height="800"></a>' +
+          '<div class="copy"><h2 id="amd-home-title">Art &amp; Music Detective</h2>' +
+          '<p class="amd-flavor">spot the fingerprints of great art &amp; music</p>' +
+          "<p>" + esc(amd.summary) + "</p>" +
+          '<a class="cta" href="' + amd.href + '">Open Art &amp; Music Detective</a>' +
+          "</div></div>" +
+      "</section>"
+    );
+  }
+
   function renderHome() {
     const monthItems = itemsForMonth(NOW.month);
     const recent = [...APPS].sort(byNewest).slice(0, 6);
@@ -176,11 +191,13 @@
     const gameList = games().filter((g) => gameAge === "all" || (g.ages || []).includes(gameAge));
     const studio = APPS.find((a) => a.id === "studio-coach");
     const poetry = APPS.find((a) => a.id === "poetry-corner");
+    const artMusic = APPS.find((a) => a.id === "art-music-detective");
     const utah = APPS.find((a) => a.id === "utah-valley");
 
     return (
       renderChristmasHighlight() +
       renderPoetryFeature(poetry) +
+      renderArtMusicFeature(artMusic) +
       '<section class="block" id="this-month-home">' +
         '<div class="rowhead"><div><p class="kicker">📅 This Month</p><h2>' + esc(label(NOW.month)) + "</h2>" +
         '<p class="themes">' + esc(NOW.themes) + "</p></div>" +

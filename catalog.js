@@ -92,6 +92,27 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "art-music-detective",
+      "slug": "art-music-detective/",
+      "title": "Art & Music Detective",
+      "summary": "Spot the visual and sound fingerprints of twelve months of great artists and composers — with age-tiered detective games, audio motifs, and printable match cards.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "strand": "Art & Music Appreciation",
+      "addedOrder": 44,
+      "added": "2026-12-25",
+      "icon": "🎨",
+      "img": "art-music-detective/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "art-music-detective/"
+    },
+    {
       "id": "poetry-corner",
       "slug": "poetry-corner/",
       "title": "Poetry Corner",
