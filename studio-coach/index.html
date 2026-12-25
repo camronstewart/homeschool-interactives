@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#faf6ee">
 <title>Studio Coach — Stewart Homeschooling Resources</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -28,14 +28,19 @@
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 7h8M8 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 017.4-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 016.5 6h2l1.5-2h4l1.5 2h2A2.5 2.5 0 0120 8.5v9A2.5 2.5 0 0117.5 20h-11A2.5 2.5 0 014 17.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </defs></svg>
 
 <div id="app">
   <header class="topbar">
-    <a class="tb-btn" href="../" aria-label="All apps"><svg><use href="#i-home"/></svg></a>
+    <a class="tb-btn" href="../" aria-label="Home — Stewart Homeschooling Resources"><svg><use href="#i-home"/></svg></a>
     <div class="brand">
       <h1>Studio Coach</h1>
-      <p class="tag">Learn to see, then draw it in your sketchbook</p>
+      <p class="tag">Stewart Homeschooling Resources</p>
     </div>
     <button class="subj-pick" id="subjPickBtn" aria-haspopup="dialog" aria-label="Choose drawing subject">
       <img id="subjPickImg" src="assets/owl.jpg" alt="">
@@ -58,6 +63,19 @@
 
   <main class="studio">
     <section class="stagewrap">
+      <div class="stagebar">
+        <div class="view-seg" id="viewSeg" role="group" aria-label="Canvas mode">
+          <button type="button" data-mode="photo" class="on">Photo</button>
+          <button type="button" data-mode="ghost">Ghost</button>
+          <button type="button" data-mode="drawing">My Drawing</button>
+        </div>
+        <input type="range" id="opSlider" min="0" max="100" value="100" aria-label="Photo fade">
+        <button type="button" class="sb-btn" id="traceDotsBtn" hidden aria-pressed="true">Tracing Dots</button>
+        <button type="button" class="sb-btn" id="replayBtn" aria-label="Replay drawing from blank to finished">
+          <svg><use href="#i-play"/></svg><span>Replay</span>
+        </button>
+      </div>
+
       <div class="stage" id="stage">
         <div class="paper" id="paper">
           <img id="photo" alt="" draggable="false">
@@ -74,36 +92,79 @@
     </section>
 
     <aside class="panel">
-      <div class="steps" id="steps" role="tablist" aria-label="Drawing steps"></div>
+      <div class="steps-head">
+        <div class="steps" id="steps" role="tablist" aria-label="Drawing steps"></div>
+      </div>
       <div class="scrubrow">
         <button class="nav" id="prev" aria-label="Previous step"><svg><use href="#i-left"/></svg></button>
         <input type="range" id="scrub" min="0" max="5" step="1" value="0" aria-label="Scrub through the drawing steps">
         <button class="nav" id="next" aria-label="Next step"><svg><use href="#i-right"/></svg></button>
+        <button type="button" class="unlock-btn" id="unlockBtn" title="Parent override: unlock all steps">
+          <svg><use href="#i-lock"/></svg><span>Parent</span>
+        </button>
       </div>
 
       <div class="cue" id="cue">
         <div class="cue-head">
           <span class="cue-step" id="cueStep"></span>
           <span class="cue-title" id="cueTitle"></span>
+          <button class="cue-speak" id="speakBtn" aria-label="Read aloud"><svg><use href="#i-speak"/></svg><span>Read</span></button>
         </div>
-        <div class="cue-tech" id="cueTech"></div>
+        <div class="cue-tech-row">
+          <div class="cue-tech" id="cueTech"></div>
+          <button type="button" class="demo-chip" id="showDemoBtn">Show me how</button>
+        </div>
+        <div class="inline-demo" id="inlineDemo" hidden></div>
+        <div id="tiltWrap"></div>
         <p id="cueText"></p>
-        <button class="btn speak" id="speakBtn"><svg><use href="#i-speak"/></svg><span>Read aloud</span></button>
+        <div class="gloss-row" id="glossaryWrap" hidden></div>
       </div>
 
-      <div class="photoctl">
-        <div class="pc-label">Photo</div>
-        <div class="seg" id="photoSeg">
-          <button data-op="1">Full</button>
-          <button data-op="0.35">Ghosted</button>
-          <button data-op="0">Paper only</button>
+      <div class="check-card" id="checkCard">
+        <div class="cc-head">
+          <b>Before you move on</b>
+          <span class="cc-prog" id="checkProg">0/2</span>
         </div>
-        <input type="range" id="opSlider" min="0" max="100" value="100" aria-label="Photo fade">
+        <div class="cc-list" id="checkList"></div>
+        <button type="button" class="btn primary cc-next" id="checkNextBtn" hidden>Ready for next step →</button>
+      </div>
+
+      <div class="finish-stage" id="finishStage" hidden>
+        <div class="fs-card">
+          <div class="fs-head"><b>Compare Your Drawing</b><span>Photo vs. Finished Reference</span></div>
+          <div class="fs-compare" id="finishCompare">
+            <div class="fs-box"><img id="finPhoto" alt="Reference photo"><small>Photo</small></div>
+            <div class="fs-box fs-paper"><svg id="finSvg" preserveAspectRatio="xMidYMid meet" aria-label="Finished drawing reference"></svg><small id="finLabel">Finished Drawing</small></div>
+          </div>
+        </div>
+
+        <div class="fs-card">
+          <div class="fs-head"><b>Squint &amp; Compare Polish</b><span id="polishProg">0/5</span></div>
+          <div class="polish-list" id="polishList"></div>
+        </div>
+
+        <div class="fs-card">
+          <div class="fs-head"><b>My Sketchbook Photo</b><span>Stays on this device only</span></div>
+          <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+          <div class="cap-actions">
+            <button type="button" class="btn" id="captureBtn"><svg><use href="#i-cam"/></svg><span>Snap my sketchbook</span></button>
+            <button type="button" class="btn small" id="removeCaptureBtn" hidden>Remove</button>
+          </div>
+          <div class="cap-preview" id="capturePreview" hidden>
+            <div class="fs-box"><img id="userPhotoImg" alt="Your sketchbook drawing"><small>My Sketchbook</small></div>
+            <div class="fs-box fs-paper"><svg id="userRefSvg" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><small>Finished Reference</small></div>
+          </div>
+        </div>
+
+        <button class="btn primary stamp-final" id="stampBtn"><svg><use href="#i-pencil"/></svg><span>I drew this in my sketchbook!</span></button>
+      </div>
+
+      <div class="parent-tip" id="parentTipCard">
+        <b>Parent tip:</b> <span id="parentTipText"></span>
       </div>
 
       <div class="actions">
         <button class="btn" id="warmBtn"><svg><use href="#i-eye"/></svg><span>1-Min Eye Warm-Up</span></button>
-        <button class="btn primary" id="stampBtn"><svg><use href="#i-pencil"/></svg><span>I drew this in my sketchbook!</span></button>
       </div>
       <div class="stamps" id="stamps"></div>
       <details class="theo"><summary>Bringing Theo (2)?</summary><p>Give him a big sheet and a chunky crayon to draw big circles and lines beside you.</p></details>
@@ -114,6 +175,8 @@
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 
 <script src="layers.js"></script>
+<script src="demos.js"></script>
+<script src="data.js"></script>
 <script src="app.js"></script>
 <script src="../site-home.js" defer></script>
 </body>
