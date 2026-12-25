@@ -92,6 +92,28 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "parables-and-miracles",
+      "slug": "parables-and-miracles/",
+      "title": "Parables & Miracles of Jesus Christ",
+      "summary": "Distinguish parables (stories with a lesson) from miracles (actual events) with interleaved flashcards and Leitner review.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "gospel",
+      "strand": "Gospel & Scriptures",
+      "addedOrder": 42,
+      "added": "2026-12-24",
+      "icon": "✨",
+      "img": "parables-and-miracles/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "parables-and-miracles/"
+    },
+    {
       "id": "living-prophets",
       "slug": "living-prophets/",
       "title": "Living Prophets & Apostles",

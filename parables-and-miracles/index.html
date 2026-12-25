@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1e2a36">
+  <title>Parables &amp; Miracles of Jesus Christ · Stewart Homeschooling Resources</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IMFell.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site-home.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="view-cover">
+  <canvas id="motesCanvas" class="motes-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation Bar (shown on inner views; top-left stays clear for ../site-home.js Home pill) -->
+  <header id="topBar" class="top-bar" hidden>
+    <div class="top-bar-inner">
+      <nav class="mode-nav" aria-label="Flashcard activities">
+        <button type="button" class="nav-pill" data-nav="cover">Cover</button>
+        <button type="button" class="nav-pill" data-nav="deck">Flip &amp; Study</button>
+        <button type="button" class="nav-pill" data-nav="sort">Parable or Miracle?</button>
+        <button type="button" class="nav-pill" data-nav="recall">Recall Challenge</button>
+        <button type="button" class="nav-pill" data-nav="progress">Mastery &amp; Print</button>
+      </nav>
+      <button type="button" id="sfxToggle" class="icon-btn" aria-label="Toggle sound effects" title="Toggle sound effects">
+        <span class="sfx-icon" aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="appRoot" class="app-root">
+    <!-- ==================== 1. FULL-BLEED ILLUSTRATED COVER ==================== -->
+    <section id="view-cover" class="view view-cover-section active" aria-label="Parables and Miracles Cover">
+      <div class="cover-backdrop" aria-hidden="true"></div>
+      <div class="cover-vignette" aria-hidden="true"></div>
+      <div class="cover-shell">
+        <div class="cover-hero">
+          <p class="eyebrow">Stewart Homeschooling Resources · New Testament Flashcards</p>
+          <h1 class="cover-title">Parables &amp; Miracles<br><span class="cover-title-sub">of Jesus Christ</span></h1>
+          <p class="cover-subtitle">
+            Flip, sort, and practice twenty treasured New Testament cards—with crystal-clear badges so every child knows the difference between a story Jesus told and a real event He performed.
+          </p>
+
+          <!-- Crystal-Clear Parable vs. Miracle Legend Banner -->
+          <div class="legend-banner" role="region" aria-label="Difference between a Parable and a Miracle">
+            <div class="legend-card legend-parable">
+              <div class="legend-badge badge-parable">
+                <span class="badge-icon" aria-hidden="true">📜</span>
+                <span>PARABLE · Story with a Lesson</span>
+              </div>
+              <p class="legend-desc">A <strong>story Jesus told</strong> using everyday pictures—like seeds, sheep, and lamps—to teach a gospel truth.</p>
+            </div>
+            <div class="legend-vs" aria-hidden="true">vs.</div>
+            <div class="legend-card legend-miracle">
+              <div class="legend-badge badge-miracle">
+                <span class="badge-icon" aria-hidden="true">✦</span>
+                <span>MIRACLE · Actual Event</span>
+              </div>
+              <p class="legend-desc">A <strong>real historical event</strong> where Jesus used God's power to heal, calm storms, feed crowds, or raise the dead.</p>
+            </div>
+          </div>
+
+          <div class="cover-actions">
+            <button type="button" id="coverListenBtn" class="btn btn-audio">
+              <span class="btn-icon" aria-hidden="true">🔊</span>
+              <span id="coverListenLabel">Listen to Welcome</span>
+            </button>
+            <button type="button" id="coverStartBtn" class="btn btn-primary">
+              <span class="btn-icon" aria-hidden="true">✦</span>
+              <span id="coverStartLabel">Start Flip &amp; Study</span>
+            </button>
+          </div>
+
+          <div class="cover-progress-pill" id="coverProgressPill" aria-live="polite">
+            <span class="pill-dot dot-parable" aria-hidden="true"></span>
+            <span id="coverParableStat">0/10 Parables</span>
+            <span class="pill-sep" aria-hidden="true">·</span>
+            <span class="pill-dot dot-miracle" aria-hidden="true"></span>
+            <span id="coverMiracleStat">0/10 Miracles</span>
+            <span class="pill-sep" aria-hidden="true">·</span>
+            <span id="coverDueStat">20 ready to practice</span>
+          </div>
+        </div>
+
+        <div class="mode-grid" role="list">
+          <button type="button" class="mode-card" data-open="deck" role="listitem">
+            <span class="mode-num">1</span>
+            <span class="mode-title">Flip &amp; Study Deck</span>
+            <span class="mode-desc">Tactile 3D-flip flashcards with 3 chunked truths, scripture links, narration, and spaced repetition.</span>
+          </button>
+          <button type="button" class="mode-card" data-open="sort" role="listitem">
+            <span class="mode-num">2</span>
+            <span class="mode-title">Parable or Miracle? Sort</span>
+            <span class="mode-desc">Fast interleaved sorting game: decide whether each card is a story with a lesson or an actual event.</span>
+          </button>
+          <button type="button" class="mode-card" data-open="recall" role="listitem">
+            <span class="mode-num">3</span>
+            <span class="mode-title">Interleaved Recall</span>
+            <span class="mode-desc">Mixed-format quiz interleaving story clues, gospel lessons, and Parable vs. Miracle contrasts.</span>
+          </button>
+          <button type="button" class="mode-card" data-open="progress" role="listitem">
+            <span class="mode-num">4</span>
+            <span class="mode-title">Mastery &amp; Print Cards</span>
+            <span class="mode-desc">Track Parables &amp; Miracles separately, launch smart review, or print ink-light cut-out flashcards.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FLIP & STUDY DECK ==================== -->
+    <section id="view-deck" class="view view-inner" aria-label="Flip and Study Flashcard Deck" hidden>
+      <div class="inner-backdrop" id="deckBackdrop" aria-hidden="true"></div>
+      <div class="inner-vignette" aria-hidden="true"></div>
+      <div class="inner-shell">
+        <div class="mini-legend" aria-label="Parable vs Miracle reminder">
+          <span class="mini-chip chip-parable">📜 <strong>Parable</strong> = Story with a Lesson</span>
+          <span class="mini-chip chip-miracle">✦ <strong>Miracle</strong> = Actual Event</span>
+        </div>
+
+        <div class="deck-toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filter flashcards">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All <span class="count-tag" id="cntAll">20</span></button>
+            <button type="button" class="filter-pill" data-filter="parable" role="tab" aria-selected="false">Parables <span class="count-tag" id="cntParable">10</span></button>
+            <button type="button" class="filter-pill" data-filter="miracle" role="tab" aria-selected="false">Miracles <span class="count-tag" id="cntMiracle">10</span></button>
+            <button type="button" class="filter-pill" data-filter="due" role="tab" aria-selected="false">Due <span class="count-tag" id="cntDue">20</span></button>
+          </div>
+          <label class="quiz-toggle" title="Hide the Parable or Miracle badge on the front so you can quiz yourself before flipping">
+            <input type="checkbox" id="quizFrontToggle">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-label">Quiz Front</span>
+          </label>
+        </div>
+
+        <div id="deckEmptyState" class="empty-card" hidden>
+          <h2>All caught up!</h2>
+          <p>Every card in this filter has been practiced recently. Switch to <strong>All (20)</strong> or try the <strong>Parable or Miracle? Sort</strong> game!</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="deckShowAllBtn">Show All 20 Cards</button>
+            <button type="button" class="btn btn-secondary" data-open="sort">Play Sort Game</button>
+          </div>
+        </div>
+
+        <div id="deckStage" class="deck-stage">
+          <div class="deck-meta-row">
+            <span id="deckCounter" class="meta-counter">Card 1 of 20</span>
+            <span id="deckBoxBadge" class="box-pill box-1">Box 1 · New</span>
+          </div>
+
+          <div class="flashcard-scene">
+            <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-pressed="false" aria-label="Flashcard. Press Enter or Space to flip.">
+              <!-- FRONT FACE -->
+              <div class="card-face card-front" id="cardFrontFace">
+                <div class="card-art-strip" id="frontArtStrip">
+                  <span id="frontTypeBadge" class="type-badge badge-parable">📜 PARABLE · Story with a Lesson</span>
+                  <span id="frontQuizHint" class="type-badge badge-mystery" hidden>❓ PARABLE or MIRACLE? Flip to check</span>
+                </div>
+                <div class="card-front-body">
+                  <p class="card-kicker" id="frontRefPreview">Luke 10:25–37</p>
+                  <h2 class="card-title" id="frontTitle">The Good Samaritan</h2>
+                  <p class="card-clue" id="frontClue"></p>
+                  <div class="card-front-footer">
+                    <button type="button" id="frontAudioBtn" class="btn btn-audio-sm" aria-label="Listen to narration">
+                      <span aria-hidden="true">🔊</span> <span class="audio-btn-text">Listen</span>
+                    </button>
+                    <span class="flip-cue">Tap card to flip ↻</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="card-face card-back" id="cardBackFace">
+                <div class="back-header">
+                  <span id="backTypeBadge" class="type-badge badge-parable">📜 PARABLE · Story with a Lesson</span>
+                  <a id="backScriptureLink" class="scripture-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span id="backRefText">Luke 10:25–37</span> <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <h2 class="back-title" id="backTitle">The Good Samaritan</h2>
+
+                <div class="chunks-grid">
+                  <div class="chunk-box">
+                    <span class="chunk-label">Who</span>
+                    <p id="chunkWho" class="chunk-text"></p>
+                  </div>
+                  <div class="chunk-box">
+                    <span class="chunk-label">What Happened</span>
+                    <p id="chunkWhat" class="chunk-text"></p>
+                  </div>
+                  <div class="chunk-box chunk-accent">
+                    <span class="chunk-label" id="chunkTruthLabel">What It Teaches</span>
+                    <p id="chunkTruth" class="chunk-text"></p>
+                  </div>
+                </div>
+
+                <p id="backExplanation" class="back-explanation"></p>
+
+                <div class="family-box">
+                  <span class="family-label">For Our Family Today</span>
+                  <p id="backFamilyQ" class="family-q"></p>
+                </div>
+
+                <div class="back-footer">
+                  <button type="button" id="backAudioBtn" class="btn btn-audio-sm" aria-label="Listen to narration">
+                    <span aria-hidden="true">🔊</span> <span class="audio-btn-text">Listen</span>
+                  </button>
+                  <div class="rate-buttons">
+                    <button type="button" id="rateAgainBtn" class="btn btn-again">↻ Review Again</button>
+                    <button type="button" id="rateGotItBtn" class="btn btn-gotit">✓ Got It!</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck-nav-row">
+            <button type="button" id="prevCardBtn" class="btn btn-nav">← Previous</button>
+            <button type="button" id="flipCardBtn" class="btn btn-nav-mid">↻ Flip Card</button>
+            <button type="button" id="shuffleDeckBtn" class="btn btn-nav" title="Shuffle current deck">⇄ Shuffle</button>
+            <button type="button" id="nextCardBtn" class="btn btn-nav">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PARABLE OR MIRACLE? SORT GAME ==================== -->
+    <section id="view-sort" class="view view-inner" aria-label="Parable or Miracle Sorting Game" hidden>
+      <div class="inner-backdrop backdrop-miracle" aria-hidden="true"></div>
+      <div class="inner-vignette" aria-hidden="true"></div>
+      <div class="inner-shell narrow-shell">
+        <div class="section-head">
+          <p class="section-kicker">Interleaved Sorting Game</p>
+          <h2 class="section-title">Parable or Miracle?</h2>
+          <p class="section-sub">Decide if each card is a <strong>story Jesus told with a lesson</strong> or an <strong>actual event</strong> where He used God's power.</p>
+        </div>
+
+        <div id="sortActiveCard" class="game-panel">
+          <div class="game-progress-row">
+            <span id="sortCounter" class="meta-counter">Card 1 of 10</span>
+            <span id="sortScoreBadge" class="score-pill">Score: 0 · Streak: 0</span>
+          </div>
+          <div class="progress-bar-track"><div id="sortProgressFill" class="progress-bar-fill" style="width:10%"></div></div>
+
+          <div class="sort-prompt-box">
+            <p class="sort-ref" id="sortRef">Luke 10:25–37</p>
+            <h3 class="sort-card-title" id="sortTitle">The Good Samaritan</h3>
+            <p class="sort-card-clue" id="sortClue"></p>
+          </div>
+
+          <div class="sort-choices" id="sortChoices">
+            <button type="button" class="sort-btn sort-btn-parable" data-guess="parable">
+              <span class="sort-btn-icon" aria-hidden="true">📜</span>
+              <span class="sort-btn-title">PARABLE</span>
+              <span class="sort-btn-sub">Story with a Lesson</span>
+            </button>
+            <button type="button" class="sort-btn sort-btn-miracle" data-guess="miracle">
+              <span class="sort-btn-icon" aria-hidden="true">✦</span>
+              <span class="sort-btn-title">MIRACLE</span>
+              <span class="sort-btn-sub">Actual Historical Event</span>
+            </button>
+          </div>
+
+          <div id="sortFeedback" class="feedback-panel" hidden aria-live="polite">
+            <div class="feedback-top">
+              <span id="sortFeedbackBadge" class="feedback-status">Spot on!</span>
+              <button type="button" id="sortAudioBtn" class="btn btn-audio-sm">🔊 Listen</button>
+            </div>
+            <p id="sortFeedbackWhy" class="feedback-text"></p>
+            <div class="feedback-actions">
+              <a id="sortScriptureLink" class="scripture-link" href="#" target="_blank" rel="noopener noreferrer">Read in Scriptures ↗</a>
+              <button type="button" id="sortNextBtn" class="btn btn-primary">Next Card →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sortSummary" class="summary-panel" hidden>
+          <p class="summary-emoji" aria-hidden="true">✦</p>
+          <h3 class="summary-title" id="sortSummaryTitle">Wonderful Sorting!</h3>
+          <p class="summary-stat" id="sortSummaryStat">You sorted 10 of 10 cards right.</p>
+          <p class="summary-note">Every round mixes Parables and Miracles together so your brain practices telling them apart with confidence.</p>
+          <div class="summary-actions">
+            <button type="button" id="sortPlayAgainBtn" class="btn btn-primary">Play Another Interleaved Round</button>
+            <button type="button" class="btn btn-secondary" data-open="recall">Try Recall Challenge →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERLEAVED RECALL CHALLENGE ==================== -->
+    <section id="view-recall" class="view view-inner" aria-label="Interleaved Recall Challenge" hidden>
+      <div class="inner-backdrop backdrop-parchment" aria-hidden="true"></div>
+      <div class="inner-vignette vignette-light" aria-hidden="true"></div>
+      <div class="inner-shell narrow-shell">
+        <div class="section-head light-head">
+          <p class="section-kicker">Mixed-Format Retrieval Practice</p>
+          <h2 class="section-title">Interleaved Recall Challenge</h2>
+          <p class="section-sub">Mixes story clues, gospel lessons, and Parable vs. Miracle contrasts across all 20 cards.</p>
+        </div>
+
+        <div id="recallActiveCard" class="game-panel panel-parchment">
+          <div class="game-progress-row">
+            <span id="recallCounter" class="meta-counter">Question 1 of 8</span>
+            <span id="recallStyleTag" class="style-pill">Story Clue</span>
+            <span id="recallScoreBadge" class="score-pill">Score: 0</span>
+          </div>
+          <div class="progress-bar-track"><div id="recallProgressFill" class="progress-bar-fill" style="width:12%"></div></div>
+
+          <div class="recall-prompt-box">
+            <h3 id="recallPrompt" class="recall-prompt"></h3>
+          </div>
+
+          <div id="recallOptions" class="recall-options" role="list"></div>
+
+          <div id="recallFeedback" class="feedback-panel" hidden aria-live="polite">
+            <div class="feedback-top">
+              <span id="recallFeedbackBadge" class="feedback-status">Right!</span>
+              <button type="button" id="recallAudioBtn" class="btn btn-audio-sm">🔊 Listen</button>
+            </div>
+            <p id="recallFeedbackWhy" class="feedback-text"></p>
+            <div class="feedback-actions">
+              <a id="recallScriptureLink" class="scripture-link" href="#" target="_blank" rel="noopener noreferrer">Read in Scriptures ↗</a>
+              <button type="button" id="recallNextBtn" class="btn btn-primary">Next Question →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="recallSummary" class="summary-panel panel-parchment" hidden>
+          <p class="summary-emoji" aria-hidden="true">🌟</p>
+          <h3 class="summary-title" id="recallSummaryTitle">Challenge Complete!</h3>
+          <p class="summary-stat" id="recallSummaryStat"></p>
+          <p class="summary-note">Mixing different question types across Parables and Miracles locks both the stories and the Savior's real miracles into long-term memory.</p>
+          <div class="summary-actions">
+            <button type="button" id="recallPlayAgainBtn" class="btn btn-primary">New Interleaved Round</button>
+            <button type="button" class="btn btn-secondary" data-open="progress">View Mastery Boxes →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MASTERY BOX & PRINTABLE SHEET ==================== -->
+    <section id="view-progress" class="view view-inner" aria-label="Mastery Progress and Printable Flashcards" hidden>
+      <div class="inner-backdrop backdrop-parchment" aria-hidden="true"></div>
+      <div class="inner-vignette vignette-light" aria-hidden="true"></div>
+      <div class="inner-shell">
+        <div class="section-head light-head">
+          <p class="section-kicker">Leitner Spaced Repetition &amp; Family Printables</p>
+          <h2 class="section-title">Mastery Box &amp; Printable Flashcards</h2>
+          <p class="section-sub">Track Parables and Miracles side by side, practice what is due, or print cut-out flashcards for the dinner table.</p>
+        </div>
+
+        <div class="mastery-summary-grid">
+          <div class="mastery-stat-card stat-parable">
+            <span class="type-badge badge-parable">📜 PARABLES · Stories with a Lesson</span>
+            <div class="stat-big"><span id="progParableCount">0</span> <span class="stat-of">/ 10 Mastered</span></div>
+            <div class="progress-bar-track"><div id="progParableBar" class="progress-bar-fill fill-parable" style="width:0%"></div></div>
+          </div>
+          <div class="mastery-stat-card stat-miracle">
+            <span class="type-badge badge-miracle">✦ MIRACLES · Actual Events</span>
+            <div class="stat-big"><span id="progMiracleCount">0</span> <span class="stat-of">/ 10 Mastered</span></div>
+            <div class="progress-bar-track"><div id="progMiracleBar" class="progress-bar-fill fill-miracle" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="leitner-row" id="leitnerRow" aria-label="Leitner box counts">
+          <div class="leitner-box"><span class="l-num" id="boxCnt1">20</span><span class="l-label">Box 1 · New</span></div>
+          <div class="leitner-box"><span class="l-num" id="boxCnt2">0</span><span class="l-label">Box 2 · Learning</span></div>
+          <div class="leitner-box"><span class="l-num" id="boxCnt3">0</span><span class="l-label">Box 3 · Growing</span></div>
+          <div class="leitner-box"><span class="l-num" id="boxCnt4">0</span><span class="l-label">Box 4 · Mastered</span></div>
+        </div>
+
+        <div class="mastery-actions">
+          <button type="button" id="smartReviewBtn" class="btn btn-primary">✦ Smart Interleaved Review</button>
+          <button type="button" id="printCardsBtn" class="btn btn-secondary">🖨 Print Cut-Out Flashcards</button>
+          <div class="reset-wrap">
+            <button type="button" id="resetProgressBtn" class="btn btn-ghost">Reset Progress</button>
+            <span id="resetConfirmWrap" class="reset-confirm" hidden>
+              <span>Reset all boxes?</span>
+              <button type="button" id="resetYesBtn" class="btn btn-danger-sm">Yes, Reset</button>
+              <button type="button" id="resetNoBtn" class="btn btn-ghost-sm">Cancel</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="catalog-split">
+          <div class="catalog-col">
+            <h3 class="catalog-heading heading-parable">📜 10 Parables — Stories Jesus Told</h3>
+            <div id="parableListGrid" class="card-index-grid"></div>
+          </div>
+          <div class="catalog-col">
+            <h3 class="catalog-heading heading-miracle">✦ 10 Miracles — Actual Historical Events</h3>
+            <div id="miracleListGrid" class="card-index-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRINT-ONLY FLASHCARD SHEET ==================== -->
+    <section id="printSheet" class="print-sheet" aria-hidden="true">
+      <div class="print-header">
+        <h1>Parables &amp; Miracles of Jesus Christ — Cut-Out Flashcards</h1>
+        <p>Stewart Homeschooling Resources · Cut along dashed lines &amp; fold in half · <strong>PARABLE</strong> = Story with a Lesson · <strong>MIRACLE</strong> = Actual Event</p>
+      </div>
+      <div id="printGrid" class="print-grid"></div>
+    </section>
+  </main>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="../site-home.js" defer></script>
+</body>
+</html>
