@@ -92,6 +92,28 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "gospel-symbols",
+      "slug": "gospel-symbols/",
+      "title": "LDS Symbols",
+      "summary": "Explore 44 sacred LDS symbols, 113 themes, meanings, associated numbers, and 350 gallery images.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "gospel",
+      "strand": "Gospel & Scriptures",
+      "addedOrder": 40,
+      "added": "2026-12-24",
+      "icon": "🕊️",
+      "img": "gospel-symbols/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "gospel-symbols/"
+    },
+    {
       "id": "articles-of-faith",
       "slug": "articles-of-faith/",
       "title": "Articles of Faith Studio",
