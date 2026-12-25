@@ -153,16 +153,34 @@
     );
   }
 
+  function renderPoetryFeature(poetry) {
+    if (!poetry) return "";
+    return (
+      '<section class="block poetry-home" id="poetry-home" aria-labelledby="poetry-home-title">' +
+        '<div class="feature poetry-feature">' +
+          '<a class="poetry-pic" href="' + poetry.href + '" tabindex="-1" aria-hidden="true"><img src="' + poetry.img + '" alt="" decoding="async" width="1280" height="800"></a>' +
+          '<div class="copy"><h2 id="poetry-home-title">Poetry Corner</h2>' +
+          '<p class="poetry-flavor">the belle âme way</p>' +
+          "<p>" + esc(poetry.summary) + "</p>" +
+          '<a class="cta" href="' + poetry.href + '">Open Poetry Corner</a>' +
+          '<div class="quicklinks"><a href="poetry-rhyme-builder/">Poetry &amp; Rhyme Builder</a></div>' +
+          "</div></div>" +
+      "</section>"
+    );
+  }
+
   function renderHome() {
     const monthItems = itemsForMonth(NOW.month);
     const recent = [...APPS].sort(byNewest).slice(0, 6);
     const populated = [...new Set(ALL.filter((x) => x.month != null).map((x) => x.month))].sort((a, b) => a - b);
     const gameList = games().filter((g) => gameAge === "all" || (g.ages || []).includes(gameAge));
     const studio = APPS.find((a) => a.id === "studio-coach");
+    const poetry = APPS.find((a) => a.id === "poetry-corner");
     const utah = APPS.find((a) => a.id === "utah-valley");
 
     return (
       renderChristmasHighlight() +
+      renderPoetryFeature(poetry) +
       '<section class="block" id="this-month-home">' +
         '<div class="rowhead"><div><p class="kicker">📅 This Month</p><h2>' + esc(label(NOW.month)) + "</h2>" +
         '<p class="themes">' + esc(NOW.themes) + "</p></div>" +

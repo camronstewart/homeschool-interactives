@@ -267,3 +267,10 @@ footer a{display:inline-flex;align-items:center;justify-content:center;min-heigh
   html{scroll-behavior:auto}
   .card{transition:none}
 }
+
+/* Poetry Corner featured card on Home */
+.poetry-feature{border-color:#e4d9c5}
+.poetry-feature .poetry-pic{display:block;min-height:220px}
+.poetry-feature .poetry-pic img{display:block;width:100%;height:100%;object-fit:cover;min-height:220px}
+.poetry-feature .poetry-flavor{margin:-4px 0 0;font-style:italic;color:#8a6326}
+.poetry-feature .cta{background:#4e6b58}
