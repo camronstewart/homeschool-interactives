@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poetry Corner">
+<meta name="description" content="Poetry Corner, the belle âme way: a gentle daily poetry rhythm for the Stewart family, with classic public-domain poems, read-aloud, word-fade memorization, and a printable copywork sheet.">
+<title>Poetry Corner — Stewart Homeschooling Resources</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site-home.css">
+</head>
+<body>
+<a class="skip" href="#poem">Skip to the poem</a>
+
+<header class="pc-head">
+  <div class="pc-brand">
+    <p class="pc-brandname">Stewart Homeschooling Resources</p>
+    <h1>Poetry Corner</h1>
+    <p class="pc-flavor">the belle âme way</p>
+  </div>
+  <p class="pc-intro">One classic poem, read aloud slowly, remembered gently, and drawn with love. Five to ten quiet minutes a day.</p>
+</header>
+
+<nav class="monthbar" aria-label="Choose a month">
+  <div class="monthscroll" id="monthScroll" role="tablist" aria-label="Months of the poetry rotation"></div>
+</nav>
+
+<main class="pc-main" id="poem">
+  <div class="roletoggle" role="tablist" aria-label="Choose the poem">
+    <button type="button" role="tab" id="roleAnchor" data-role="anchor" aria-selected="true">Family Anchor</button>
+    <button type="button" role="tab" id="roleCompanion" data-role="companion" aria-selected="false">Little Ears</button>
+  </div>
+
+  <article class="poemcard" id="poemCard" aria-live="polite"></article>
+
+  <section class="rhythm" id="rhythmSection">
+    <button type="button" class="rhythm-toggle" id="rhythmToggle" aria-expanded="false" aria-controls="rhythmPanel">
+      <span class="rhythm-title">Belle Âme Family Rhythm</span>
+      <span class="rhythm-sub">Read aloud · Echo &amp; word-fade · Copywork &amp; illustration · Poetry tea</span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="rhythm-panel" id="rhythmPanel" hidden></div>
+  </section>
+
+  <section class="actions" aria-label="Print">
+    <button type="button" class="btn btn-print" id="printBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      Print Copywork Sheet
+    </button>
+    <p class="actions-note">One ink-light page: the poem, ruled lines for copywork, and a frame for a drawing.</p>
+  </section>
+</main>
+
+<footer class="pc-foot">
+  <a class="companion" href="../poetry-rhyme-builder/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-7 .3-13 4-16 10-1 2-1.5 4-1.5 6 2 0 4-.5 6-1.5 6-3 9.5-8.5 11.5-14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20c4-5 8-9 13-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span><b>Poetry &amp; Rhyme Builder</b><small>Play with rhymes and stanzas after you know the poem.</small></span>
+  </a>
+  <p class="credits">All poems are classic works in the public domain. Stewart Homeschooling Resources.</p>
+</footer>
+
+<section class="printsheet" id="printSheet" aria-hidden="true"></section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../site-home.js" defer></script>
+</body>
+</html>

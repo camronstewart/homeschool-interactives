@@ -1,0 +1,212 @@
+/* Poetry Corner ("the belle âme way") — Stewart Homeschooling Resources
+   Warm parchment, espresso ink, botanical sage, heirloom gold. */
+
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "IMFell"; src: url("assets/fonts/IMFell.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IMFell"; src: url("assets/fonts/IMFell-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("assets/fonts/Nunito.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #faf6ee;
+  --card: #fffdf8;
+  --ink: #2c241b;
+  --ink-soft: #5d5143;
+  --sage: #4e6b58;
+  --sage-deep: #3b5344;
+  --sage-tint: #e6ede6;
+  --gold: #b8863b;
+  --gold-deep: #8a6326;
+  --gold-tint: #f4ead6;
+  --line: #e4d9c5;
+  --shadow: 0 10px 28px rgba(70, 50, 20, .08);
+  --radius: 22px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.6 "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  overflow-x: clip;
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+::selection { background: var(--gold-tint); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+svg { width: 22px; height: 22px; flex: none; }
+
+.skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a.skip:focus { position: fixed; left: 12px; top: 70px; width: auto; height: auto; clip: auto; background: var(--card); padding: 8px 12px; border-radius: 10px; z-index: 50; }
+
+/* Header — leaves room at the top-left for the shared ← Home pill */
+.pc-head {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: calc(max(10px, env(safe-area-inset-top)) + 64px) 20px 8px;
+  text-align: center;
+}
+.pc-brandname { margin: 0; font-weight: 800; font-size: 15px; color: var(--sage-deep); letter-spacing: .01em; }
+.pc-head h1 {
+  margin: 4px 0 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(38px, 9vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.pc-flavor { margin: 2px 0 0; font-family: "IMFell", Georgia, serif; font-style: italic; font-size: 22px; color: var(--gold-deep); }
+.pc-intro { margin: 12px auto 0; max-width: 46ch; color: var(--ink-soft); text-wrap: pretty; }
+
+/* Month bar */
+.monthbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); padding: 10px 0 8px; }
+.monthscroll {
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity;
+  padding: 4px max(16px, calc((100% - 820px) / 2 + 20px)) 6px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.monthscroll::-webkit-scrollbar { display: none; }
+.monthpill {
+  position: relative; flex: none; scroll-snap-align: center;
+  min-height: 48px; padding: 8px 18px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card);
+  font-weight: 800; font-size: 16px; color: var(--ink-soft);
+}
+.monthpill.on { background: var(--sage); border-color: var(--sage); color: #fffdf8; }
+.nowdot { position: absolute; top: 7px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.monthpill.on .nowdot { background: #f1d49a; }
+
+.pc-main { max-width: 820px; margin: 0 auto; padding: 8px 16px 0; }
+
+/* Role toggle */
+.roletoggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 999px; background: var(--gold-tint); border: 1px solid var(--line); max-width: 440px; margin: 6px auto 16px; }
+.roletoggle button { min-height: 48px; border: 0; border-radius: 999px; background: transparent; font-weight: 800; color: var(--ink-soft); }
+.roletoggle button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(70, 50, 20, .12); }
+
+/* Poem card */
+.poemcard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 18px 22px;
+  position: relative;
+}
+.poemcard::before, .poemcard::after {
+  content: ""; position: absolute; left: 18px; right: 18px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .55;
+}
+.poemcard::before { top: 10px; }
+.poemcard::after { bottom: 10px; }
+.poem-head { text-align: center; margin-bottom: 14px; }
+.poem-meta { margin: 0; font-weight: 800; font-size: 14px; color: var(--sage-deep); }
+.poem-head h2 { margin: 4px 0 2px; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; text-wrap: balance; }
+.poem-by { margin: 0; font-family: "IMFell", Georgia, serif; font-style: italic; font-size: 19px; color: var(--ink-soft); }
+.poem-note { font-size: 16px; }
+
+.listen { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px 20px; border-radius: 16px; border: 2px solid transparent; font-weight: 800; font-size: 17px; }
+.btn:active { transform: scale(.97); }
+.btn-listen { background: var(--sage); color: #fffdf8; min-width: 150px; }
+.btn-stop { background: var(--card); border-color: var(--line); color: var(--ink-soft); }
+.btn-stop:disabled { opacity: .45; cursor: default; transform: none; }
+.listen-status { flex-basis: 100%; text-align: center; min-height: 1.4em; font-size: 15px; color: var(--ink-soft); }
+
+.verse { font-family: "IMFell", Georgia, serif; font-size: clamp(21px, 5.2vw, 26px); line-height: 1.7; text-align: center; max-width: 34ch; margin: 0 auto; }
+.stanza { margin: 0 0 1.1em; }
+.stanza:last-child { margin-bottom: .2em; }
+.line { display: block; text-wrap: balance; }
+.w.faded { color: #b9ad9b; }
+.w.cue { color: var(--sage-deep); font-weight: 400; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.peek { display: inline; border: 0; background: transparent; padding: 0 1px; font: inherit; color: var(--ink); border-radius: 6px; }
+.peek .fl { color: var(--sage-deep); }
+.peek .bl { color: #a89a86; letter-spacing: .04em; }
+.peek.peeked { background: var(--gold-tint); }
+.stage-2 .line { line-height: 1.9; }
+
+.tools { display: grid; gap: 16px; margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
+@media (min-width: 700px) { .tools { grid-template-columns: 1fr 1fr; } }
+.toollabel { margin: 0 0 8px; font-weight: 800; font-size: 15px; color: var(--ink-soft); text-align: center; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.stagepill, .stanzapill { min-height: 48px; min-width: 48px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font-weight: 800; font-size: 16px; }
+.stagepill.on, .stanzapill.on { background: var(--gold-tint); border-color: var(--gold); color: var(--ink); }
+.toolhint { margin: 8px 0 0; text-align: center; font-size: 15px; color: var(--ink-soft); min-height: 2.8em; }
+
+.soon { text-align: center; padding: 18px 8px 8px; color: var(--ink-soft); }
+.soon p { margin: 0 0 8px; }
+.linkbtn { border: 0; background: none; padding: 4px 2px; font-weight: 800; color: var(--sage-deep); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+
+/* Family Rhythm */
+.rhythm { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.rhythm-toggle { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; text-align: left; align-items: center; padding: 16px 18px; min-height: 64px; border: 0; background: transparent; }
+.rhythm-title { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 22px; }
+.rhythm-sub { grid-column: 1; font-size: 15px; color: var(--ink-soft); }
+.chev { grid-column: 2; grid-row: 1 / span 2; transition: transform .2s ease-out; color: var(--sage-deep); }
+.rhythm-toggle.open .chev { transform: rotate(180deg); }
+.rhythm-panel { padding: 4px 18px 18px; border-top: 1px dashed var(--line); }
+.rhythm-steps { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 14px; }
+.rhythm-steps h3 { margin: 0 0 2px; font-size: 18px; font-weight: 800; color: var(--sage-deep); }
+.rhythm-steps p { margin: 0; }
+.rhythm-steps .soft { color: var(--ink-soft); font-size: 16px; }
+.tiers { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.tiers b { color: var(--gold-deep); }
+.rhythm-soon { margin: 12px 0 0; color: var(--ink-soft); }
+
+/* Actions */
+.actions { margin-top: 18px; text-align: center; }
+.btn-print { background: var(--ink); color: #fffdf8; width: 100%; max-width: 420px; }
+.actions-note { margin: 8px auto 0; font-size: 15px; color: var(--ink-soft); max-width: 40ch; }
+
+/* Footer companion */
+.pc-foot { max-width: 820px; margin: 28px auto 0; padding: 0 16px; }
+.companion { display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 64px; border-radius: 18px; background: var(--sage-tint); color: var(--ink); text-decoration: none; border: 1px solid #d3dfd3; }
+.companion svg { width: 30px; height: 30px; color: var(--sage-deep); }
+.companion b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 19px; }
+.companion small { display: block; color: var(--ink-soft); font-size: 15px; }
+.credits { text-align: center; font-size: 14px; color: var(--ink-soft); margin: 18px 0 0; }
+
+.printsheet { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chev { transition: none; }
+  .btn:active { transform: none; }
+}
+
+/* Keep the sticky month bar clear of the fixed ← Home pill. */
+@media (max-width: 760px) {
+  .monthbar { padding-left: max(118px, calc(110px + env(safe-area-inset-left))); }
+  .monthscroll { padding-left: 8px; }
+}
+.rhythm, .poemcard, .actions { scroll-margin-top: 76px; }
+
+@media (min-width: 700px) {
+  .poemcard { padding: 34px 40px 28px; }
+}
+
+/* ---------- Printable Copywork & Illustration sheet ---------- */
+@media print {
+  @page { size: letter portrait; margin: 0.55in; }
+  html, body { background: #fff !important; color: #000 !important; overflow: visible; }
+  body > *:not(.printsheet) { display: none !important; }
+  .shr-home { display: none !important; }
+  .printsheet { display: block !important; font-family: "IMFell", Georgia, serif; color: #000; }
+  .print-brand { font-family: "Nunito", sans-serif; font-size: 10pt; text-align: center; color: #444; }
+  .print-title { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 22pt; text-align: center; margin: 6pt 0 0; }
+  .print-by { font-style: italic; text-align: center; margin: 0 0 10pt; font-size: 12pt; }
+  .print-verse { text-align: center; font-size: 11pt; line-height: 1.32; }
+  .print-stanza { margin: 0 0 5pt; }
+  .print-stanza span { display: block; }
+  .print-bottom { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16pt; margin-top: 12pt; }
+  .print-bottom h2 { font-family: "Nunito", sans-serif; font-size: 12pt; margin: 0 0 2pt; }
+  .print-hint { font-family: "Nunito", sans-serif; font-size: 8.5pt; margin: 0 0 4pt; color: #333; }
+  .pline { border-bottom: 0.6pt solid #777; height: 21pt; position: relative; }
+  .pline::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8pt; border-bottom: 0.4pt dashed #bbb; }
+  .print-frame { border: 1.2pt solid #333; border-radius: 6pt; height: 128pt; display: flex; align-items: flex-end; justify-content: center; }
+  .print-frame span { font-family: "Nunito", sans-serif; font-size: 8.5pt; color: #777; padding-bottom: 6pt; }
+  .print-name { font-family: "Nunito", sans-serif; font-size: 10pt; margin-top: 8pt; }
+  .print-soon { font-style: italic; }
+}

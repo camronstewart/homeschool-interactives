@@ -92,6 +92,27 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "poetry-corner",
+      "slug": "poetry-corner/",
+      "title": "Poetry Corner",
+      "summary": "The belle âme way: a gentle daily poetry rhythm with classic public-domain poems, read-aloud, word-fade memorization, and a printable copywork sheet.",
+      "month": null,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "strand": "Poetry & Recitation",
+      "addedOrder": 43,
+      "added": "2026-12-24",
+      "icon": "🪶",
+      "img": "poetry-corner/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "poetry-corner/"
+    },
+    {
       "id": "parables-and-miracles",
       "slug": "parables-and-miracles/",
       "title": "Parables & Miracles of Jesus Christ",
