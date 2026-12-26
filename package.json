@@ -1,0 +1,12 @@
+{
+  "name": "homeschool-interactives",
+  "private": true,
+  "description": "Stewart Homeschooling Resources",
+  "scripts": {
+    "build:offline-manifest": "node scripts/build-offline-manifest.js",
+    "test:offline": "node scripts/test-offline-downloads.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.15.0"
+  }
+}

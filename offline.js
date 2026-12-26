@@ -81,7 +81,9 @@
     if (s.status !== "complete") return false;
     if (s.stale) return true;
     const info = packInfo(id);
-    return !!(info && s.version && info.version && s.version !== info.version);
+    if (info && s.files && info.files && info.files.some((path) => s.files.indexOf(path) === -1)) return true;
+    if (info && s.version && info.version && s.version !== info.version && !/^live-/.test(s.version)) return true;
+    return false;
   }
 
   async function loadManifest() {
@@ -117,6 +119,7 @@
     "site-home.js",
     "catalog.js",
     "offline.js",
+    "pwa.js",
     "favicon.ico",
     "favicon.svg",
     "apple-touch-icon.png",
@@ -124,6 +127,8 @@
     "site.webmanifest"
   ];
   const discovered = {};
+  const ASSET_EXT = "html|js|css|json|png|jpe?g|webp|gif|svg|mp3|mp4|pdf|woff2?|ttf|otf|glb|hdr|wasm|bin";
+  const DISCOVER_LIMIT = 2500;
 
   function folderOf(item) {
     const href = String((item && (item.href || item.slug)) || "").replace(/\/+$/, "");
@@ -156,34 +161,121 @@
 
   function looksLikeAssetPath(path) {
     if (!path || path.indexOf("..") !== -1) return false;
-    if (/[${}+#\s,]/.test(path)) return false;
-    if (path.slice(-1) === "/") return true;
-    return /\.[a-z0-9]{2,5}$/i.test(path);
+    if (/[${}+#\s,()<>]/.test(path)) return false;
+    if (path.slice(-1) === "/") return /^[\w-]+\/$/.test(path);
+    return new RegExp("\\.(" + ASSET_EXT + ")$", "i").test(path);
   }
 
   function allowedDiscovery(item, path) {
     if (!looksLikeAssetPath(path)) return false;
-    if (item.type === "printable" || item.type === "video") return path === item.href || path === item.img;
+    if (item.type === "printable" || item.type === "video") {
+      if (path === item.href || path === item.img) return true;
+      if (item.type === "video" && item.slug && path === "videos/" + item.slug + ".mp4") return true;
+      const href = String(item.href || "");
+      if (/\.(html?)$/i.test(href) || href.slice(-1) === "/") {
+        const folder = href.replace(/\/+$/, "").split("/")[0];
+        if (folder && path.indexOf(folder + "/") === 0) return true;
+      }
+      return false;
+    }
     const folder = folderOf(item);
     if (folder && path.indexOf(folder + "/") === 0) return true;
     if (SHARED_APP_FILES.indexOf(path) !== -1) return true;
-    if (path.indexOf("vendor/three/") === 0) return true;
+    if (path.indexOf("vendor/") === 0) return true;
     if (path.indexOf("printables/") === 0 || path.indexOf("videos/") === 0) return true;
     return false;
   }
 
-  function extractRefs(fromFile, text) {
+  function pageFileFor(item, fromFile) {
+    if (!item || item.type === "printable" || item.type === "video") return fromFile;
+    const folder = folderOf(item);
+    if (folder && /\.(js|json)$/i.test(fromFile) && fromFile.indexOf(folder + "/") === 0) {
+      return folder + "/index.html";
+    }
+    return fromFile;
+  }
+
+  function extractRawRefs(text) {
     const refs = [];
     const patterns = [
       /(?:src|href)=["']([^"']+)["']/gi,
       /url\(\s*["']?([^"')]+)["']?\s*\)/gi,
-      /["']((?:\.\.?\/)?[\w./-]+\.(?:html|js|css|json|png|jpe?g|webp|gif|svg|mp3|mp4|pdf|woff2?|glb|hdr|wasm))["']/gi
+      new RegExp("[\"']((?:\\.\\.?\\/)?[\\w./-]+\\.(?:" + ASSET_EXT + "))[\"']", "gi"),
+      /(?:import|from)\s*["']([^"']+)["']/gi
     ];
     patterns.forEach((re) => {
       let match;
       while ((match = re.exec(text))) refs.push(match[1]);
     });
-    return refs.map((ref) => resolveRef(fromFile, ref)).filter(Boolean);
+    const templates = /`([^`]*)`/g;
+    let tmpl;
+    while ((tmpl = templates.exec(text))) {
+      if (tmpl[1].indexOf("${") === -1 && /\.[a-z0-9]{2,5}$/i.test(tmpl[1])) refs.push(tmpl[1]);
+    }
+    return refs;
+  }
+
+  function resolveCandidates(item, fromFile, ref) {
+    const bases = [fromFile];
+    const page = pageFileFor(item, fromFile);
+    if (page && bases.indexOf(page) === -1) bases.push(page);
+    const out = [];
+    bases.forEach((base) => {
+      const path = resolveRef(base, ref);
+      if (path && out.indexOf(path) === -1) out.push(path);
+    });
+    return out;
+  }
+
+  function collectTokens(text) {
+    const tokens = [];
+    const re = /["']([A-Za-z0-9][\w./-]{0,120})["']/g;
+    let match;
+    while ((match = re.exec(text))) {
+      if (tokens.indexOf(match[1]) === -1) tokens.push(match[1]);
+    }
+    return tokens;
+  }
+
+  function collectPatterns(text) {
+    const patterns = [];
+    function add(prefix, suffix) {
+      prefix = String(prefix || "");
+      suffix = String(suffix || "");
+      if (!prefix && !suffix) return;
+      if (/[${}\s()<>]/.test(prefix + suffix)) return;
+      if (prefix && !/^[\w./-]+$/.test(prefix)) return;
+      if (suffix && !/^(\.[A-Za-z0-9]{2,5}|\/[\w./-]*)$/.test(suffix)) return;
+      if (!/[\/._-]/.test(prefix) && !/\.[A-Za-z0-9]{2,5}$/.test(suffix)) return;
+      if (patterns.some((p) => p.prefix === prefix && p.suffix === suffix)) return;
+      patterns.push({ prefix: prefix, suffix: suffix });
+    }
+    const concat = /(["'])([^"']*)\1\s*\+\s*[^+;\n]+?\s*\+\s*(["'])([^"']*)\3/g;
+    let match;
+    while ((match = concat.exec(text))) add(match[2], match[4]);
+    const prefixOnly = /(["'])([^"']*\/)\1\s*\+\s*[A-Za-z_$]/g;
+    while ((match = prefixOnly.exec(text))) add(match[2], "");
+    const tmpl = /`([^`$]*)\$\{[^}]+\}([^`]*)`/g;
+    while ((match = tmpl.exec(text))) add(match[1], match[2]);
+    return patterns;
+  }
+
+  function applyPattern(pattern, token) {
+    let mid = String(token || "");
+    if (!mid || /\s/.test(mid)) return null;
+    if (pattern.prefix && mid.indexOf(pattern.prefix) === 0) mid = mid.slice(pattern.prefix.length);
+    if (pattern.suffix && mid.length > pattern.suffix.length && mid.slice(-pattern.suffix.length) === pattern.suffix) {
+      mid = mid.slice(0, -pattern.suffix.length);
+    }
+    if (!mid) return null;
+    if (pattern.suffix && /\.[a-z0-9]{2,5}$/i.test(mid) && /^\.[a-z0-9]{2,5}$/i.test(pattern.suffix)) return null;
+    return pattern.prefix + mid + pattern.suffix;
+  }
+
+  function walkJsonStrings(value, out) {
+    if (typeof value === "string") out.push(value);
+    else if (Array.isArray(value)) value.forEach((entry) => walkJsonStrings(entry, out));
+    else if (value && typeof value === "object") Object.keys(value).forEach((key) => walkJsonStrings(value[key], out));
   }
 
   async function readText(path) {
@@ -192,66 +284,151 @@
     return res.text();
   }
 
+  async function fileExists(path) {
+    if (/\/$/.test(path)) return /^[\w-]+\/$/.test(path);
+    const fp = await liveFingerprint(path);
+    return !!fp;
+  }
+
   async function discoverFiles(item) {
     const found = [];
     const seen = {};
+    const crawled = {};
     function add(path) {
       path = cleanPath(path);
-      if (!path || seen[path] || !allowedDiscovery(item, path)) return;
+      if (!path || seen[path] || !allowedDiscovery(item, path)) return false;
       seen[path] = true;
       found.push(path);
+      return true;
     }
-    if (item.img) add(item.img);
+    async function addIfPresent(path) {
+      path = cleanPath(path);
+      if (!path || seen[path] || !allowedDiscovery(item, path)) return false;
+      if (!(await fileExists(path))) return false;
+      return add(path);
+    }
+
+    if (item.img) await addIfPresent(item.img);
     if (item.type === "printable" || item.type === "video") {
-      if (item.href) add(item.href);
-      return found;
+      if (item.href) await addIfPresent(item.href);
+      if (item.type === "video" && item.slug) await addIfPresent("videos/" + item.slug + ".mp4");
+      const href = String(item.href || "");
+      if (!(/\.(html?)$/i.test(href) || href.slice(-1) === "/")) return found;
     }
+
     const folder = folderOf(item);
     const queue = [];
-    if (item.href) {
+    const tokens = [];
+    const patterns = [];
+    function rememberToken(token) {
+      if (token && tokens.indexOf(token) === -1) tokens.push(token);
+    }
+    function rememberPattern(pattern) {
+      if (!patterns.some((p) => p.prefix === pattern.prefix && p.suffix === pattern.suffix)) patterns.push(pattern);
+    }
+    function enqueue(path) {
+      if (!path || crawled[path] === 1) return;
+      if (SHARED_APP_FILES.indexOf(path) !== -1) return;
+      if (path === "app.js" || path === "sw.js" || path === "styles.css" || path === "offline.css") return;
+      if (/\.(html|css|js|json|webmanifest)$/i.test(path)) queue.push(path);
+    }
+
+    if (item.href && item.type !== "printable" && item.type !== "video") {
       add(folder + "/");
-      add(folder + "/index.html");
+      await addIfPresent(folder + "/index.html");
       queue.push(folder + "/index.html");
+      await addIfPresent(folder + "/screenshot.jpg");
+      await addIfPresent(folder + "/assets/credits.json");
+      await addIfPresent(folder + "/credits.json");
+    } else if (item.href) {
+      const start = /\/$/.test(item.href) ? item.href + "index.html" : item.href;
+      await addIfPresent(start);
+      queue.push(start);
     }
     SHARED_APP_FILES.forEach(add);
-    const audioManifest = folder + "/audio/manifest.json";
-    try {
-      const audioText = await readText(audioManifest);
-      if (audioText) {
-        add(audioManifest);
-        queue.push(audioManifest);
-      }
-    } catch (e) {}
 
-    while (queue.length && found.length < 500) {
+    const audioManifest = folder + "/audio/manifest.json";
+    if (await addIfPresent(audioManifest)) queue.push(audioManifest);
+
+    while (queue.length && found.length < DISCOVER_LIMIT) {
       const current = queue.shift();
+      if (crawled[current]) continue;
+      crawled[current] = 1;
       if (!/\.(html|css|js|json|webmanifest)$/i.test(current) && current.slice(-1) !== "/") continue;
       let text = null;
       try { text = await readText(current === folder + "/" ? folder + "/index.html" : current); } catch (e) { text = null; }
       if (!text) continue;
+      collectTokens(text).forEach(rememberToken);
+      collectPatterns(text).forEach(rememberPattern);
       if (/\.json$/i.test(current)) {
         try {
           const json = JSON.parse(text);
-          const list = Array.isArray(json) ? json : (json && Array.isArray(json.available) ? json.available : []);
-          list.forEach((name) => {
-            const file = String(name).replace(/^.*\//, "");
-            const dir = current.replace(/\/[^/]+$/, "/");
-            add(dir + file);
-          });
+          const strings = [];
+          walkJsonStrings(json, strings);
+          const dir = current.replace(/\/[^/]+$/, "/");
+          for (const value of strings) {
+            rememberToken(value);
+            const refs = [value];
+            if (value.indexOf("/") === -1) refs.push(dir + value);
+            for (const ref of refs) {
+              const candidates = resolveCandidates(item, current, ref);
+              for (const path of candidates) {
+                if (await addIfPresent(path)) enqueue(path);
+              }
+            }
+          }
         } catch (e) {}
       }
-      extractRefs(current === folder + "/" ? folder + "/index.html" : current, text).forEach((path) => {
-        const before = found.length;
-        add(path);
-        if (found.length !== before && /\.(html|css|js|json|webmanifest)$/i.test(path)) queue.push(path);
-      });
+      const rawRefs = extractRawRefs(text);
+      for (const ref of rawRefs) {
+        const candidates = resolveCandidates(item, current === folder + "/" ? folder + "/index.html" : current, ref);
+        for (const path of candidates) {
+          if (await addIfPresent(path)) enqueue(path);
+        }
+      }
     }
-    if (found.some((path) => path.indexOf("vendor/three/") === 0) && manifest && manifest.items) {
-      Object.keys(manifest.items).forEach((id) => {
-        (manifest.items[id].files || []).forEach((path) => {
-          if (path.indexOf("vendor/three/") === 0) add(path);
+
+    const bases = [folder + "/index.html", folder + "/"];
+    for (const pattern of patterns) {
+      for (const token of tokens) {
+        const built = applyPattern(pattern, token);
+        if (!built) continue;
+        for (const base of bases) {
+          const path = resolveRef(base, built);
+          if (path && await addIfPresent(path)) enqueue(path);
+        }
+        if (found.length >= DISCOVER_LIMIT) break;
+      }
+    }
+
+    while (queue.length && found.length < DISCOVER_LIMIT) {
+      const current = queue.shift();
+      if (crawled[current]) continue;
+      crawled[current] = 1;
+      let text = null;
+      try { text = await readText(current); } catch (e) { text = null; }
+      if (!text) continue;
+      const rawRefs = extractRawRefs(text);
+      for (const ref of rawRefs) {
+        const candidates = resolveCandidates(item, current, ref);
+        for (const path of candidates) {
+          if (await addIfPresent(path)) enqueue(path);
+        }
+      }
+    }
+
+    if (found.some((path) => path.indexOf("vendor/three/") === 0)) {
+      await addIfPresent("vendor/three/build/three.module.js");
+      if (manifest && manifest.items) {
+        Object.keys(manifest.items).forEach((id) => {
+          (manifest.items[id].files || []).forEach((path) => {
+            if (path.indexOf("vendor/three/") === 0) {
+              add(path);
+              enqueue(path);
+            }
+          });
         });
-      });
+      }
     }
     return found;
   }
@@ -289,34 +466,39 @@
       seen[path] = true;
       files.push(path);
     }
-    if (info) urlsForPack(info).forEach(add);
     if (navigator.onLine !== false && !netDown) {
       try {
         const live = await discoverFiles(item);
-        for (const path of live) {
-          if (seen[cleanPath(path)]) continue;
-          if (!looksLikeAssetPath(path)) continue;
-          const fp = await liveFingerprint(path);
-          if (fp) add(path);
-        }
+        live.forEach(add);
       } catch (e) {}
+      if (info) {
+        for (const path of urlsForPack(info)) {
+          if (seen[cleanPath(path)]) continue;
+          if (/\/$/.test(path) || await liveFingerprint(path)) add(path);
+        }
+      }
+    } else if (info) {
+      urlsForPack(info).forEach(add);
     }
     if (!files.length) throw new Error("Could not find the files for " + item.title + ".");
-    let bytes = info && info.bytes ? info.bytes : 0;
-    if (!bytes && navigator.onLine !== false && !netDown) {
+    let bytes = 0;
+    if (navigator.onLine !== false && !netDown) {
       for (const path of files) {
         if (/\/$/.test(path)) continue;
         const fp = await liveFingerprint(path);
         if (fp && fp.bytes) bytes += fp.bytes;
       }
     }
+    if (!bytes && info && info.bytes) bytes = info.bytes;
     const pack = {
       id: item.id,
       title: item.title,
       files: files,
-      aliases: info && info.aliases ? info.aliases : [],
+      aliases: info && info.aliases ? info.aliases : (folderOf(item) && item.type !== "printable" && item.type !== "video" ? [folderOf(item) + "/", folderOf(item) + "/index.html"] : []),
       bytes: bytes,
-      version: info && info.version ? info.version : ("live-" + files.length + "-" + bytes)
+      version: info && info.version && files.every((path) => urlsForPack(info).indexOf(path) !== -1) && urlsForPack(info).every((path) => files.indexOf(path) !== -1 || /\/$/.test(path))
+        ? info.version
+        : ("live-" + files.length + "-" + bytes)
     };
     discovered[item.id] = pack;
     return pack;
@@ -336,12 +518,20 @@
       const savedFiles = saved.files || [];
       let stale = pack.files.some((path) => savedFiles.indexOf(path) === -1 && !/\/$/.test(path));
       const prints = saved.fingerprints || {};
-      if (!stale && Object.keys(prints).length) {
+      if (!stale) {
         for (const path of savedFiles) {
-          if (/\/$/.test(path) || !prints[path]) continue;
+          if (/\/$/.test(path)) continue;
           const live = await liveFingerprint(path);
           if (!live) continue;
-          if (fingerprintChanged(prints[path], live)) { stale = true; break; }
+          if (prints[path]) {
+            if (fingerprintChanged(prints[path], live)) { stale = true; break; }
+          } else if (live.lastModified && saved.updatedAt) {
+            const modified = Date.parse(live.lastModified);
+            if (modified && modified > saved.updatedAt + 2000) { stale = true; break; }
+          } else if (live.bytes && saved.bytes && live.bytes !== saved.bytes && savedFiles.length <= 3) {
+            stale = true;
+            break;
+          }
         }
       }
       if (!!saved.stale !== !!stale) {
@@ -1072,7 +1262,8 @@
       if (!manifest) await loadManifest();
       const cache = await openCache(SHELL_CACHE);
       const files = (manifest.shell && manifest.shell.files) || [];
-      for (const path of files.concat(["./", "index.html"])) {
+      const cardImages = catalogItems().map((item) => item.img).filter(Boolean);
+      for (const path of files.concat(["./", "index.html"], cardImages)) {
         try {
           const res = await fetch(abs(path), { cache: "reload" });
           if (res.ok) await cache.put(abs(path), res);
@@ -1091,6 +1282,12 @@
     renderManager: renderManager,
     downloadPack: downloadPack,
     removePack: removePack,
+    resolvePack: async function (id) {
+      const item = itemById(id);
+      if (!item) throw new Error("This item is not in the catalog.");
+      delete discovered[id];
+      return resolvePack(item);
+    },
     completedItems: completedItems,
     onChange: function (fn) { listeners.push(fn); },
     ready: null

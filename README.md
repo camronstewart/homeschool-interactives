@@ -31,9 +31,13 @@ Each activity can be saved for offline use from the activity itself, from its li
 
 ## Offline downloads
 
-Parents can open **Offline downloads** from Home (`#offline`) and save selected apps, printables, or videos to an iPad. The site does not download the full library automatically.
+Parents can open **Offline downloads** from Home (`#offline`) and save selected apps, printables, or videos to an iPad. The site does not download the full library automatically. The whole site stays one installable web app.
 
-After adding or changing a catalog app, printable, or video, rebuild the offline file list and commit the result:
+**Standing requirement:** every item listed in [`catalog.js`](catalog.js) must be available to download for offline use, including items added later. That covers apps, games, printable PDFs, videos, and any other catalog type. Later additions inside an existing item — a new poem, picture, audio clip, script, font, or other asset — must also be included, and a previously saved copy must show as an update. Do not rely on someone remembering a manual publish step.
+
+The download screen reads the live catalog and the live pages. It follows linked files and reconstructs common dynamic paths such as `audio/` + id + `.mp3` or `img/` + name. A new catalog item can be downloaded even if `offline-manifest.json` was not rebuilt. Shared Home files used by activities are included with each activity download.
+
+Rebuilding the manifest is still useful because it publishes exact sizes quickly:
 
 ```bash
 node scripts/build-offline-manifest.js
@@ -41,7 +45,12 @@ node scripts/build-offline-manifest.js
 
 That script reads `catalog.js` and includes every file in each app folder, plus printable PDFs, video MP4s, card pictures, shared Home files, and the local three.js bundle used by the 3D pages. The small Home shell, including card pictures, is cached automatically so the catalog can open offline. Full activities are saved only when a parent downloads them.
 
-Rebuilding the manifest is still the reliable way to publish exact sizes and every file in a folder. If a push to `main` forgets that step, Offline downloads still works: a new catalog item can be downloaded by reading the live pages, and a saved item is marked for update when its live files no longer match what was stored. New Poetry Corner poems, printables, or a life-of-Christ timeline page should still get a manifest rebuild before deploy.
+After adding or changing catalog content, run the offline download test:
+
+```bash
+npm install
+npm run test:offline
+```
 
 Utah Valley in 3D and A Real Dutch Windmill load three.js from `vendor/three/` so those pages can run without a CDN.
 

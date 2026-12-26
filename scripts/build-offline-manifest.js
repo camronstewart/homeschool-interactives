@@ -5,9 +5,10 @@
      node scripts/build-offline-manifest.js
 
    GitHub Pages serves the committed manifest as a static file. The download
-   screen reads it for sizes and file lists. If this rebuild is skipped, the
-   download screen can still discover a new catalog item from the live pages
-   and can mark a saved item for update when its files changed.
+   screen reads it for sizes and file lists. Rebuilding is helpful, but it is
+   not required for a new catalog item to be downloadable: offline.js discovers
+   live files, including dynamically loaded images, audio, scripts, and later
+   additions to an existing item.
 */
 "use strict";
 
@@ -50,6 +51,7 @@ const SHARED_APP_FILES = [
   "site-home.js",
   "catalog.js",
   "offline.js",
+  "pwa.js",
   "favicon.ico",
   "favicon.svg",
   "apple-touch-icon.png",
