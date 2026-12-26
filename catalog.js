@@ -917,6 +917,34 @@ window.SHR_CATALOG = {
   ],
   "printables": [
     {
+      "id": "life-of-jesus-christ-timeline",
+      "slug": "life-of-jesus-christ-timeline",
+      "title": "Life of Jesus Christ Timeline",
+      "summary": "Sorting board, untitled picture cards, and matching cards for placing and retelling actual events from the New Testament and the Book of Mormon, with a parent guide and answer key.",
+      "month": null,
+      "type": "printable",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "kids": [
+        "family",
+        "eliza",
+        "ian",
+        "luke",
+        "theo"
+      ],
+      "pages": 11,
+      "tag": "Gospel · Anytime",
+      "strand": "Gospel & Scriptures",
+      "href": "printables/life-of-jesus-christ-timeline.pdf",
+      "img": "printables/thumbs/life-of-jesus-christ-timeline.jpg",
+      "icon": "🖨️",
+      "alsoGospel": true
+    },
+    {
       "id": "advent-2026-all",
       "slug": "advent-2026-all",
       "title": "Advent 2026: All Four Sundays",
@@ -1419,6 +1447,26 @@ window.SHR_CATALOG = {
       "strand": "Family History · October",
       "href": "printables/american-heritage-packet.pdf",
       "img": "printables/thumbs/american-heritage-packet.jpg",
+      "icon": "🖨️"
+    },
+    {
+      "id": "poetry-corner-family-packet",
+      "slug": "poetry-corner-family-packet",
+      "title": "Poetry Corner Family Packet",
+      "summary": "Copywork pages and Friday poetry-tea read-aloud pages for all 12 months of Poetry Corner.",
+      "month": null,
+      "type": "printable",
+      "ages": [
+        "family"
+      ],
+      "kids": [
+        "family"
+      ],
+      "pages": 48,
+      "tag": "Poetry & Recitation · Anytime",
+      "strand": "Poetry & Recitation · Anytime",
+      "href": "printables/poetry-corner-family-packet.pdf",
+      "img": "printables/thumbs/poetry-corner-family-packet.jpg",
       "icon": "🖨️"
     }
   ],
