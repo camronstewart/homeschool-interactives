@@ -1,9 +1,9 @@
 {
   "brand": "Stewart Homeschooling Resources",
-  "generatedAt": "2026-12-26T16:55:58.407Z",
+  "generatedAt": "2026-12-26T17:04:12.517Z",
   "shell": {
-    "version": "15ecd5565c300a11",
-    "bytes": 11032806,
+    "version": "f7bab5c9eef308ff",
+    "bytes": 11140239,
     "files": [
       "app.js",
       "apple-touch-icon.png",
@@ -65,10 +65,12 @@
       "printables/thumbs/ian-treasure-sums-add-subtract-within-20.jpg",
       "printables/thumbs/king-arthur-knighting-ceremony-guide.jpg",
       "printables/thumbs/king-arthur-round-table-night-guide.jpg",
+      "printables/thumbs/life-of-jesus-christ-timeline.jpg",
       "printables/thumbs/luke-coat-of-arms.jpg",
       "printables/thumbs/luke-knighthood-certificate.jpg",
       "printables/thumbs/luke-knights-code-copywork.jpg",
       "printables/thumbs/luke-shape-friends-shapes-and-counting.jpg",
+      "printables/thumbs/poetry-corner-family-packet.jpg",
       "printables/thumbs/theo-shield-coloring.jpg",
       "prophets-birth/screenshot.jpg",
       "rhythm-echo/screenshot.jpg",
@@ -156,8 +158,8 @@
       "type": "app",
       "href": "poetry-corner/",
       "img": "poetry-corner/screenshot.jpg",
-      "version": "92310191e9deed4f",
-      "bytes": 2805403,
+      "version": "b37c553dba6d6e00",
+      "bytes": 2835167,
       "files": [
         "apple-touch-icon.png",
         "favicon.ico",
@@ -3234,6 +3236,20 @@
         "windmill/index.html"
       ]
     },
+    "life-of-jesus-christ-timeline": {
+      "id": "life-of-jesus-christ-timeline",
+      "title": "Life of Jesus Christ Timeline",
+      "type": "printable",
+      "href": "printables/life-of-jesus-christ-timeline.pdf",
+      "img": "printables/thumbs/life-of-jesus-christ-timeline.jpg",
+      "version": "e37635a54e4f4ed3",
+      "bytes": 5507808,
+      "files": [
+        "printables/life-of-jesus-christ-timeline.pdf",
+        "printables/thumbs/life-of-jesus-christ-timeline.jpg"
+      ],
+      "aliases": []
+    },
     "advent-2026-all": {
       "id": "advent-2026-all",
       "title": "Advent 2026: All Four Sundays",
@@ -3581,6 +3597,20 @@
       "files": [
         "printables/american-heritage-packet.pdf",
         "printables/thumbs/american-heritage-packet.jpg"
+      ],
+      "aliases": []
+    },
+    "poetry-corner-family-packet": {
+      "id": "poetry-corner-family-packet",
+      "title": "Poetry Corner Family Packet",
+      "type": "printable",
+      "href": "printables/poetry-corner-family-packet.pdf",
+      "img": "printables/thumbs/poetry-corner-family-packet.jpg",
+      "version": "68c2e6c11a21a05c",
+      "bytes": 1000451,
+      "files": [
+        "printables/poetry-corner-family-packet.pdf",
+        "printables/thumbs/poetry-corner-family-packet.jpg"
       ],
       "aliases": []
     },

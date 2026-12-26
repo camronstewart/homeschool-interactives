@@ -5,8 +5,9 @@
      node scripts/build-offline-manifest.js
 
    GitHub Pages serves the committed manifest as a static file. The download
-   screen reads it for sizes and file lists, so a new catalog item is included
-   on the next deploy after this script is run.
+   screen reads it for sizes and file lists. If this rebuild is skipped, the
+   download screen can still discover a new catalog item from the live pages
+   and can mark a saved item for update when its files changed.
 */
 "use strict";
 

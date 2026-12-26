@@ -73,14 +73,15 @@
 
   function isComplete(id) {
     const s = packState(id);
-    const info = packInfo(id);
-    return s.status === "complete" && (!info || s.version === info.version);
+    return s.status === "complete" && !needsUpdate(id);
   }
 
   function needsUpdate(id) {
     const s = packState(id);
+    if (s.status !== "complete") return false;
+    if (s.stale) return true;
     const info = packInfo(id);
-    return s.status === "complete" && info && s.version !== info.version;
+    return !!(info && s.version && info.version && s.version !== info.version);
   }
 
   async function loadManifest() {
@@ -111,13 +112,242 @@
     return paths;
   }
 
+  const SHARED_APP_FILES = [
+    "site-home.css",
+    "site-home.js",
+    "favicon.ico",
+    "favicon.svg",
+    "apple-touch-icon.png",
+    "manifest.webmanifest",
+    "site.webmanifest"
+  ];
+  const discovered = {};
+
+  function folderOf(item) {
+    const href = String((item && (item.href || item.slug)) || "").replace(/\/+$/, "");
+    return href.split("/")[0] || "";
+  }
+
+  function cleanPath(path) {
+    return String(path || "").replace(/^\.\//, "").split("#")[0].split("?")[0];
+  }
+
+  function resolveRef(fromFile, ref) {
+    if (!ref || /^(data:|blob:|mailto:|javascript:)/i.test(ref) || ref.charAt(0) === "#") return null;
+    if (/^https?:/i.test(ref)) {
+      try {
+        const url = new URL(ref);
+        if (url.origin !== location.origin) return null;
+        const root = new URL(siteRoot(), location.href);
+        if (url.pathname.indexOf(root.pathname) !== 0) return null;
+        return cleanPath(url.pathname.slice(root.pathname.length));
+      } catch (e) { return null; }
+    }
+    try {
+      const base = new URL(fromFile, new URL(siteRoot(), location.href));
+      const url = new URL(ref, base);
+      const root = new URL(siteRoot(), location.href);
+      if (url.origin !== root.origin || url.pathname.indexOf(root.pathname) !== 0) return null;
+      return cleanPath(url.pathname.slice(root.pathname.length));
+    } catch (e) { return null; }
+  }
+
+  function allowedDiscovery(item, path) {
+    if (!path || path.indexOf("..") !== -1) return false;
+    if (item.type === "printable" || item.type === "video") return path === item.href || path === item.img;
+    const folder = folderOf(item);
+    if (folder && path.indexOf(folder + "/") === 0) return true;
+    if (SHARED_APP_FILES.indexOf(path) !== -1) return true;
+    if (path.indexOf("vendor/three/") === 0) return true;
+    if (path.indexOf("printables/") === 0 || path.indexOf("videos/") === 0) return true;
+    return false;
+  }
+
+  function extractRefs(fromFile, text) {
+    const refs = [];
+    const patterns = [
+      /(?:src|href)=["']([^"']+)["']/gi,
+      /url\(\s*["']?([^"')]+)["']?\s*\)/gi,
+      /["']((?:\.\.?\/)?[\w./-]+\.(?:html|js|css|json|png|jpe?g|webp|gif|svg|mp3|mp4|pdf|woff2?|glb|hdr|wasm))["']/gi
+    ];
+    patterns.forEach((re) => {
+      let match;
+      while ((match = re.exec(text))) refs.push(match[1]);
+    });
+    return refs.map((ref) => resolveRef(fromFile, ref)).filter(Boolean);
+  }
+
+  async function readText(path) {
+    const res = await fetch(abs(path), { cache: "no-store" });
+    if (!res.ok) return null;
+    return res.text();
+  }
+
+  async function discoverFiles(item) {
+    const found = [];
+    const seen = {};
+    function add(path) {
+      path = cleanPath(path);
+      if (!path || seen[path] || !allowedDiscovery(item, path)) return;
+      seen[path] = true;
+      found.push(path);
+    }
+    if (item.img) add(item.img);
+    if (item.type === "printable" || item.type === "video") {
+      if (item.href) add(item.href);
+      return found;
+    }
+    const folder = folderOf(item);
+    const queue = [];
+    if (item.href) {
+      add(folder + "/");
+      add(folder + "/index.html");
+      queue.push(folder + "/index.html");
+    }
+    SHARED_APP_FILES.forEach(add);
+    const audioManifest = folder + "/audio/manifest.json";
+    try {
+      const audioText = await readText(audioManifest);
+      if (audioText) {
+        add(audioManifest);
+        queue.push(audioManifest);
+      }
+    } catch (e) {}
+
+    while (queue.length && found.length < 500) {
+      const current = queue.shift();
+      if (!/\.(html|css|js|json|webmanifest)$/i.test(current) && current.slice(-1) !== "/") continue;
+      let text = null;
+      try { text = await readText(current === folder + "/" ? folder + "/index.html" : current); } catch (e) { text = null; }
+      if (!text) continue;
+      if (/\.json$/i.test(current)) {
+        try {
+          const json = JSON.parse(text);
+          const list = Array.isArray(json) ? json : (json && Array.isArray(json.available) ? json.available : []);
+          list.forEach((name) => {
+            const file = String(name).replace(/^.*\//, "");
+            const dir = current.replace(/\/[^/]+$/, "/");
+            add(dir + file);
+          });
+        } catch (e) {}
+      }
+      extractRefs(current === folder + "/" ? folder + "/index.html" : current, text).forEach((path) => {
+        const before = found.length;
+        add(path);
+        if (found.length !== before && /\.(html|css|js|json|webmanifest)$/i.test(path)) queue.push(path);
+      });
+    }
+    if (found.some((path) => path.indexOf("vendor/three/") === 0) && manifest && manifest.items) {
+      Object.keys(manifest.items).forEach((id) => {
+        (manifest.items[id].files || []).forEach((path) => {
+          if (path.indexOf("vendor/three/") === 0) add(path);
+        });
+      });
+    }
+    return found;
+  }
+
+  async function liveFingerprint(path) {
+    let res = null;
+    try { res = await fetch(abs(path), { method: "HEAD", cache: "no-store" }); } catch (e) { res = null; }
+    if (!res || !res.ok) {
+      try { res = await fetch(abs(path), { cache: "no-store" }); } catch (e) { return null; }
+    }
+    if (!res || !res.ok) return null;
+    return {
+      etag: res.headers.get("etag") || "",
+      lastModified: res.headers.get("last-modified") || "",
+      bytes: Number(res.headers.get("content-length") || 0)
+    };
+  }
+
+  function fingerprintChanged(saved, live) {
+    if (!saved || !live) return true;
+    if (saved.etag && live.etag) return saved.etag !== live.etag;
+    if (saved.lastModified && live.lastModified && saved.lastModified !== live.lastModified) return true;
+    if (saved.bytes && live.bytes && saved.bytes !== live.bytes) return true;
+    return false;
+  }
+
+  async function resolvePack(item) {
+    if (discovered[item.id] && discovered[item.id].files) return discovered[item.id];
+    const info = packInfo(item.id);
+    const files = [];
+    const seen = {};
+    function add(path) {
+      path = cleanPath(path);
+      if (!path || seen[path]) return;
+      seen[path] = true;
+      files.push(path);
+    }
+    if (info) urlsForPack(info).forEach(add);
+    if (navigator.onLine !== false && !netDown) {
+      try {
+        const live = await discoverFiles(item);
+        live.forEach(add);
+      } catch (e) {}
+    }
+    if (!files.length) throw new Error("Could not find the files for " + item.title + ".");
+    let bytes = info && info.bytes ? info.bytes : 0;
+    if (!bytes && navigator.onLine !== false && !netDown) {
+      for (const path of files) {
+        if (/\/$/.test(path)) continue;
+        const fp = await liveFingerprint(path);
+        if (fp && fp.bytes) bytes += fp.bytes;
+      }
+    }
+    const pack = {
+      id: item.id,
+      title: item.title,
+      files: files,
+      aliases: info && info.aliases ? info.aliases : [],
+      bytes: bytes,
+      version: info && info.version ? info.version : ("live-" + files.length + "-" + bytes)
+    };
+    discovered[item.id] = pack;
+    return pack;
+  }
+
+  async function revalidateSaved() {
+    if (navigator.onLine === false || netDown) return;
+    const ids = Object.keys(state.packs);
+    let changed = false;
+    for (const id of ids) {
+      const saved = state.packs[id];
+      const item = itemById(id);
+      if (!saved || saved.status !== "complete" || !item) continue;
+      delete discovered[id];
+      let pack;
+      try { pack = await resolvePack(item); } catch (e) { continue; }
+      const savedFiles = saved.files || [];
+      let stale = pack.files.some((path) => savedFiles.indexOf(path) === -1 && !/\/$/.test(path));
+      const prints = saved.fingerprints || {};
+      if (!stale && Object.keys(prints).length) {
+        for (const path of savedFiles) {
+          if (/\/$/.test(path) || !prints[path]) continue;
+          const live = await liveFingerprint(path);
+          if (!live) continue;
+          if (fingerprintChanged(prints[path], live)) { stale = true; break; }
+        }
+      }
+      if (!!saved.stale !== !!stale) {
+        saved.stale = !!stale;
+        changed = true;
+      }
+    }
+    if (changed) saveState();
+  }
+
   async function downloadPack(id, opts) {
     const update = !!(opts && opts.update);
     if (busyId) throw new Error("Another download is already running.");
-    if (!manifest) await loadManifest();
-    const info = packInfo(id);
+    if (!manifest) {
+      try { await loadManifest(); } catch (e) { manifest = { items: {}, shell: { files: [] } }; }
+    }
     const item = itemById(id);
-    if (!info || !item) throw new Error("This item is not in the offline file list yet. Refresh after the next site update.");
+    if (!item) throw new Error("This item is not in the catalog.");
+    delete discovered[id];
+    const info = await resolvePack(item);
 
     if (navigator.storage && navigator.storage.estimate) {
       try {
@@ -138,8 +368,10 @@
     abortCtl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const signal = abortCtl ? abortCtl.signal : undefined;
     const cache = await openCache(FILE_CACHE);
-    const paths = urlsForPack(info);
+    const paths = info.files.slice();
+    (info.aliases || []).forEach((p) => { if (paths.indexOf(p) === -1) paths.push(p); });
     const already = {};
+    const fingerprints = {};
     if (!update) {
       for (const path of paths) {
         const hit = await cache.match(abs(path));
@@ -181,7 +413,13 @@
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
           const res = await fetchFile(path, signal);
+          fingerprints[path] = {
+            etag: res.headers.get("etag") || "",
+            lastModified: res.headers.get("last-modified") || "",
+            bytes: Number(res.headers.get("content-length") || 0)
+          };
           const buf = await res.arrayBuffer();
+          if (!fingerprints[path].bytes) fingerprints[path].bytes = buf.byteLength;
           const stored = new Response(buf, {
             status: 200,
             headers: {
@@ -234,6 +472,9 @@
         state.packs[id].bytesDone = info.bytes;
         state.packs[id].filesDone = paths.length;
         state.packs[id].files = paths.slice();
+        state.packs[id].fingerprints = fingerprints;
+        state.packs[id].stale = false;
+        state.packs[id].bytes = bytesDone || info.bytes;
       }
     } catch (err) {
       const aborted = abortCtl && abortCtl.signal.aborted;
@@ -342,12 +583,14 @@
       const pct = s.filesTotal ? Math.round((s.filesDone / s.filesTotal) * 100) : 0;
       return "Downloading " + pct + "% · " + formatSize(s.bytesDone) + " of " + formatSize(s.bytes);
     }
-    if (needsUpdate(id)) return "Update available · " + formatSize((packInfo(id) || {}).bytes);
+    if (needsUpdate(id)) return "Update available · " + formatSize(s.bytes || (packInfo(id) || {}).bytes);
     if (s.status === "complete") return "Saved on this device · " + formatSize(s.bytes || (packInfo(id) || {}).bytes);
     if (s.status === "partial") return "Incomplete download · " + (s.error || "Tap Resume");
     if (s.status === "error") return s.error || "Download failed";
     const info = packInfo(id);
-    return info ? formatSize(info.bytes) : "Size unavailable";
+    if (info) return formatSize(info.bytes);
+    if (discovered[id] && discovered[id].bytes) return formatSize(discovered[id].bytes);
+    return "Ready to download";
   }
 
   function rowHtml(item) {
@@ -369,8 +612,7 @@
       actions = '<button type="button" class="off-btn primary" data-off-download="' + item.id + '">Resume</button>' +
         '<button type="button" class="off-btn danger" data-off-remove="' + item.id + '">Remove</button>';
     } else {
-      actions = '<button type="button" class="off-btn primary" data-off-download="' + item.id + '"' +
-        (info ? "" : " disabled") + ">Download</button>";
+      actions = '<button type="button" class="off-btn primary" data-off-download="' + item.id + '">Download</button>';
     }
     return '<article class="off-row" data-off-id="' + item.id + '">' +
       '<img src="' + item.img + '" alt="">' +
@@ -398,10 +640,11 @@
   async function renderManager(root) {
     if (!root) return;
     if (!manifest) {
-      try { await loadManifest(); } catch (e) {
-        root.innerHTML = '<p class="empty">Connect to the internet once so this page can read download sizes.</p>';
-        return;
-      }
+      try { await loadManifest(); } catch (e) { manifest = { items: {}, shell: { files: [] } }; }
+    }
+    if (navigator.onLine !== false && !netDown && Date.now() - (renderManager.checkedAt || 0) > 15000) {
+      renderManager.checkedAt = Date.now();
+      revalidateSaved().then(function () { paint(); }).catch(function () {});
     }
     const store = await storageText();
     const saved = catalogItems().filter((x) => packState(x.id).status === "complete").length;
@@ -607,7 +850,8 @@
     } else run();
   }
 
-  window.addEventListener("online", function () { probeNetwork(); paint(); });
+  window.addEventListener("online", function () { probeNetwork(); renderManager.checkedAt = 0; paint(); });
+  window.addEventListener("pageshow", function () { renderManager.checkedAt = 0; paint(); });
   window.addEventListener("offline", function () { netDown = true; paint(); });
   document.addEventListener("shr:rendered", () => {
     const manager = document.getElementById("offlineManager");
@@ -619,7 +863,7 @@
   api.ready = (async function () {
     probeNetwork();
     await registerWorker();
-    try { await loadManifest(); } catch (e) {}
+    try { await loadManifest(); } catch (e) { manifest = { items: {}, shell: { files: [] } }; }
     precacheShell();
     saveState();
     probeNetwork();

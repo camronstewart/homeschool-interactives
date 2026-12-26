@@ -31,7 +31,9 @@ After adding or changing a catalog app, printable, or video, rebuild the offline
 node scripts/build-offline-manifest.js
 ```
 
-That script reads `catalog.js` and includes every file in each app folder, plus printable PDFs, video MP4s, card pictures, shared Home files, and the local three.js bundle used by the 3D pages. The small Home shell, including card pictures, is cached automatically so the catalog can open offline. Full activities are saved only when a parent downloads them. New Poetry Corner poems, printables, or a life-of-Christ timeline page are picked up the same way: add them to the catalog (and their folders), then rerun the script before deploy.
+That script reads `catalog.js` and includes every file in each app folder, plus printable PDFs, video MP4s, card pictures, shared Home files, and the local three.js bundle used by the 3D pages. The small Home shell, including card pictures, is cached automatically so the catalog can open offline. Full activities are saved only when a parent downloads them.
+
+Rebuilding the manifest is still the reliable way to publish exact sizes and every file in a folder. If a push to `main` forgets that step, Offline downloads still works: a new catalog item can be downloaded by reading the live pages, and a saved item is marked for update when its live files no longer match what was stored. New Poetry Corner poems, printables, or a life-of-Christ timeline page should still get a manifest rebuild before deploy.
 
 Utah Valley in 3D and A Real Dutch Windmill load three.js from `vendor/three/` so those pages can run without a CDN.
 
