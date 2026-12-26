@@ -52,11 +52,14 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 }
 .brand {
   margin: 0;
-  color: #fff8ea;
+  color: #fffdf6;
   font-weight: 800;
   font-size: 13px;
   letter-spacing: .02em;
-  text-shadow: 0 1px 8px rgba(0,0,0,.45);
+  background: rgba(22, 28, 24, .82);
+  padding: 6px 10px;
+  border-radius: 12px;
+  line-height: 1.2;
 }
 .top-actions { display: flex; gap: 8px; align-items: center; }
 
@@ -68,10 +71,17 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 
 .foot {
   text-align: center;
-  color: #f4ead6;
+  color: #fffdf6;
   padding: 8px 16px 18px;
 }
-.foot p { margin: 8px 0 0; font-size: 13px; }
+.foot p {
+  display: inline-block;
+  margin: 8px 0 0;
+  font-size: 13px;
+  background: rgba(22, 28, 24, .82);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
 
 h1, h2, .prompt {
   font-family: "Fraunces", Georgia, serif;
@@ -80,8 +90,16 @@ h1, h2, .prompt {
 }
 h1 { margin: 0; font-size: clamp(34px, 8vw, 58px); color: #fff8ea; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
 .flavor { margin: 4px 0 0; font-family: "IMFell", Georgia, serif; font-style: italic; color: #f0d48a; font-size: 20px; }
-.prompt { margin: 0 0 12px; font-size: clamp(24px, 5vw, 34px); color: #fff8ea; text-shadow: 0 2px 12px rgba(0,0,0,.35); text-align: center; }
-.sub { margin: 0 0 14px; text-align: center; color: #f7efe0; }
+.prompt { margin: 0 0 12px; font-size: clamp(24px, 5vw, 34px); color: #fffdf6; text-shadow: 0 2px 12px rgba(0,0,0,.45); text-align: center; }
+.sub {
+  display: table;
+  margin: 0 auto 14px;
+  text-align: center;
+  color: #fffdf6;
+  background: rgba(22, 28, 24, .82);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
 
 .hero { text-align: center; padding: 8px 0 6px; }
 
@@ -92,8 +110,9 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 58px); color: #fff8ea; text-shadow: 
 .pick-row { grid-template-columns: 1fr 1fr; margin-top: 16px; }
 .level-grid { grid-template-columns: 1fr 1fr; }
 .choice-grid { grid-template-columns: 1fr 1fr; }
-.choice-grid.three { grid-template-columns: repeat(3, 1fr); }
-.period-grid { grid-template-columns: 1fr 1fr 1fr; margin-top: 10px; }
+.choice-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.choice-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.period-grid { grid-template-columns: 1fr; margin-top: 10px; }
 
 .pic-btn, .level-btn, .choice-btn, .period-btn, .big-btn, .play-btn, .icon-btn, .text-btn {
   border: 0;
@@ -138,18 +157,22 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 58px); color: #fff8ea; text-shadow: 
 .choice-btn.bad, .period-btn.bad { outline: 4px solid #8f4230; background: #f7e9e4; }
 
 .art-frame {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   margin: 0 auto 12px;
-  max-width: 640px;
-  padding: 10px;
+  padding: 8px;
   border-radius: 18px;
   background: linear-gradient(145deg, #efe4ce, #d9c49a);
   box-shadow: 0 14px 30px rgba(0,0,0,.28);
 }
 .art-frame img {
-  width: 100%;
-  max-height: min(34vh, 300px);
-  object-fit: contain;
-  background: #1a140f;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 720px);
+  max-height: min(56vh, 460px);
+  background: transparent;
   border-radius: 8px;
 }
 
@@ -197,8 +220,16 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 58px); color: #fff8ea; text-shadow: 
   object-position: top center;
   border: 3px solid #b8863b;
 }
-.who strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 28px; color: #fff8ea; }
-.who span { color: #f0d48a; }
+.who strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 28px; color: #fffdf6; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.who span {
+  display: inline-block;
+  margin-top: 4px;
+  color: #fffdf6;
+  background: rgba(22, 28, 24, .82);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 14px;
+}
 
 .row-actions {
   display: flex;
@@ -208,7 +239,7 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 58px); color: #fff8ea; text-shadow: 
   margin-top: 12px;
 }
 .big-btn, .period-btn {
-  min-height: 56px;
+  min-height: 52px;
   padding: 12px 18px;
   border-radius: 16px;
   background: #2a4256;
@@ -223,10 +254,10 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 58px); color: #fff8ea; text-shadow: 
 }
 .big-btn.gold { background: #b8863b; }
 .big-btn.soft, .text-btn {
-  background: rgba(255,250,240,.88);
+  background: rgba(255,250,240,.94);
   color: var(--ink);
   border-radius: 999px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 14px;
 }
 .icon-btn {
@@ -279,120 +310,77 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 58px); color: #fff8ea; text-shadow: 
 .credits p { font-weight: 600; }
 
 @media (max-width: 640px) {
-  .topbar { padding-top: calc(max(8px, env(safe-area-inset-top)) + 52px); }
+  html.shr-home-on .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      ". actions"
+      "brand brand";
+    align-items: center;
+    padding-top: calc(max(8px, env(safe-area-inset-top)) + 58px) !important;
+    padding-left: 12px !important;
+    padding-right: 12px;
+    gap: 8px;
+  }
+  .brand {
+    grid-area: brand;
+    justify-self: start;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .top-actions { grid-area: actions; }
   .prompt { margin-bottom: 8px; font-size: 26px; }
   .choice-grid { gap: 8px; }
-  .choice-grid.three { grid-template-columns: repeat(3, 1fr); }
-  .choice-grid.three .choice-btn { min-height: 0; padding: 6px; }
-  .choice-grid.three .choice-btn img { width: 78px; height: 78px; }
-  .choice-grid.three .choice-btn span { font-size: 13px; margin-top: 4px; }
-  .art-frame { padding: 8px; margin-bottom: 8px; }
-  .art-frame img { max-height: 22vh; }
-  .choice-btn { min-height: 0; padding: 8px; }
-  .choice-btn img { width: 88px; height: 88px; }
-  .choice-btn span { font-size: 16px; margin-top: 6px; }
+  .choice-grid.cols-3 .choice-btn,
+  .choice-grid.cols-4 .choice-btn { min-height: 48px; padding: 6px 4px; }
+  .choice-grid.cols-3 .choice-btn img,
+  .choice-grid.cols-4 .choice-btn img { width: 52px; height: 52px; }
+  .choice-grid.cols-3 .choice-btn span,
+  .choice-grid.cols-4 .choice-btn span { font-size: 12px; margin-top: 4px; line-height: 1.15; }
+  .art-frame { padding: 6px; margin-bottom: 8px; }
+  .art-frame img { max-height: min(46vh, 340px); max-width: calc(100vw - 40px); }
+  .choice-btn { min-height: 48px; padding: 8px; }
+  .choice-btn img { width: 72px; height: 72px; }
+  .choice-btn span { font-size: 15px; margin-top: 6px; }
   .play-btn { width: 72px; height: 72px; font-size: 28px; }
   .pic-btn span, .level-btn span { font-size: 18px; }
-  .period-btn { min-height: 48px; padding: 8px 4px; font-size: 13px; }
+  .period-btn { min-height: 52px; padding: 10px 8px; font-size: 16px; }
+  .period-grid { grid-template-columns: 1fr; }
   .music-stage { padding: 10px; margin-bottom: 8px; }
   .clue { margin: 8px auto; padding: 10px 12px; font-size: 16px; }
   .dots { margin: 4px 0 8px; }
+  .stage { padding-bottom: 28px; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 12px; padding: 5px 8px; }
+  .art-frame img { max-height: min(42vh, 280px); }
+  .choice-grid.cols-4 .choice-btn img { width: 48px; height: 48px; }
+}
+@media (min-width: 641px) {
+  .period-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .choice-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .choice-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 760px) {
-  .choice-grid.three { grid-template-columns: repeat(3, 1fr); }
   .level-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* Keep every answer choice, and Expert period buttons, on screen. */
-@media (max-height: 900px) {
-  .stage.many .art-frame { margin-bottom: 8px; padding: 8px; }
-  .stage.many .art-frame img { max-height: min(20vh, 168px); }
-  .stage.many .choice-grid { gap: 8px; }
-  .stage.many .choice-btn { min-height: 0; padding: 6px; }
-  .stage.many .choice-btn img { width: 72px; height: 72px; }
-  .stage.many .choice-btn span { margin-top: 4px; font-size: 16px; }
-  .stage.many .prompt { margin-bottom: 6px; font-size: 26px; }
-  .stage.many .clue { margin: 6px auto; padding: 8px 10px; font-size: 16px; }
-  .stage.many .dots { margin: 2px 0 6px; }
-  .stage.expert .art-frame img { max-height: min(16vh, 140px); }
-  .stage.expert .choice-btn img { width: 64px; height: 64px; }
-  .stage.expert .period-grid { margin-top: 6px; gap: 8px; }
-  .stage.expert .period-btn { min-height: 44px; padding: 6px 4px; font-size: 14px; }
-  .stage.expert .sub { margin-bottom: 6px; }
-  .stage.expert .row-actions { margin-top: 8px; }
-  .stage.expert .music-stage { padding: 8px; margin-bottom: 8px; }
-  .stage.expert .play-btn { width: 64px; height: 64px; font-size: 26px; }
-}
-/* Short landscape screens: keep the painting and every choice fully on screen. */
-@media (max-height: 820px) and (min-width: 641px) {
-  .stage.quiz .art-frame { margin-bottom: 8px; padding: 8px; }
-  .stage.quiz .art-frame img { max-height: min(24vh, 188px); }
-  .stage.quiz .choice-btn { min-height: 0; padding: 8px; }
-  .stage.quiz .choice-btn img { width: 96px; height: 96px; }
-  .stage.quiz .choice-btn span { margin-top: 4px; font-size: 18px; }
-  .stage.quiz .prompt { margin-bottom: 6px; }
-  .stage.quiz .clue { margin: 6px auto; }
-  .stage.quiz.many .art-frame img { max-height: min(18vh, 150px); }
-  .stage.quiz.many .choice-btn img { width: 72px; height: 72px; }
-  .stage.quiz.expert .art-frame img { max-height: min(15vh, 128px); }
-  .stage.quiz.expert .choice-btn img { width: 60px; height: 60px; }
-}
-@media (max-width: 640px) {
-  .stage.expert .art-frame img { max-height: 13vh; }
-  .stage.expert .choice-btn img { width: 56px; height: 56px; }
-  .stage.expert .choice-btn span { font-size: 13px; margin-top: 3px; }
-  .stage.expert .prompt { font-size: 22px; }
-  .stage.expert .period-btn { min-height: 40px; font-size: 12px; }
-  .stage.expert .big-btn { min-height: 46px; padding: 8px 16px; }
-}
-/* iPad portrait is taller than the short-screen rules, so Expert art needs its own fit. */
-@media (min-width: 641px) and (max-width: 900px) and (min-height: 821px) {
-  .stage.quiz.expert .art-frame { margin-bottom: 8px; padding: 8px; }
-  .stage.quiz.expert .art-frame img { max-height: min(22vh, 200px); }
-  .stage.quiz.expert .choice-grid { gap: 8px; }
-  .stage.quiz.expert .choice-btn { min-height: 0; padding: 8px; }
-  .stage.quiz.expert .choice-btn img { width: 88px; height: 88px; }
-  .stage.quiz.expert .choice-btn span { margin-top: 4px; font-size: 18px; }
-  .stage.quiz.expert .prompt { margin-bottom: 6px; }
-  .stage.quiz.expert .clue { margin: 6px auto; }
-  .stage.quiz.expert .period-grid { margin-top: 6px; gap: 8px; }
-  .stage.quiz.expert .period-btn { min-height: 44px; padding: 6px 4px; font-size: 14px; }
-  .stage.quiz.expert .sub { margin-bottom: 6px; }
-  .stage.quiz.expert .row-actions { margin-top: 8px; }
-}
+/* Compact answer grids so every maker fits, while the painting stays large enough to study. */
+.stage.quiz.many .choice-grid { gap: 8px; }
+.stage.quiz.many .choice-btn { min-height: 48px; }
+.stage.quiz.cols-6 .choice-btn img,
+.stage.quiz.cols-8 .choice-btn img { width: 64px; height: 64px; }
+.stage.quiz.cols-6 .choice-btn span,
+.stage.quiz.cols-8 .choice-btn span { font-size: 14px; margin-top: 4px; }
+.stage.period-step .art-frame img { max-height: min(52vh, 420px); }
+.stage.period-step .period-grid { margin-top: 8px; }
 
-/* After an answer, keep the clue and every choice on screen. */
-.stage.answered .dots { margin: 2px 0 4px; }
-.stage.answered .prompt { margin-bottom: 4px; font-size: 24px; }
-.stage.answered .art-frame { margin-bottom: 6px; padding: 6px; }
-.stage.answered .art-frame img { max-height: min(16vh, 132px); }
-.stage.answered .music-stage { padding: 6px; margin-bottom: 6px; }
-.stage.answered .play-btn { width: 52px; height: 52px; font-size: 22px; }
-.stage.answered .feedback { margin-top: 6px; padding: 8px 10px; }
-.stage.answered .feedback h2 { margin: 0 0 2px; font-size: 22px; }
-.stage.answered .feedback p { margin: 4px 0; }
-.stage.answered .choice-grid { gap: 8px; margin-top: 8px; }
-.stage.answered .choice-btn { min-height: 0; padding: 6px; }
-.stage.answered .choice-btn img { width: 52px; height: 52px; }
-.stage.answered .choice-btn span { margin-top: 3px; font-size: 14px; }
-.stage.answered .period-grid { margin-top: 6px; gap: 6px; }
-.stage.answered .period-btn { min-height: 40px; padding: 6px 4px; font-size: 13px; }
-.stage.answered .sub { margin-bottom: 4px; }
-.stage.answered.expert .music-stage { padding: 4px 8px; }
-.stage.answered.expert .music-stage p { display: none; }
-.stage.answered.expert .play-btn { width: 44px; height: 44px; font-size: 18px; }
-.stage.answered.expert .feedback { margin-top: 4px; padding: 6px 8px; }
-.stage.answered.expert .choice-grid { gap: 6px; margin-top: 6px; }
-.stage.answered.expert .choice-btn { flex-direction: row; gap: 8px; padding: 4px 8px; }
-.stage.answered.expert .choice-btn img { width: 40px; height: 40px; }
-.stage.answered.expert .choice-btn span { margin-top: 0; }
-.stage.answered.expert .period-btn { min-height: 36px; }
+.stage.answered .art-frame img { max-height: min(36vh, 280px); }
+.stage.answered .feedback { margin-top: 8px; }
+.stage.answered .choice-btn { min-height: 48px; }
+.stage.answered .period-btn { min-height: 48px; }
 @media (max-width: 640px) {
-  .stage.answered .art-frame img { max-height: 12vh; }
-  .stage.answered .prompt { font-size: 22px; }
-  .stage.answered .feedback h2 { font-size: 20px; }
-  .stage.answered .choice-btn img { width: 48px; height: 48px; }
-  .stage.answered .choice-btn span { font-size: 13px; }
-  .stage.answered.expert .choice-btn { flex-direction: column; gap: 0; }
-  .stage.answered.expert .choice-btn img { width: 40px; height: 40px; }
+  .stage.answered .art-frame img { max-height: min(32vh, 240px); }
+  .stage.quiz.cols-6 .choice-btn img,
+  .stage.quiz.cols-8 .choice-btn img { width: 48px; height: 48px; }
 }

@@ -1,9 +1,9 @@
 {
   "brand": "Stewart Homeschooling Resources",
-  "generatedAt": "2026-12-26T18:39:59.288Z",
+  "generatedAt": "2026-12-26T19:21:42.560Z",
   "shell": {
     "version": "f8e6ca551adbfe3f",
-    "bytes": 11143856,
+    "bytes": 11143855,
     "files": [
       "app.js",
       "apple-touch-icon.png",
@@ -106,8 +106,8 @@
       "type": "app",
       "href": "art-music-detective/",
       "img": "art-music-detective/screenshot.jpg",
-      "version": "f085785c7f5b78c8",
-      "bytes": 12460312,
+      "version": "46005044659800a9",
+      "bytes": 12531120,
       "files": [
         "apple-touch-icon.png",
         "art-music-detective/app.js",
@@ -123,6 +123,7 @@
         "art-music-detective/audio/beethoven-2.mp3",
         "art-music-detective/audio/beethoven-3.mp3",
         "art-music-detective/audio/beethoven-4.mp3",
+        "art-music-detective/audio/debussy-snow.mp3",
         "art-music-detective/audio/dec-vivaldi-1.mp3",
         "art-music-detective/audio/dec-vivaldi-2.mp3",
         "art-music-detective/audio/dec-vivaldi-3.mp3",
@@ -138,7 +139,6 @@
         "art-music-detective/audio/jan-debussy-1.mp3",
         "art-music-detective/audio/jan-debussy-2.mp3",
         "art-music-detective/audio/jan-debussy-3.mp3",
-        "art-music-detective/audio/jan-debussy-4.mp3",
         "art-music-detective/audio/manifest.json",
         "art-music-detective/audio/mozart-1.mp3",
         "art-music-detective/audio/mozart-2.mp3",

@@ -6,8 +6,8 @@ window.AMD_DATA = {
   levels: [
     { id: "easy", label: "Easy", say: "Easy. Two very different makers.", count: 2, choices: 2, clues: "always", periods: false },
     { id: "medium", label: "Medium", say: "Medium. Four makers, with a few clues.", count: 4, choices: 4, clues: "some", periods: false },
-    { id: "hard", label: "Hard", say: "Hard. Six makers. Clues only if you ask.", count: 6, choices: 3, clues: "ask", periods: false },
-    { id: "expert", label: "Expert", say: "Expert. Eight makers, and the time they worked.", count: 8, choices: 4, clues: "ask", periods: true }
+    { id: "hard", label: "Hard", say: "Hard. Six makers. Clues only if you ask.", count: 6, choices: 6, clues: "ask", periods: false },
+    { id: "expert", label: "Expert", say: "Expert. Eight makers, and the time they worked.", count: 8, choices: 8, clues: "ask", periods: true }
   ],
   sets: {
     art: {
@@ -252,9 +252,9 @@ window.AMD_DATA = {
       },
       works: [
         { id: "handel-1", title: "Water Music, Allegro", file: "audio/handel-1.mp3", listen: "Bright orchestral steps." },
-        { id: "handel-2", title: "Water Music, Alla hornpipe", file: "audio/handel-2.mp3", listen: "A famous hornpipe dance." },
-        { id: "handel-3", title: "Water Music, Minuet", file: "audio/handel-3.mp3", listen: "A graceful court dance." },
-        { id: "handel-4", title: "Water Music, Bourrée", file: "audio/handel-4.mp3", listen: "A quick, cheerful dance." }
+        { id: "handel-2", title: "Music for the Royal Fireworks, Overture", file: "audio/handel-2.mp3", listen: "A grand outdoor opening with brass." },
+        { id: "handel-3", title: "Messiah, Hallelujah Chorus", file: "audio/handel-3.mp3", listen: "A choir singing Hallelujah." },
+        { id: "handel-4", title: "Music for the Royal Fireworks, later passage", file: "audio/handel-4.mp3", listen: "Festive brass and drums." }
       ]
     },
     {
@@ -273,9 +273,9 @@ window.AMD_DATA = {
       },
       works: [
         { id: "mozart-1", title: "Eine kleine Nachtmusik, Allegro", file: "audio/mozart-1.mp3", listen: "A bright opening everyone knows." },
-        { id: "mozart-2", title: "Eine kleine Nachtmusik, Romance", file: "audio/mozart-2.mp3", listen: "A gentle singing middle." },
-        { id: "mozart-3", title: "Eine kleine Nachtmusik, Minuet", file: "audio/mozart-3.mp3", listen: "A courtly dance." },
-        { id: "mozart-4", title: "Eine kleine Nachtmusik, Rondo", file: "audio/mozart-4.mp3", listen: "A tune that keeps coming back." }
+        { id: "mozart-2", title: "Symphony No. 40, first movement", file: "audio/mozart-2.mp3", listen: "A restless, singing orchestral theme." },
+        { id: "mozart-3", title: "The Magic Flute, Overture", file: "audio/mozart-3.mp3", listen: "A bright opera opening." },
+        { id: "mozart-4", title: "The Marriage of Figaro, Overture", file: "audio/mozart-4.mp3", listen: "A quick, bustling opera opening." }
       ]
     },
     {
@@ -288,15 +288,15 @@ window.AMD_DATA = {
       clue: "Witty tunes, with little surprises.",
       sayClue: "Haydn writes witty tunes, with little surprises.",
       clues: {
-        instruments: "String quartet: two violins, viola, and cello.",
+        instruments: "Strings, sometimes a string quartet and sometimes a full orchestra.",
         tempo: "Light, neat, and playful.",
         mood: "Cheerful, with a wink."
       },
       works: [
         { id: "haydn-1", title: "Lark Quartet, first movement", file: "audio/haydn-1.mp3", listen: "A high violin sings like a lark." },
-        { id: "haydn-2", title: "Lark Quartet, slow movement", file: "audio/haydn-2.mp3", listen: "A calm, singing line." },
-        { id: "haydn-3", title: "Lark Quartet, minuet", file: "audio/haydn-3.mp3", listen: "A neat dance." },
-        { id: "haydn-4", title: "Lark Quartet, finale", file: "audio/haydn-4.mp3", listen: "A quick, happy ending." }
+        { id: "haydn-2", title: "Symphony No. 87, first movement", file: "audio/haydn-2.mp3", listen: "A bright orchestral opening." },
+        { id: "haydn-3", title: "Symphony No. 104, first movement", file: "audio/haydn-3.mp3", listen: "A grand London symphony opening." },
+        { id: "haydn-4", title: "Clock Symphony, slow movement", file: "audio/haydn-4.mp3", listen: "A steady tick-tock under the tune." }
       ]
     },
     {
@@ -336,8 +336,8 @@ window.AMD_DATA = {
       },
       works: [
         { id: "tchaikovsky-1", title: "Pathétique Symphony, first movement", file: "audio/tchaikovsky-1.mp3", listen: "A dark, singing opening." },
-        { id: "tchaikovsky-2", title: "Pathétique Symphony, waltz", file: "audio/tchaikovsky-2.mp3", listen: "A graceful, unusual waltz." },
-        { id: "tchaikovsky-3", title: "Pathétique Symphony, march", file: "audio/tchaikovsky-3.mp3", listen: "A rushing march." },
+        { id: "tchaikovsky-2", title: "Swan Lake, Act II", file: "audio/tchaikovsky-2.mp3", listen: "A sweeping ballet scene by the lake." },
+        { id: "tchaikovsky-3", title: "The Nutcracker, Russian Dance", file: "audio/tchaikovsky-3.mp3", listen: "A quick, stamping dance." },
         { id: "tchaikovsky-4", title: "1812 Overture", file: "audio/tchaikovsky-4.mp3", listen: "A grand, festive orchestra." }
       ]
     },
@@ -359,7 +359,7 @@ window.AMD_DATA = {
         { id: "debussy-1", title: "Clair de Lune", file: "audio/jan-debussy-1.mp3", listen: "Soft moonlight on piano." },
         { id: "debussy-2", title: "Arabesque No. 1", file: "audio/jan-debussy-2.mp3", listen: "Rippling piano notes." },
         { id: "debussy-3", title: "La Mer", file: "audio/jan-debussy-3.mp3", listen: "Ocean waves rising and falling." },
-        { id: "debussy-4", title: "Cakewalk, from Children's Corner", file: "audio/jan-debussy-4.mp3", listen: "A playful, bouncy dance." }
+        { id: "debussy-4", title: "The Snow Is Dancing, from Children's Corner", file: "audio/debussy-snow.mp3", listen: "Soft piano notes like falling snow." }
       ]
     }
   ],
@@ -369,7 +369,20 @@ window.AMD_DATA = {
     "New paintings: Van Gogh, Leonardo, Vermeer, Turner, Homer, and Kandinsky, all published long before 1930.",
     "Vermeer has no confirmed portrait. His choice picture is Girl with a Pearl Earring.",
     "The Vivaldi picture is the traditional portrait long used for him. Scholars are not sure it shows Vivaldi.",
-    "Music clips are short excerpts of public-domain or CC0 recordings from Wikimedia Commons: Musopen performances, the United States Marine Band, and the Vivaldi and Debussy clips already in this app.",
+    "Music clips are short excerpts stored locally. Each clip was checked on its Wikimedia Commons file page.",
+    "Handel Water Music, Allegro: a short excerpt already in this app, kept from the earlier public-domain collection.",
+    "Handel Music for the Royal Fireworks: Paul Ayres, CC0.",
+    "Handel Messiah, Hallelujah Chorus: Edison recording from 1916, public domain.",
+    "Mozart Symphony No. 40, The Magic Flute Overture, and The Marriage of Figaro Overture: Musopen Symphony, public domain.",
+    "Haydn Lark Quartet: Musopen String Quartet, public domain.",
+    "Haydn Symphony No. 87: Les Arts Florissants, CC BY 3.0.",
+    "Haydn Symphony No. 104: Evergreen Symphony Orchestra, CC BY 3.0.",
+    "Haydn Clock Symphony: Geneva Camerata, CC BY 3.0.",
+    "Tchaikovsky Pathétique Symphony: Czech National Symphony Orchestra for Musopen, public domain.",
+    "Tchaikovsky Swan Lake, Act II: Musopen recording from the European Archive, public domain.",
+    "Tchaikovsky Nutcracker, Russian Dance: Philip Milman and Lud and Schlatts Musical Emporium, CC BY 3.0.",
+    "Debussy The Snow Is Dancing: Pracchia-78 piano recording of Children's Corner, public domain.",
+    "Other clips already in this app are public-domain or CC0 recordings from Wikimedia Commons, including Musopen and the United States Marine Band.",
     "Picture-book scenes and buttons were made for Stewart Homeschooling Resources."
   ]
 };

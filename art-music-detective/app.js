@@ -26,6 +26,7 @@
     qIndex: 0,
     picked: null,
     pickedPeriod: null,
+    quizStep: "maker",
     answered: false,
     clueOpen: false,
     audio: null,
@@ -178,12 +179,8 @@
     state.qIndex = 0;
   }
 
-  function choiceSet(correctId) {
-    const info = levelInfo();
-    const ids = sessionIds();
-    const others = shuffle(ids.filter(function (id) { return id !== correctId; }));
-    const chosen = [correctId].concat(others.slice(0, Math.max(0, info.choices - 1)));
-    return shuffle(chosen).map(makerById);
+  function choiceSet() {
+    return shuffle(sessionIds()).map(makerById);
   }
 
   function periodSet(correct) {
@@ -210,6 +207,7 @@
     setStageClass("");
     state.mode = null;
     state.level = null;
+    state.quizStep = "maker";
     stopMusic();
     setScene("welcome");
     showStop(false);
@@ -285,14 +283,15 @@
     const q = currentQuestion();
     const maker = makerById(q.makerId);
     const info = levelInfo();
-    const choices = state.choiceIds ? state.choiceIds.map(makerById) : choiceSet(maker.id);
+    const choices = state.choiceIds ? state.choiceIds.map(makerById) : choiceSet();
     state.choiceIds = choices.map(function (c) { return c.id; });
     state.periodIds = state.periodIds || (info.periods ? periodSet(maker.period) : []);
-    setStageClass("quiz" + (choices.length >= 4 ? " many" : "") + (info.periods ? " expert" : "") + (state.answered ? " answered" : ""));
+    const periodStep = !!(info.periods && state.quizStep === "period" && !state.answered);
+    setStageClass("quiz cols-" + choices.length + (choices.length >= 4 ? " many" : "") + (info.periods ? " expert" : "") + (periodStep ? " period-step" : "") + (state.answered ? " answered" : ""));
     setScene(state.mode);
     showStop(true);
-    const ask = state.mode === "art" ? "Who made this?" : "Who made this music?";
-    speakBtn.setAttribute("data-say", ask + (state.clueOpen || info.clues === "always" ? " " + maker.sayClue : ""));
+    const ask = periodStep ? "Which period?" : (state.mode === "art" ? "Who made this?" : "Who made this music?");
+    speakBtn.setAttribute("data-say", ask + (!periodStep && (state.clueOpen || info.clues === "always") ? " " + maker.sayClue : ""));
 
     let media = "";
     if (state.mode === "art") {
@@ -306,7 +305,7 @@
     }
 
     let clueHtml = "";
-    if (state.answered) {
+    if (state.answered || periodStep) {
       clueHtml = "";
     } else if (info.clues === "always" || state.clueOpen) {
       clueHtml = '<p class="clue">' + esc(maker.clue) + "</p>";
@@ -317,8 +316,8 @@
     }
 
     let periodHtml = "";
-    if (info.periods) {
-      periodHtml = '<p class="sub">Which period?</p><div class="period-grid">' +
+    if (info.periods && (periodStep || state.answered)) {
+      periodHtml = (state.answered ? '<p class="sub">Which period?</p>' : "") + '<div class="period-grid">' +
         state.periodIds.map(function (p) {
           let cls = "period-btn";
           if (state.answered) cls += p === maker.period ? " good" : (state.pickedPeriod === p ? " bad" : "");
@@ -327,43 +326,57 @@
         }).join("") + "</div>";
     }
 
-    const gridClass = "choice-grid" + (choices.length === 3 ? " three" : "") +
+    const cols = choices.length >= 8 ? 4 : choices.length >= 6 ? 3 : 2;
+    const gridClass = "choice-grid cols-" + cols +
       (state.level === "easy" && state.mode === "art" ? " picture-clues" : "");
-    const choiceHtml = '<div class="' + gridClass + '">' + choices.map(function (ch) {
+    const choiceHtml = (periodStep ? "" : '<div class="' + gridClass + '">' + choices.map(function (ch) {
       let cls = "choice-btn";
       if (state.answered) cls += ch.id === maker.id ? " good" : (state.picked === ch.id ? " bad" : "");
       else if (state.picked === ch.id) cls += " selected";
       const pic = (state.level === "easy" && state.mode === "art") ? ch.works[0].img : ch.portrait;
-      return '<button type="button" class="' + cls + '" data-pick="' + esc(ch.id) + '"' + (state.answered ? " disabled" : "") + ">" +
+      return '<button type="button" class="' + cls + '" data-pick="' + esc(ch.id) + '"' + (state.answered || periodStep ? " disabled" : "") + ">" +
         '<img src="' + esc(pic) + '" alt="">' +
         "<span>" + esc(ch.short) + "</span></button>";
-    }).join("") + "</div>";
+    }).join("") + "</div>");
 
     let feedback = "";
     if (state.answered) {
       const ok = state.picked === maker.id && (!info.periods || state.pickedPeriod === maker.period);
+      const pickedMaker = makerById(state.picked);
       feedback =
         '<div class="feedback' + (ok ? "" : " gentle") + '">' +
           "<h2>" + (ok ? "Yes!" : "Look again") + "</h2>" +
           "<p>" + esc(maker.name) + " · " + esc(q.work.title) + "</p>" +
+          (info.periods ? "<p>" + esc(maker.period) + (state.pickedPeriod && state.pickedPeriod !== maker.period ? " · you picked " + esc(state.pickedPeriod) : "") + "</p>" : "") +
+          (pickedMaker && state.picked !== maker.id ? "<p>You picked " + esc(pickedMaker.short) + ".</p>" : "") +
           "<p>" + esc(maker.clue) + "</p>" +
           '<div class="row-actions"><button type="button" class="big-btn gold" data-next-q>Next</button></div>' +
         "</div>";
-    } else if (info.periods) {
-      feedback = '<div class="row-actions"><button type="button" class="big-btn gold" data-check' + (state.picked && state.pickedPeriod ? "" : " disabled") + ">Check</button></div>";
     }
+
+    const body = state.answered
+      ? media + feedback + choiceHtml + periodHtml
+      : periodStep
+        ? media + periodHtml
+        : media + clueHtml + choiceHtml;
 
     stage.innerHTML =
       '<div class="dots">' + state.questions.map(function (_, i) { return "<i class='" + (i <= state.qIndex ? "on" : "") + "'></i>"; }).join("") + "</div>" +
       '<p class="prompt">' + ask + "</p>" +
-      media + (state.answered ? feedback : clueHtml) + choiceHtml + periodHtml + (state.answered ? "" : feedback);
+      body;
 
     if (!state.answered && !state.picked && !state.pickedPeriod && !state.clueOpen) {
       window.scrollTo(0, 0);
     }
-    if (state.mode === "music" && !state.answered) {
+    if (state.mode === "music" && !state.answered && !periodStep) {
       const btn = stage.querySelector("[data-play]");
       playFile(q.work.file, btn);
+    } else if (state.mode === "music" && periodStep) {
+      const btn = stage.querySelector("[data-play]");
+      if (btn && state.audio && !state.audio.paused) {
+        btn.classList.add("playing");
+        btn.textContent = "❚❚";
+      }
     }
     if (state.answered) {
       window.scrollTo(0, 0);
@@ -407,6 +420,7 @@
     state.answered = false;
     state.picked = null;
     state.pickedPeriod = null;
+    state.quizStep = "maker";
     state.clueOpen = false;
     state.choiceIds = null;
     state.periodIds = null;
@@ -470,13 +484,18 @@
       return;
     }
     const periodBtn = t.closest("[data-period]");
-    if (periodBtn && !state.answered) {
+    if (periodBtn && !state.answered && state.quizStep === "period") {
       state.pickedPeriod = periodBtn.getAttribute("data-period");
+      state.answered = true;
+      const maker = makerById(currentQuestion().makerId);
+      const ok = state.picked === maker.id && state.pickedPeriod === maker.period;
+      if (ok) sfxGood(); else sfxSoft();
+      stopMusic();
       renderQuiz();
       return;
     }
     const pickBtn = t.closest("[data-pick]");
-    if (pickBtn && !state.answered) {
+    if (pickBtn && !state.answered && state.quizStep !== "period") {
       const id = pickBtn.getAttribute("data-pick");
       state.picked = id;
       const info = levelInfo();
@@ -487,16 +506,8 @@
         stopMusic();
       } else {
         sfxTap();
+        state.quizStep = "period";
       }
-      renderQuiz();
-      return;
-    }
-    if (t.closest("[data-check]") && !state.answered && state.picked && state.pickedPeriod) {
-      state.answered = true;
-      const maker = makerById(currentQuestion().makerId);
-      const ok = state.picked === maker.id && state.pickedPeriod === maker.period;
-      if (ok) sfxGood(); else sfxSoft();
-      stopMusic();
       renderQuiz();
       return;
     }
@@ -506,6 +517,7 @@
       state.answered = false;
       state.picked = null;
       state.pickedPeriod = null;
+      state.quizStep = "maker";
       state.clueOpen = false;
       state.choiceIds = null;
       state.periodIds = null;
