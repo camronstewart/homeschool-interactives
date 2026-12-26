@@ -1420,6 +1420,26 @@ window.SHR_CATALOG = {
       "href": "printables/american-heritage-packet.pdf",
       "img": "printables/thumbs/american-heritage-packet.jpg",
       "icon": "🖨️"
+    },
+    {
+      "id": "poetry-corner-family-packet",
+      "slug": "poetry-corner-family-packet",
+      "title": "Poetry Corner Family Packet",
+      "summary": "Copywork pages and Friday poetry-tea read-aloud pages for all 12 months of Poetry Corner.",
+      "month": null,
+      "type": "printable",
+      "ages": [
+        "family"
+      ],
+      "kids": [
+        "family"
+      ],
+      "pages": 48,
+      "tag": "Poetry & Recitation · Anytime",
+      "strand": "Poetry & Recitation · Anytime",
+      "href": "printables/poetry-corner-family-packet.pdf",
+      "img": "printables/thumbs/poetry-corner-family-packet.jpg",
+      "icon": "🖨️"
     }
   ],
   "videos": [

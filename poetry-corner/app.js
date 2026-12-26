@@ -151,6 +151,7 @@
         '<button type="button" class="btn btn-listen" id="listenBtn" data-audio="idle">' + icon("play") + '<span class="lbl">Listen</span></button>' +
         '<button type="button" class="btn btn-stop" id="stopBtn" aria-label="Stop listening" disabled>' + icon("stop") + '<span class="lbl">Stop</span></button>' +
         '<span class="listen-status" id="listenStatus" aria-live="polite"></span>' +
+        '<p class="listen-note" id="listenNote">A parent may read this poem aloud. Listen plays a recording when one is ready, or the device voice.</p>' +
       "</div>" +
       renderVerse(p) +
       '<div class="tools">' +
@@ -200,7 +201,7 @@
     var lines = "";
     for (var i = 0; i < 5; i++) lines += '<div class="pline"></div>';
     var body = (p.ready && p.stanzas.length)
-      ? '<div class="print-verse">' + p.stanzas.map(function (st) {
+      ? '<div class="print-verse' + (p.stanzas.length > 4 ? " compact" : "") + '">' + p.stanzas.map(function (st) {
           return '<div class="print-stanza">' + st.map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + "</div>";
         }).join("") + "</div>"
       : '<p class="print-soon">Write the poem here:</p><div class="print-rules">' + lines + lines + "</div>";
@@ -262,6 +263,11 @@
     }
     if (status) {
       status.textContent = player.mode === "playing" ? (player.source === "mp3" ? "Playing the narration" : "Reading aloud") : player.mode === "paused" ? "Paused" : "";
+    }
+    var note = $("#listenNote");
+    if (note && player.manifest) {
+      var file = poem().audio.replace(/^.*\//, "");
+      note.hidden = player.manifest.indexOf(file) !== -1;
     }
     void label;
   }
@@ -426,4 +432,5 @@
   renderMonths();
   renderRoles();
   renderCard();
+  loadManifest().then(function () { syncListenUI(); });
 })();
