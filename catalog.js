@@ -917,6 +917,34 @@ window.SHR_CATALOG = {
   ],
   "printables": [
     {
+      "id": "life-of-jesus-christ-timeline",
+      "slug": "life-of-jesus-christ-timeline",
+      "title": "Life of Jesus Christ Timeline",
+      "summary": "Tape-together scripture timeline, picture cards, and matching cards for sorting and retelling actual events from the New Testament and the Book of Mormon, with a parent guide and answer key.",
+      "month": null,
+      "type": "printable",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "kids": [
+        "family",
+        "eliza",
+        "ian",
+        "luke",
+        "theo"
+      ],
+      "pages": 26,
+      "tag": "Gospel · Anytime",
+      "strand": "Gospel & Scriptures",
+      "href": "printables/life-of-jesus-christ-timeline.pdf",
+      "img": "printables/thumbs/life-of-jesus-christ-timeline.jpg",
+      "icon": "🖨️",
+      "alsoGospel": true
+    },
+    {
       "id": "advent-2026-all",
       "slug": "advent-2026-all",
       "title": "Advent 2026: All Four Sundays",
