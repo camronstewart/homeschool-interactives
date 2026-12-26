@@ -95,7 +95,7 @@ window.SHR_CATALOG = {
       "id": "art-music-detective",
       "slug": "art-music-detective/",
       "title": "Art & Music Detective",
-      "summary": "Spot the visual and sound fingerprints of twelve months of great artists and composers — with age-tiered detective games, audio motifs, and printable match cards.",
+      "summary": "A self-serve art and music session: choose Art or Music, pick a level, meet the makers, then recognize other paintings and songs by their look and sound.",
       "month": null,
       "type": "app",
       "ages": [

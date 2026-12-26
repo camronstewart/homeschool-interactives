@@ -1,860 +1,556 @@
-/* Art & Music Detective — Interactive App
-   Stewart Homeschooling Resources — Zero external links/requests, zero 404 audio */
+/* Art & Music — self-serve leveled recognition
+   Stewart Homeschooling Resources
+   No profiles, no saved scores, no locked levels. */
 (function () {
   "use strict";
 
   const DATA = window.AMD_DATA;
-  const MODES = [
-    { id: "gallery", label: "Gallery & Listen" },
-    { id: "art", label: "Art Detective" },
-    { id: "music", label: "Music Detective" },
-    { id: "mix", label: "Mix All Months" },
-    { id: "print", label: "Print Match Cards" }
-  ];
-
-  // Extra rotation distractors (for 3-choice & period rounds) with monogram crests
-  const EXTRA_ARTISTS = [
-    { id: "davinci", name: "Leonardo da Vinci", period: "High Renaissance", initials: "LdV" },
-    { id: "vangogh", name: "Vincent van Gogh", period: "Post-Impressionism", initials: "VvG" },
-    { id: "vermeer", name: "Johannes Vermeer", period: "Dutch Baroque", initials: "JV" },
-    { id: "homer", name: "Winslow Homer", period: "American Realism", initials: "WH" }
-  ];
-  const EXTRA_COMPOSERS = [
-    { id: "mozart", name: "Wolfgang Amadeus Mozart", period: "Classical", initials: "WAM" },
-    { id: "bach", name: "Johann Sebastian Bach", period: "Baroque", initials: "JSB" },
-    { id: "beethoven", name: "Ludwig van Beethoven", period: "Classical → Romantic", initials: "LvB" },
-    { id: "tchaikovsky", name: "Pyotr Ilyich Tchaikovsky", period: "Romanticism", initials: "PIT" }
-  ];
-
-  const READY_MONTHS = DATA.months.filter((m) => m.ready);
-
-  // State
-  const state = {
-    monthSlug: defaultMonthSlug(),
-    mode: "gallery",
-    tier: loadTier(),
-    stars: loadStars(),
-    availableAudio: new Set(),
-    audioEl: null,
-    playingId: null,
-    round: null,
-    roundIndex: 0
+  const stage = document.getElementById("amd-stage");
+  const scene = document.getElementById("amd-scene");
+  const stopBtn = document.getElementById("amd-stop");
+  const speakBtn = document.getElementById("amd-speak");
+  const foot = document.querySelector(".foot");
+  const LEVEL_ICONS = {
+    easy: "img/icon-easy.webp",
+    medium: "img/icon-medium.webp",
+    hard: "img/icon-hard.webp",
+    expert: "img/icon-expert.webp"
   };
 
-  function defaultMonthSlug() {
-    const cal = new Date().getMonth() + 1;
-    const exact = DATA.months.find((m) => m.calendar === cal && m.ready);
-    return exact ? exact.slug : READY_MONTHS[0].slug;
-  }
-
-  function loadTier() {
-    try {
-      const saved = localStorage.getItem("amd_tier_v1");
-      if (saved && DATA.tiers.some((t) => t.id === saved)) return saved;
-    } catch (_) {}
-    return "eliza";
-  }
-
-  function saveTier(id) {
-    state.tier = id;
-    try { localStorage.setItem("amd_tier_v1", id); } catch (_) {}
-  }
-
-  function loadStars() {
-    try {
-      const raw = localStorage.getItem("amd_stars_v1");
-      if (raw) return JSON.parse(raw);
-    } catch (_) {}
-    return {};
-  }
-
-  function addStars(masterId, count) {
-    state.stars[masterId] = (state.stars[masterId] || 0) + count;
-    try { localStorage.setItem("amd_stars_v1", JSON.stringify(state.stars)); } catch (_) {}
-  }
-
-  function totalStars() {
-    return Object.values(state.stars).reduce((a, b) => a + b, 0);
-  }
+  const state = {
+    screen: "home",
+    mode: null,
+    level: null,
+    introIndex: 0,
+    questions: [],
+    qIndex: 0,
+    picked: null,
+    pickedPeriod: null,
+    answered: false,
+    clueOpen: false,
+    audio: null,
+    available: new Set()
+  };
 
   function esc(s) {
     return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  function currentMonth() {
-    return DATA.months.find((m) => m.slug === state.monthSlug) || READY_MONTHS[0];
+  function makers() {
+    return state.mode === "music" ? DATA.composers : DATA.artists;
   }
 
-  function stopAudio() {
-    if (state.audioEl) {
-      try { state.audioEl.pause(); state.audioEl.currentTime = 0; } catch (_) {}
-      state.audioEl = null;
+  function makerById(id) {
+    return makers().find((m) => m.id === id);
+  }
+
+  function levelInfo() {
+    return DATA.levels.find((l) => l.id === state.level);
+  }
+
+  function sessionIds() {
+    return DATA.sets[state.mode][state.level];
+  }
+
+  function sessionMakers() {
+    return sessionIds().map(makerById);
+  }
+
+  function setScene(kind) {
+    const src = kind === "art" ? "img/scene-art.webp" : kind === "music" ? "img/scene-music.webp" : "img/scene-welcome.webp";
+    scene.src = src;
+  }
+
+  function speak(text) {
+    if (!text || !window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.92;
+      u.pitch = 1.02;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function audioCtx() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx.ctx) audioCtx.ctx = new Ctx();
+    if (audioCtx.ctx.state === "suspended") audioCtx.ctx.resume().catch(function () {});
+    return audioCtx.ctx;
+  }
+
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = audioCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  function sfxTap() { tone(420, 0.08, "triangle", 0.05); }
+  function sfxGood() { tone(523, 0.18, "sine", 0.07); tone(659, 0.2, "sine", 0.06, 0.08); tone(784, 0.28, "sine", 0.05, 0.16); }
+  function sfxSoft() { tone(392, 0.16, "sine", 0.05); tone(330, 0.22, "sine", 0.04, 0.1); }
+
+  function stopMusic() {
+    if (state.audio) {
+      try { state.audio.pause(); } catch (_) {}
+      state.audio = null;
     }
-    state.playingId = null;
-    document.querySelectorAll(".play-btn.playing").forEach((b) => {
+    document.querySelectorAll(".play-btn.playing").forEach(function (b) {
       b.classList.remove("playing");
       b.textContent = "▶";
     });
-    document.querySelectorAll(".prog-fill").forEach((f) => { f.style.width = "0%"; });
   }
 
-  function toggleClip(clipId, file, btnEl, fillEl) {
-    if (!state.availableAudio.has(file)) return;
-    if (state.playingId === clipId && state.audioEl) {
-      stopAudio();
+  function audioKey(file) {
+    return String(file || "").replace(/^audio\//, "");
+  }
+
+  function audioSrc(file) {
+    const key = audioKey(file);
+    return "audio/" + key;
+  }
+
+  function playFile(file, btn) {
+    if (!state.available.has(audioKey(file)) && state.available.size) return;
+    if (state.audio && btn && btn.classList.contains("playing")) {
+      stopMusic();
       return;
     }
-    stopAudio();
-    const audio = new Audio("audio/" + file);
-    state.audioEl = audio;
-    state.playingId = clipId;
-    if (btnEl) { btnEl.classList.add("playing"); btnEl.textContent = "❚❚"; }
-    audio.addEventListener("timeupdate", () => {
-      if (fillEl && audio.duration) {
-        fillEl.style.width = Math.min(100, (audio.currentTime / audio.duration) * 100) + "%";
-      }
-    });
-    audio.addEventListener("ended", () => stopAudio());
-    audio.play().catch(() => stopAudio());
-  }
-
-  // Gentle warm chime via Web Audio API (no external files)
-  function playChime() {
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = new Ctx();
-      const now = ctx.currentTime;
-      [523.25, 659.25, 783.99].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now + i * 0.08);
-        gain.gain.setValueAtTime(0.0001, now + i * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.08 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.42);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + i * 0.08);
-        osc.stop(now + i * 0.08 + 0.45);
-      });
-      setTimeout(() => { try { ctx.close(); } catch (_) {} }, 900);
-    } catch (_) {}
+    stopMusic();
+    const audio = new Audio(audioSrc(file));
+    state.audio = audio;
+    if (btn) { btn.classList.add("playing"); btn.textContent = "❚❚"; }
+    audio.addEventListener("ended", stopMusic);
+    audio.play().catch(function () { stopMusic(); });
   }
 
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
+      const t = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
   }
 
-  // Weighted picker so less-practiced masters surface more often in Mix All Months
-  function pickWeighted(items, getMasterId) {
-    const weights = items.map((it) => {
-      const s = state.stars[getMasterId(it)] || 0;
-      return Math.max(1, 6 - Math.min(5, s));
+  function buildQuestions() {
+    const pool = [];
+    sessionMakers().forEach(function (maker) {
+      maker.works.slice(1).forEach(function (work) {
+        pool.push({ makerId: maker.id, work: work });
+      });
     });
-    const sum = weights.reduce((a, b) => a + b, 0);
-    let r = Math.random() * sum;
-    for (let i = 0; i < items.length; i++) {
-      r -= weights[i];
-      if (r <= 0) return items[i];
+    const mixed = shuffle(pool);
+    const picked = [];
+    let last = null;
+    const want = state.level === "easy" ? 6 : state.level === "expert" ? 8 : 7;
+    while (picked.length < want && mixed.length) {
+      let idx = mixed.findIndex(function (item) { return item.makerId !== last; });
+      if (idx < 0) idx = 0;
+      const item = mixed.splice(idx, 1)[0];
+      picked.push(item);
+      last = item.makerId;
     }
-    return items[0];
+    // Repeat a maker with a still-unseen work if the pool was short.
+    if (picked.length < want) {
+      sessionMakers().forEach(function (maker) {
+        maker.works.forEach(function (work) {
+          if (picked.length >= want) return;
+          if (!picked.some(function (p) { return p.work.id === work.id; })) {
+            picked.push({ makerId: maker.id, work: work });
+          }
+        });
+      });
+    }
+    state.questions = picked;
+    state.qIndex = 0;
   }
 
-  // Render Chrome
-  function renderMonths() {
-    const el = document.getElementById("amd-months");
-    el.innerHTML = DATA.months.map((m) => {
-      const sel = m.slug === state.monthSlug;
-      return (
-        '<button type="button" class="mchip ' + (m.ready ? "ready" : "soon") + '" role="tab" aria-selected="' + sel + '" data-month="' + m.slug + '">' +
-          '<span class="dot" aria-hidden="true"></span>' +
-          esc(m.name) +
-        "</button>"
-      );
-    }).join("");
+  function choiceSet(correctId) {
+    const info = levelInfo();
+    const ids = sessionIds();
+    const others = shuffle(ids.filter(function (id) { return id !== correctId; }));
+    const chosen = [correctId].concat(others.slice(0, Math.max(0, info.choices - 1)));
+    return shuffle(chosen).map(makerById);
   }
 
-  function renderModes() {
-    const el = document.getElementById("amd-modes");
-    el.innerHTML = MODES.map((m) => (
-      '<button type="button" class="modebtn" role="tab" aria-selected="' + (m.id === state.mode) + '" data-mode="' + m.id + '">' +
-        esc(m.label) +
-      "</button>"
-    )).join("");
+  function periodSet(correct) {
+    const all = [];
+    makers().forEach(function (m) {
+      if (all.indexOf(m.period) < 0) all.push(m.period);
+    });
+    const others = shuffle(all.filter(function (p) { return p !== correct; }));
+    return shuffle([correct].concat(others.slice(0, 2)));
   }
 
-  function renderTiers() {
-    const el = document.getElementById("amd-tiers");
-    el.innerHTML = '<span class="tier-label">Detective Level:</span>' + DATA.tiers.map((t) => (
-      '<button type="button" class="tierbtn" aria-pressed="' + (t.id === state.tier) + '" data-tier="' + t.id + '">' +
-        esc(t.label) + " <small>· " + esc(t.role) + "</small>" +
-      "</button>"
-    )).join("");
+  function showStop(on) {
+    stopBtn.hidden = !on;
+    if (foot) foot.hidden = !!on;
   }
 
-  function renderOfflineCue() {
-    const el = document.getElementById("amd-cue-body");
-    el.innerHTML =
-      '<div class="cue-box"><h4>Picture of the Month</h4><p>' + esc(DATA.offlineCue.picture) + "</p></div>" +
-      '<div class="cue-box"><h4>Breakfast / Lunch Listening</h4><p>' + esc(DATA.offlineCue.music) + "</p></div>";
+  function setStageClass(extra) {
+    stage.className = "stage" + (extra ? " " + extra : "");
+    if (foot) foot.hidden = state.screen !== "home";
   }
 
-  // Build Print Sheet (US Letter)
-  function renderPrintSheet() {
-    const sheet = document.getElementById("amd-print-sheet");
-    const m = currentMonth();
-    const monthsToPrint = m.ready ? [m] : READY_MONTHS;
-    const cardsHtml = monthsToPrint.map((mo) => buildMatchCardItems(mo).map((c) => (
-      '<article class="print-card">' +
-        (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.title) + '">' : "") +
-        "<div>" +
-          "<h3>" + esc(c.title) + "</h3>" +
-          '<p class="pc-meta">' + esc(c.meta) + "</p>" +
-          "<p>" + esc(c.body) + "</p>" +
-        "</div>" +
-      "</article>"
-    )).join("")).join("");
-
-    sheet.innerHTML =
-      '<div class="print-sheet-head">' +
-        "<h1>Art &amp; Music Detective — Match Cards (" + esc(monthsToPrint.map((x) => x.name).join(" & ")) + ")</h1>" +
-        "<p>Stewart Homeschooling Resources · Cut along dashed lines</p>" +
-      "</div>" +
-      '<div class="print-grid">' + cardsHtml + "</div>" +
-      '<div class="print-cue-foot">' +
-        "<strong>5-Minute Offline Home Cue:</strong> " +
-        "<em>Picture:</em> " + esc(DATA.offlineCue.picture) + " · " +
-        "<em>Listening:</em> " + esc(DATA.offlineCue.music) +
+  function renderHome() {
+    state.screen = "home";
+    setStageClass("");
+    state.mode = null;
+    state.level = null;
+    stopMusic();
+    setScene("welcome");
+    showStop(false);
+    speakBtn.setAttribute("data-say", "Art and Music. Choose Art or Music.");
+    stage.innerHTML =
+      '<section class="hero">' +
+        "<h1>Art &amp; Music</h1>" +
+        '<p class="flavor">look, listen, and learn who made it</p>' +
+      "</section>" +
+      '<div class="pick-row">' +
+        '<button type="button" class="pic-btn" data-mode="art"><img src="img/icon-art.webp" alt=""><span>Art</span></button>' +
+        '<button type="button" class="pic-btn" data-mode="music"><img src="img/icon-music.webp" alt=""><span>Music</span></button>' +
       "</div>";
   }
 
-  function buildMatchCardItems(mo) {
-    const a = mo.artist;
-    const c = mo.composer;
-    return [
-      { img: a.portrait, title: a.name, meta: "Artist · " + a.period + " (" + a.country + ")", body: "Fingerprint: " + a.clues.brushwork },
-      { img: a.works[0].img, title: a.works[0].title, meta: a.name + " · " + a.works[0].year, body: a.reveal },
-      { img: a.works[1].img, title: a.works[1].title, meta: a.name + " · " + a.works[1].year, body: "Light clue: " + a.clues.light },
-      { img: a.works[2].img, title: a.works[2].title, meta: a.name + " · " + a.works[2].year, body: "Subject clue: " + a.clues.subject },
-      { img: c.portrait, title: c.name, meta: "Composer · " + c.period + " (" + c.country + ")", body: "Fingerprint: " + c.clues.instruments },
-      { img: a.works[3].img, title: a.works[3].title, meta: a.name + " · " + a.works[3].year, body: a.works[3].lookFor },
-      { img: c.portrait, title: c.clips[0].title, meta: c.name + " · " + c.period, body: c.reveal },
-      { img: c.portrait, title: c.clips[2].title, meta: c.name + " · Sound Clues", body: "Tempo: " + c.clues.tempo + " Mood: " + c.clues.mood }
-    ];
-  }
-
-  // Mode 1: Gallery & Listen
-  function renderGallery() {
-    const stage = document.getElementById("amd-stage");
-    const m = currentMonth();
-    if (!m.ready) {
-      stage.innerHTML =
-        '<section class="soon-panel">' +
-          '<span class="soon-badge">Month ' + m.siteMonth + " · Coming Soon in 12-Month Rotation</span>" +
-          "<h2>" + esc(m.name) + "</h2>" +
-          "<p>" + esc(m.themes) + "</p>" +
-          '<div class="soon-grid">' +
-            '<div class="soon-box">' +
-              '<p class="kicker">Anchor Artist</p>' +
-              "<h3>" + esc(m.preview.artist) + "</h3>" +
-              '<span class="period-pill">' + esc(m.preview.artistPeriod) + "</span>" +
-              "<p>" + esc(m.preview.artistFingerprints) + "</p>" +
-            "</div>" +
-            '<div class="soon-box">' +
-              '<p class="kicker">Anchor Composer</p>' +
-              "<h3>" + esc(m.preview.composer) + "</h3>" +
-              '<span class="period-pill">' + esc(m.preview.composerPeriod) + "</span>" +
-              "<p>" + esc(m.preview.composerFingerprints) + "</p>" +
-            "</div>" +
-          "</div>" +
-          '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
-            '<button type="button" class="btn-primary" data-jump-month="dec">Explore December (Michelangelo &amp; Vivaldi)</button>' +
-            '<button type="button" class="btn-secondary" data-jump-month="jan">Explore January (Monet &amp; Debussy)</button>' +
-          "</div>" +
-        "</section>";
-      return;
-    }
-
-    const a = m.artist;
-    const c = m.composer;
-    const worksHtml = a.works.map((w) => (
-      '<article class="art-card">' +
-        '<button type="button" class="art-frame-btn" data-lb-img="' + esc(w.img) + '" data-lb-cap="' + esc(w.title + " (" + w.year + ") — " + a.name + ". " + w.lookFor) + '">' +
-          '<div class="art-frame-inner"><img src="' + esc(w.img) + '" alt="' + esc(w.title + " by " + a.name) + '"></div>' +
-        "</button>" +
-        '<div class="art-cap">' +
-          "<h4>" + esc(w.title) + "</h4>" +
-          '<p class="art-sub">' + esc(w.year + " · " + w.medium) + "</p>" +
-          '<p class="art-look">' + esc(w.lookFor) + "</p>" +
-        "</div>" +
-      "</article>"
-    )).join("");
-
-    const clipsHtml = c.clips.map((cl) => {
-      const ok = state.availableAudio.has(cl.file);
-      return (
-        '<article class="clip-card">' +
-          '<div class="clip-top">' +
-            '<button type="button" class="play-btn" data-play-id="' + esc(cl.id) + '" data-play-file="' + esc(cl.file) + '" aria-label="Play ' + esc(cl.title) + '"' + (ok ? "" : " disabled") + ">▶</button>" +
-            '<div class="clip-info"><h4>' + esc(cl.title) + "</h4><p>" + esc(cl.subtitle) + "</p></div>" +
-          "</div>" +
-          '<div class="prog-track"><div class="prog-fill" data-fill-id="' + esc(cl.id) + '"></div></div>' +
-          '<p class="clip-listen">' + esc(cl.listenFor) + "</p>" +
-        "</article>"
-      );
-    }).join("");
-
+  function renderLevels() {
+    state.screen = "level";
+    setStageClass("");
+    stopMusic();
+    setScene(state.mode);
+    showStop(true);
+    const say = state.mode === "art" ? "Choose how easy or hard. Easy, Medium, Hard, or Expert." : "Choose how easy or hard. Easy, Medium, Hard, or Expert.";
+    speakBtn.setAttribute("data-say", say);
     stage.innerHTML =
-      '<div class="month-banner">' +
-        "<div><h2>" + esc(m.name) + " · Month " + m.siteMonth + "</h2><p>" + esc(m.themes) + "</p></div>" +
-        '<div class="star-pill">★ ' + totalStars() + " Detective Stars</div>" +
-      "</div>" +
-      '<section class="master-panel">' +
-        '<div class="master-head">' +
-          '<div class="portrait-ring"><img src="' + esc(a.portrait) + '" alt="Portrait of ' + esc(a.name) + '"></div>' +
-          '<div class="master-meta">' +
-            '<p class="kicker">Artist of the Month</p>' +
-            "<h3>" + esc(a.name) + "</h3>" +
-            '<span class="period-pill">' + esc(a.period) + '</span><span class="years-pill">' + esc(a.country + " · " + a.years) + "</span>" +
-          "</div>" +
-        "</div>" +
-        '<div class="fp-grid">' +
-          '<div class="fp-card"><h4>Brushwork</h4><p>' + esc(a.clues.brushwork) + "</p></div>" +
-          '<div class="fp-card"><h4>Light</h4><p>' + esc(a.clues.light) + "</p></div>" +
-          '<div class="fp-card"><h4>Subject</h4><p>' + esc(a.clues.subject) + "</p></div>" +
-        "</div>" +
-        '<blockquote class="reveal-quote">' + esc(a.reveal) + "</blockquote>" +
-        '<div class="art-grid">' + worksHtml + "</div>" +
-      "</section>" +
-      '<section class="master-panel">' +
-        '<div class="master-head">' +
-          '<div class="portrait-ring"><img src="' + esc(c.portrait) + '" alt="Portrait of ' + esc(c.name) + '"></div>' +
-          '<div class="master-meta">' +
-            '<p class="kicker">Composer of the Month</p>' +
-            "<h3>" + esc(c.name) + "</h3>" +
-            '<span class="period-pill">' + esc(c.period) + '</span><span class="years-pill">' + esc(c.country + " · " + c.years) + "</span>" +
-          "</div>" +
-        "</div>" +
-        '<div class="fp-grid">' +
-          '<div class="fp-card"><h4>Instruments</h4><p>' + esc(c.clues.instruments) + "</p></div>" +
-          '<div class="fp-card"><h4>Tempo</h4><p>' + esc(c.clues.tempo) + "</p></div>" +
-          '<div class="fp-card"><h4>Mood</h4><p>' + esc(c.clues.mood) + "</p></div>" +
-        "</div>" +
-        '<blockquote class="reveal-quote">' + esc(c.reveal) + "</blockquote>" +
-        '<div class="clip-grid">' + clipsHtml + "</div>" +
-      "</section>";
+      '<p class="prompt">' + (state.mode === "art" ? "Art" : "Music") + "</p>" +
+      '<p class="sub">Pick a level</p>' +
+      '<div class="level-grid">' +
+        DATA.levels.map(function (lv) {
+          return '<button type="button" class="level-btn" data-level="' + lv.id + '"><img src="' + LEVEL_ICONS[lv.id] + '" alt=""><span>' + esc(lv.label) + "</span></button>";
+        }).join("") +
+      "</div>";
   }
 
-  // Build Detective Round (Art, Music, or Mix All Months)
-  function buildRound(kind) {
-    stopAudio();
-    const isMix = state.mode === "mix";
-    const m = currentMonth();
-    const poolMonths = isMix || !m.ready ? READY_MONTHS : [m];
-
-    // If Mix mode, alternate or weight Art & Music across all ready months
-    let resolvedKind = kind;
-    if (isMix) {
-      resolvedKind = state.roundIndex % 2 === 0 ? "art" : "music";
-    }
-
-    if (resolvedKind === "art") {
-      const allWorks = [];
-      poolMonths.forEach((mo) => {
-        mo.artist.works.forEach((w) => allWorks.push({ month: mo, artist: mo.artist, work: w }));
-      });
-      // For single-month Art Detective, still allow drawing from all ready months if desired, or focus on selected month
-      const target = isMix
-        ? pickWeighted(allWorks, (x) => x.artist.id)
-        : allWorks[state.roundIndex % allWorks.length];
-
-      // Build choices
-      const readyArtists = READY_MONTHS.map((mo) => ({ id: mo.artist.id, name: mo.artist.name, period: mo.artist.period, portrait: mo.artist.portrait }));
-      const extraArtist = EXTRA_ARTISTS.find((e) => !readyArtists.some((r) => r.id === e.id));
-      const masterChoices = shuffle([...readyArtists, extraArtist].slice(0, 3));
-
-      // Distractor artwork for Luke (from another artist)
-      const otherWorks = READY_MONTHS.filter((mo) => mo.artist.id !== target.artist.id).flatMap((mo) => mo.artist.works.map((w) => ({ work: w, artist: mo.artist })));
-      const decoy = otherWorks[Math.floor(Math.random() * otherWorks.length)];
-      const lukeOptions = shuffle([
-        { id: target.work.id, img: target.work.img, cue: target.work.lukeCue, correct: true },
-        { id: decoy.work.id, img: decoy.work.img, cue: decoy.work.lukeCue, correct: false }
-      ]);
-
-      const periodChoices = shuffle([
-        target.artist.period,
-        ...shuffle(DATA.periods.filter((p) => p !== target.artist.period)).slice(0, 3)
-      ]);
-
-      state.round = {
-        kind: "art",
-        target,
-        masterChoices,
-        lukeOptions,
-        periodChoices,
-        openClues: state.tier === "ian" ? ["brushwork"] : [],
-        pickedPeriod: null,
-        pickedMaster: null,
-        answered: false,
-        correct: false,
-        earnedStars: 0
-      };
+  function renderIntro() {
+    state.screen = "intro";
+    setStageClass("");
+    const list = sessionMakers();
+    const maker = list[state.introIndex];
+    const work = maker.works[0];
+    setScene(state.mode);
+    showStop(true);
+    const say = maker.name + ". " + maker.sayClue;
+    speakBtn.setAttribute("data-say", say);
+    let media = "";
+    if (state.mode === "art") {
+      media = '<figure class="art-frame"><img src="' + esc(work.img) + '" alt="' + esc(work.title) + '"></figure>';
     } else {
-      const allClips = [];
-      poolMonths.forEach((mo) => {
-        mo.composer.clips.forEach((cl) => allClips.push({ month: mo, composer: mo.composer, clip: cl }));
-      });
-      const target = isMix
-        ? pickWeighted(allClips, (x) => x.composer.id)
-        : allClips[state.roundIndex % allClips.length];
-
-      const readyComposers = READY_MONTHS.map((mo) => ({ id: mo.composer.id, name: mo.composer.name, period: mo.composer.period, portrait: mo.composer.portrait }));
-      const extraComposer = EXTRA_COMPOSERS.find((e) => !readyComposers.some((r) => r.id === e.id));
-      const masterChoices = shuffle([...readyComposers, extraComposer].slice(0, 3));
-
-      const lukeOptions = shuffle([
-        { id: "right", label: target.clip.lukeRight, correct: true },
-        { id: "wrong", label: target.clip.lukeWrong, correct: false }
-      ]);
-
-      const periodChoices = shuffle([
-        target.composer.period,
-        ...shuffle(DATA.periods.filter((p) => p !== target.composer.period)).slice(0, 3)
-      ]);
-
-      state.round = {
-        kind: "music",
-        target,
-        masterChoices,
-        lukeOptions,
-        periodChoices,
-        openClues: state.tier === "ian" ? ["instruments"] : [],
-        pickedPeriod: null,
-        pickedMaster: null,
-        answered: false,
-        correct: false,
-        earnedStars: 0
-      };
+      media =
+        '<div class="music-stage">' +
+          '<button type="button" class="play-btn" data-play="' + esc(work.file) + '" aria-label="Play music">▶</button>' +
+          "<p>" + esc(work.title) + "</p>" +
+        "</div>";
     }
-    state.roundIndex++;
+    stage.innerHTML =
+      '<div class="dots">' + list.map(function (_, i) { return "<i class='" + (i <= state.introIndex ? "on" : "") + "'></i>"; }).join("") + "</div>" +
+      '<p class="prompt">Meet ' + esc(maker.short) + "</p>" +
+      media +
+      '<div class="who"><img src="' + esc(maker.portrait) + '" alt=""><div><strong>' + esc(maker.name) + "</strong><span>" + esc(maker.period) + "</span></div></div>" +
+      '<p class="clue">' + esc(maker.clue) + "</p>" +
+      '<div class="row-actions"><button type="button" class="big-btn gold" data-intro-next>Next</button></div>';
+    if (state.mode === "music") {
+      const btn = stage.querySelector("[data-play]");
+      playFile(work.file, btn);
+    }
   }
 
-  function renderFamiliarityStrip() {
-    const masters = READY_MONTHS.flatMap((mo) => [
-      { id: mo.artist.id, name: mo.artist.name, portrait: mo.artist.portrait, tag: "Art" },
-      { id: mo.composer.id, name: mo.composer.name, portrait: mo.composer.portrait, tag: "Music" }
-    ]);
-    return (
-      '<div class="fam-strip" aria-label="Master familiarity progress">' +
-        masters.map((ma) => (
-          '<div class="fam-pill">' +
-            '<img src="' + esc(ma.portrait) + '" alt="' + esc(ma.name) + '">' +
-            "<div><strong>" + esc(ma.name) + "</strong><span>★ " + (state.stars[ma.id] || 0) + " · " + ma.tag + "</span></div>" +
-          "</div>"
-        )).join("") +
-      "</div>"
-    );
+  function currentQuestion() {
+    return state.questions[state.qIndex];
   }
 
-  function renderDetective() {
-    const stage = document.getElementById("amd-stage");
-    if (!state.round) buildRound(state.mode === "music" ? "music" : "art");
-    const r = state.round;
-    const isArt = r.kind === "art";
-    const tier = state.tier;
-    const master = isArt ? r.target.artist : r.target.composer;
-    const clueKeys = isArt
-      ? [
-          { key: "brushwork", label: "Brushwork" },
-          { key: "light", label: "Light" },
-          { key: "subject", label: "Subject" }
-        ]
-      : [
-          { key: "instruments", label: "Instruments" },
-          { key: "tempo", label: "Tempo" },
-          { key: "mood", label: "Mood" }
-        ];
+  function renderQuiz() {
+    state.screen = "quiz";
+    const q = currentQuestion();
+    const maker = makerById(q.makerId);
+    const info = levelInfo();
+    const choices = state.choiceIds ? state.choiceIds.map(makerById) : choiceSet(maker.id);
+    state.choiceIds = choices.map(function (c) { return c.id; });
+    state.periodIds = state.periodIds || (info.periods ? periodSet(maker.period) : []);
+    setStageClass("quiz" + (choices.length >= 4 ? " many" : "") + (info.periods ? " expert" : "") + (state.answered ? " answered" : ""));
+    setScene(state.mode);
+    showStop(true);
+    const ask = state.mode === "art" ? "Who made this?" : "Who made this music?";
+    speakBtn.setAttribute("data-say", ask + (state.clueOpen || info.clues === "always" ? " " + maker.sayClue : ""));
 
-    let bodyHtml = "";
-
-    // Top stimulus
-    if (tier === "luke") {
-      if (isArt) {
-        bodyHtml += '<h3 class="game-prompt">' + esc(r.target.work.lukePrompt) + "</h3>";
-        bodyHtml +=
-          '<div class="luke-pic-grid">' +
-            r.lukeOptions.map((opt) => {
-              let cls = "luke-pic-btn";
-              if (r.answered) {
-                if (opt.correct) cls += " is-correct";
-                else if (r.pickedMaster === opt.id) cls += " is-wrong";
-              }
-              return (
-                '<button type="button" class="' + cls + '" data-luke-pick="' + esc(opt.id) + '"' + (r.answered ? " disabled" : "") + ">" +
-                  '<img src="' + esc(opt.img) + '" alt="Mystery artwork choice">' +
-                  "<span>" + esc(opt.cue) + "</span>" +
-                "</button>"
-              );
-            }).join("") +
-          "</div>";
-      } else {
-        const cl = r.target.clip;
-        bodyHtml += '<h3 class="game-prompt">' + esc(cl.lukePrompt) + "</h3>";
-        bodyHtml += renderMysteryAudio(cl);
-        bodyHtml +=
-          '<div class="luke-mood-grid">' +
-            r.lukeOptions.map((opt) => {
-              let cls = "luke-mood-btn";
-              if (r.answered) {
-                if (opt.correct) cls += " is-correct";
-                else if (r.pickedMaster === opt.id) cls += " is-wrong";
-              }
-              return '<button type="button" class="' + cls + '" data-luke-pick="' + esc(opt.id) + '"' + (r.answered ? " disabled" : "") + ">" + esc(opt.label) + "</button>";
-            }).join("") +
-          "</div>";
-      }
+    let media = "";
+    if (state.mode === "art") {
+      media = '<figure class="art-frame"><img src="' + esc(q.work.img) + '" alt="Mystery painting"></figure>';
     } else {
-      // Ian (6) & Eliza (8)
-      const promptText = tier === "eliza"
-        ? (isArt ? "Master Detective: Spot BOTH the Period and the Artist!" : "Master Detective: Listen closely — spot BOTH the Period and the Composer!")
-        : (isArt ? "Junior Detective: Who created this artwork?" : "Junior Detective: Listen to this motif — who composed it?");
-      bodyHtml += '<h3 class="game-prompt">' + esc(promptText) + "</h3>";
-
-      if (isArt) {
-        bodyHtml += '<div class="mystery-frame"><img src="' + esc(r.target.work.img) + '" alt="Mystery artwork to identify"></div>';
-      } else {
-        bodyHtml += renderMysteryAudio(r.target.clip);
-      }
-
-      // Clues section
-      bodyHtml += '<div class="clues-wrap"><div class="clues-head"><h4>Detective Clues</h4>';
-      if (tier === "ian" && r.openClues.length < 3 && !r.answered) {
-        bodyHtml += '<button type="button" class="btn-secondary" data-hint-next style="min-height:36px;padding:4px 12px;font-size:13px">Show Another Clue</button>';
-      } else if (tier === "eliza") {
-        bodyHtml += '<span style="font-size:13px;color:var(--ink-soft);font-weight:700">Tap any clue to reveal · Fewer clues = more stars</span>';
-      }
-      bodyHtml += '</div><div class="clues-row">';
-      clueKeys.forEach((ck) => {
-        const isOpen = r.openClues.includes(ck.key) || r.answered;
-        bodyHtml +=
-          '<button type="button" class="clue-btn' + (isOpen ? " open" : "") + '" data-reveal-clue="' + ck.key + '">' +
-            "<strong>" + esc(ck.label) + "</strong>" +
-            "<span>" + (isOpen ? esc(master.clues[ck.key]) : "Tap to inspect clue…") + "</span>" +
-          "</button>";
-      });
-      bodyHtml += "</div></div>";
-
-      // Eliza: Step 1 Pick Period
-      if (tier === "eliza") {
-        bodyHtml += '<div class="pick-section"><p class="pick-label">1. Which Art / Music Period?</p><div class="period-grid">';
-        r.periodChoices.forEach((p) => {
-          let cls = "period-btn";
-          if (r.answered) {
-            if (p === master.period) cls += " is-correct";
-            else if (r.pickedPeriod === p) cls += " is-wrong";
-          } else if (r.pickedPeriod === p) {
-            cls += " selected";
-          }
-          bodyHtml += '<button type="button" class="' + cls + '" data-pick-period="' + esc(p) + '"' + (r.answered ? " disabled" : "") + ">" + esc(p) + "</button>";
-        });
-        bodyHtml += "</div></div>";
-      }
-
-      // Master choice (Ian = direct submit; Eliza = Step 2)
-      bodyHtml += '<div class="pick-section"><p class="pick-label">' + (tier === "eliza" ? "2. Which Master?" : "Pick the Master:") + '</p><div class="choice-grid">';
-      r.masterChoices.forEach((ch) => {
-        let cls = "choice-btn";
-        if (r.answered) {
-          if (ch.id === master.id) cls += " is-correct";
-          else if (r.pickedMaster === ch.id) cls += " is-wrong";
-        } else if (r.pickedMaster === ch.id) {
-          cls += " selected";
-        }
-        const avatar = ch.portrait
-          ? '<img src="' + esc(ch.portrait) + '" alt="' + esc(ch.name) + '">'
-          : esc(ch.initials || ch.name.slice(0, 2));
-        bodyHtml +=
-          '<button type="button" class="' + cls + '" data-pick-master="' + esc(ch.id) + '"' + (r.answered ? " disabled" : "") + ">" +
-            '<span class="choice-avatar">' + avatar + "</span>" +
-            "<span>" + esc(ch.name) + "</span>" +
-          "</button>";
-      });
-      bodyHtml += "</div></div>";
-
-      if (tier === "eliza" && !r.answered) {
-        const readyToSubmit = Boolean(r.pickedPeriod && r.pickedMaster);
-        bodyHtml +=
-          '<div style="margin-top:14px">' +
-            '<button type="button" class="btn-primary" data-submit-eliza' + (readyToSubmit ? "" : ' disabled style="opacity:.5"') + ">Check My Detective Guess</button>" +
-          "</div>";
-      }
-    }
-
-    // Feedback box (every guess shows the warm 1-sentence reveal!)
-    if (r.answered) {
-      const workTitle = isArt ? r.target.work.title + " (" + r.target.work.year + ")" : r.target.clip.title;
-      const headline = r.correct
-        ? "Great detective eye" + (isArt ? "!" : " and ear!") + (r.earnedStars ? " +" + r.earnedStars + " ★" : "")
-        : "Good try — here's how to tell!";
-      bodyHtml +=
-        '<div class="feedback-box' + (r.correct ? "" : " gentle") + '">' +
-          "<h4>" + esc(headline) + "</h4>" +
-          "<p><strong>" + esc(master.name) + " · " + esc(master.period) + "</strong> — <em>" + esc(workTitle) + "</em></p>" +
-          "<p>" + esc(master.reveal) + "</p>" +
-          '<div class="feedback-actions">' +
-            '<button type="button" class="btn-primary" data-next-round>Next Mystery →</button>' +
-          "</div>" +
+      media =
+        '<div class="music-stage">' +
+          '<button type="button" class="play-btn" data-play="' + esc(q.work.file) + '" aria-label="Play music">▶</button>' +
+          "<p>Listen</p>" +
         "</div>";
     }
 
-    const modeTitle = state.mode === "mix"
-      ? "Mix All Months · Cumulative Review"
-      : (isArt ? "Art Detective · " + r.target.month.name : "Music Detective · " + r.target.month.name);
+    let clueHtml = "";
+    if (state.answered) {
+      clueHtml = "";
+    } else if (info.clues === "always" || state.clueOpen) {
+      clueHtml = '<p class="clue">' + esc(maker.clue) + "</p>";
+    } else if (info.clues === "some") {
+      clueHtml = '<p class="clue">' + esc(maker.clues[state.mode === "art" ? "subject" : "mood"]) + "</p>";
+    } else {
+      clueHtml = '<div class="row-actions"><button type="button" class="big-btn soft" data-clue>Clue</button></div>';
+    }
+
+    let periodHtml = "";
+    if (info.periods) {
+      periodHtml = '<p class="sub">Which period?</p><div class="period-grid">' +
+        state.periodIds.map(function (p) {
+          let cls = "period-btn";
+          if (state.answered) cls += p === maker.period ? " good" : (state.pickedPeriod === p ? " bad" : "");
+          else if (state.pickedPeriod === p) cls += " selected";
+          return '<button type="button" class="' + cls + '" data-period="' + esc(p) + '"' + (state.answered ? " disabled" : "") + ">" + esc(p) + "</button>";
+        }).join("") + "</div>";
+    }
+
+    const gridClass = "choice-grid" + (choices.length === 3 ? " three" : "") +
+      (state.level === "easy" && state.mode === "art" ? " picture-clues" : "");
+    const choiceHtml = '<div class="' + gridClass + '">' + choices.map(function (ch) {
+      let cls = "choice-btn";
+      if (state.answered) cls += ch.id === maker.id ? " good" : (state.picked === ch.id ? " bad" : "");
+      else if (state.picked === ch.id) cls += " selected";
+      const pic = (state.level === "easy" && state.mode === "art") ? ch.works[0].img : ch.portrait;
+      return '<button type="button" class="' + cls + '" data-pick="' + esc(ch.id) + '"' + (state.answered ? " disabled" : "") + ">" +
+        '<img src="' + esc(pic) + '" alt="">' +
+        "<span>" + esc(ch.short) + "</span></button>";
+    }).join("") + "</div>";
+
+    let feedback = "";
+    if (state.answered) {
+      const ok = state.picked === maker.id && (!info.periods || state.pickedPeriod === maker.period);
+      feedback =
+        '<div class="feedback' + (ok ? "" : " gentle") + '">' +
+          "<h2>" + (ok ? "Yes!" : "Look again") + "</h2>" +
+          "<p>" + esc(maker.name) + " · " + esc(q.work.title) + "</p>" +
+          "<p>" + esc(maker.clue) + "</p>" +
+          '<div class="row-actions"><button type="button" class="big-btn gold" data-next-q>Next</button></div>' +
+        "</div>";
+    } else if (info.periods) {
+      feedback = '<div class="row-actions"><button type="button" class="big-btn gold" data-check' + (state.picked && state.pickedPeriod ? "" : " disabled") + ">Check</button></div>";
+    }
 
     stage.innerHTML =
-      (state.mode === "mix" ? renderFamiliarityStrip() : "") +
-      '<section class="game-card">' +
-        '<div class="game-top">' +
-          '<span class="round-pill">' + esc(modeTitle) + "</span>" +
-          '<span class="star-pill">★ ' + totalStars() + " Detective Stars</span>" +
-        "</div>" +
-        bodyHtml +
-      "</section>";
+      '<div class="dots">' + state.questions.map(function (_, i) { return "<i class='" + (i <= state.qIndex ? "on" : "") + "'></i>"; }).join("") + "</div>" +
+      '<p class="prompt">' + ask + "</p>" +
+      media + (state.answered ? feedback : clueHtml) + choiceHtml + periodHtml + (state.answered ? "" : feedback);
+
+    if (!state.answered && !state.picked && !state.pickedPeriod && !state.clueOpen) {
+      window.scrollTo(0, 0);
+    }
+    if (state.mode === "music" && !state.answered) {
+      const btn = stage.querySelector("[data-play]");
+      playFile(q.work.file, btn);
+    }
+    if (state.answered) {
+      window.scrollTo(0, 0);
+    }
   }
 
-  function renderMysteryAudio(cl) {
-    const ok = state.availableAudio.has(cl.file);
-    return (
-      '<div class="mystery-audio">' +
-        '<button type="button" class="play-btn" data-play-id="mystery-' + esc(cl.id) + '" data-play-file="' + esc(cl.file) + '" aria-label="Play mystery music clip"' + (ok ? "" : " disabled") + ">▶</button>" +
-        '<div class="mystery-audio-meta">' +
-          "<h3>Tap to Play the Mystery Motif</h3>" +
-          '<div class="prog-track"><div class="prog-fill" data-fill-id="mystery-' + esc(cl.id) + '"></div></div>' +
-        "</div>" +
-      "</div>"
-    );
-  }
-
-  // Mode 5: Print Match Cards
-  function renderPrintMode() {
-    const stage = document.getElementById("amd-stage");
-    const m = currentMonth();
-    const monthsToPrint = m.ready ? [m] : READY_MONTHS;
-    const cards = monthsToPrint.flatMap((mo) => buildMatchCardItems(mo));
-    renderPrintSheet();
-
+  function renderDone() {
+    state.screen = "done";
+    setStageClass("");
+    stopMusic();
+    showStop(true);
+    speakBtn.setAttribute("data-say", "You finished. Play again, or choose something new.");
     stage.innerHTML =
-      '<section class="print-preview-head">' +
-        "<div>" +
-          "<h2>US Letter Art &amp; Composer Match Cards</h2>" +
-          "<p>Ready to print for " + esc(monthsToPrint.map((x) => x.name).join(" & ")) + " — cut along the dashed lines for Friday family matching games.</p>" +
-        "</div>" +
-        '<button type="button" class="btn-primary" data-do-print>Print Match Cards (US Letter)</button>' +
-      "</section>" +
-      '<div class="match-cards-grid">' +
-        cards.map((c) => (
-          '<article class="match-card">' +
-            (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.title) + '">' : "") +
-            "<div>" +
-              "<h4>" + esc(c.title) + "</h4>" +
-              '<p class="mc-sub">' + esc(c.meta) + "</p>" +
-              "<p>" + esc(c.body) + "</p>" +
-            "</div>" +
-          "</article>"
-        )).join("") +
+      '<p class="prompt">You did it!</p>' +
+      '<p class="sub">Same makers, new pictures and songs next time.</p>' +
+      '<div class="row-actions">' +
+        '<button type="button" class="big-btn gold" data-again>Again</button>' +
+        '<button type="button" class="big-btn" data-change>Change</button>' +
       "</div>";
+    sfxGood();
   }
 
-  function renderAll() {
-    renderMonths();
-    renderModes();
-    renderTiers();
-    renderPrintSheet();
-    if (state.mode === "gallery") renderGallery();
-    else if (state.mode === "print") renderPrintMode();
-    else renderDetective();
+  function renderLook() {
+    state.screen = "look";
+    setStageClass("");
+    stopMusic();
+    setScene("welcome");
+    showStop(true);
+    const cards = DATA.artists.map(function (a) {
+      const w = a.works[0];
+      return '<article class="look-card"><img src="' + esc(w.img) + '" alt="' + esc(w.title) + '"><p>' + esc(w.title) + " · " + esc(a.short) + "</p></article>";
+    }).join("") + DATA.composers.map(function (c) {
+      const w = c.works[0];
+      return '<article class="look-card"><button type="button" class="play-btn" data-play="' + esc(w.file) + '" aria-label="Play ' + esc(c.short) + '">▶</button><p>' + esc(w.title) + " · " + esc(c.short) + "</p></article>";
+    }).join("");
+    stage.innerHTML = '<p class="prompt">Look around</p><div class="look-grid">' + cards + "</div>";
   }
 
-  // Event delegation
-  document.addEventListener("click", (ev) => {
+  function startSession() {
+    state.introIndex = 0;
+    state.answered = false;
+    state.picked = null;
+    state.pickedPeriod = null;
+    state.clueOpen = false;
+    state.choiceIds = null;
+    state.periodIds = null;
+    buildQuestions();
+    renderIntro();
+  }
+
+  function goHome() {
+    stopMusic();
+    if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (_) {}
+    renderHome();
+  }
+
+  document.addEventListener("click", function (ev) {
     const t = ev.target;
     if (!(t instanceof Element)) return;
 
-    const mBtn = t.closest("[data-month]");
-    if (mBtn) {
-      stopAudio();
-      state.monthSlug = mBtn.getAttribute("data-month");
-      state.round = null;
-      renderAll();
+    if (t.closest("#amd-speak")) {
+      speak(speakBtn.getAttribute("data-say") || "");
       return;
     }
-
-    const jumpBtn = t.closest("[data-jump-month]");
-    if (jumpBtn) {
-      stopAudio();
-      state.monthSlug = jumpBtn.getAttribute("data-jump-month");
-      state.round = null;
-      renderAll();
+    if (t.closest("#amd-stop")) { sfxTap(); goHome(); return; }
+    if (t.closest("#amd-look")) { sfxTap(); renderLook(); return; }
+    if (t.closest("#amd-credits")) {
+      const box = document.getElementById("amd-credits-box");
+      document.getElementById("amd-credits-body").innerHTML = DATA.credits.map(function (c) { return "<p>" + esc(c) + "</p>"; }).join("");
+      box.showModal();
       return;
     }
 
     const modeBtn = t.closest("[data-mode]");
     if (modeBtn) {
-      stopAudio();
+      sfxTap();
       state.mode = modeBtn.getAttribute("data-mode");
-      state.round = null;
-      renderAll();
+      renderLevels();
       return;
     }
-
-    const tierBtn = t.closest("[data-tier]");
-    if (tierBtn) {
-      stopAudio();
-      saveTier(tierBtn.getAttribute("data-tier"));
-      state.round = null;
-      renderAll();
+    const levelBtn = t.closest("[data-level]");
+    if (levelBtn) {
+      sfxTap();
+      state.level = levelBtn.getAttribute("data-level");
+      startSession();
       return;
     }
-
-    const playBtn = t.closest("[data-play-id]");
+    if (t.closest("[data-intro-next]")) {
+      sfxTap();
+      stopMusic();
+      state.introIndex += 1;
+      if (state.introIndex >= sessionMakers().length) renderQuiz();
+      else renderIntro();
+      return;
+    }
+    const playBtn = t.closest("[data-play]");
     if (playBtn) {
-      const id = playBtn.getAttribute("data-play-id");
-      const file = playBtn.getAttribute("data-play-file");
-      const fill = document.querySelector('[data-fill-id="' + id + '"]');
-      toggleClip(id, file, playBtn, fill);
+      playFile(playBtn.getAttribute("data-play"), playBtn);
       return;
     }
-
-    const lbBtn = t.closest("[data-lb-img]");
-    if (lbBtn) {
-      const lb = document.getElementById("amd-lightbox");
-      document.getElementById("lb-img").src = lbBtn.getAttribute("data-lb-img");
-      document.getElementById("lb-cap").textContent = lbBtn.getAttribute("data-lb-cap");
-      lb.hidden = false;
+    if (t.closest("[data-clue]") && !state.answered) {
+      state.clueOpen = true;
+      renderQuiz();
       return;
     }
-
-    if (t.closest("[data-close-lb]")) {
-      document.getElementById("amd-lightbox").hidden = true;
+    const periodBtn = t.closest("[data-period]");
+    if (periodBtn && !state.answered) {
+      state.pickedPeriod = periodBtn.getAttribute("data-period");
+      renderQuiz();
       return;
     }
-
-    if (t.closest("[data-do-print]")) {
-      renderPrintSheet();
-      window.print();
-      return;
-    }
-
-    // Detective interactions
-    const r = state.round;
-    if (!r) return;
-    const master = r.kind === "art" ? r.target.artist : r.target.composer;
-
-    const clueBtn = t.closest("[data-reveal-clue]");
-    if (clueBtn && !r.answered) {
-      const k = clueBtn.getAttribute("data-reveal-clue");
-      if (!r.openClues.includes(k)) {
-        r.openClues.push(k);
-        renderDetective();
+    const pickBtn = t.closest("[data-pick]");
+    if (pickBtn && !state.answered) {
+      const id = pickBtn.getAttribute("data-pick");
+      state.picked = id;
+      const info = levelInfo();
+      if (!info.periods) {
+        state.answered = true;
+        const maker = makerById(currentQuestion().makerId);
+        if (id === maker.id) sfxGood(); else sfxSoft();
+        stopMusic();
+      } else {
+        sfxTap();
       }
+      renderQuiz();
       return;
     }
-
-    if (t.closest("[data-hint-next]") && !r.answered) {
-      const order = r.kind === "art" ? ["brushwork", "light", "subject"] : ["instruments", "tempo", "mood"];
-      const next = order.find((k) => !r.openClues.includes(k));
-      if (next) {
-        r.openClues.push(next);
-        renderDetective();
-      }
+    if (t.closest("[data-check]") && !state.answered && state.picked && state.pickedPeriod) {
+      state.answered = true;
+      const maker = makerById(currentQuestion().makerId);
+      const ok = state.picked === maker.id && state.pickedPeriod === maker.period;
+      if (ok) sfxGood(); else sfxSoft();
+      stopMusic();
+      renderQuiz();
       return;
     }
-
-    const lukeBtn = t.closest("[data-luke-pick]");
-    if (lukeBtn && !r.answered) {
-      const pick = lukeBtn.getAttribute("data-luke-pick");
-      const opt = r.lukeOptions.find((o) => o.id === pick);
-      r.pickedMaster = pick;
-      r.answered = true;
-      r.correct = Boolean(opt && opt.correct);
-      if (r.correct) {
-        r.earnedStars = 1;
-        addStars(master.id, 1);
-        playChime();
-      }
-      renderDetective();
+    if (t.closest("[data-next-q]")) {
+      sfxTap();
+      state.qIndex += 1;
+      state.answered = false;
+      state.picked = null;
+      state.pickedPeriod = null;
+      state.clueOpen = false;
+      state.choiceIds = null;
+      state.periodIds = null;
+      if (state.qIndex >= state.questions.length) renderDone();
+      else renderQuiz();
       return;
     }
-
-    const periodBtn = t.closest("[data-pick-period]");
-    if (periodBtn && !r.answered) {
-      r.pickedPeriod = periodBtn.getAttribute("data-pick-period");
-      renderDetective();
-      return;
-    }
-
-    const masterBtn = t.closest("[data-pick-master]");
-    if (masterBtn && !r.answered) {
-      const id = masterBtn.getAttribute("data-pick-master");
-      r.pickedMaster = id;
-      if (state.tier === "ian") {
-        r.answered = true;
-        r.correct = id === master.id;
-        if (r.correct) {
-          r.earnedStars = r.openClues.length <= 1 ? 2 : 1;
-          addStars(master.id, r.earnedStars);
-          playChime();
-        }
-      }
-      renderDetective();
-      return;
-    }
-
-    if (t.closest("[data-submit-eliza]") && !r.answered && r.pickedPeriod && r.pickedMaster) {
-      r.answered = true;
-      r.correct = r.pickedPeriod === master.period && r.pickedMaster === master.id;
-      if (r.correct) {
-        r.earnedStars = r.openClues.length === 0 ? 3 : r.openClues.length <= 2 ? 2 : 1;
-        addStars(master.id, r.earnedStars);
-        playChime();
-      }
-      renderDetective();
-      return;
-    }
-
-    if (t.closest("[data-next-round]")) {
-      buildRound(state.mode === "music" ? "music" : "art");
-      renderDetective();
-      return;
-    }
+    if (t.closest("[data-again]")) { startSession(); return; }
+    if (t.closest("[data-change]")) { renderLevels(); return; }
   });
 
-  document.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape") {
-      const lb = document.getElementById("amd-lightbox");
-      if (lb && !lb.hidden) lb.hidden = true;
+  function startAir() {
+    const canvas = document.getElementById("amd-air");
+    const ctx = canvas.getContext("2d");
+    const bits = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
-  });
+    resize();
+    window.addEventListener("resize", resize);
+    for (let i = 0; i < 28; i++) {
+      bits.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, s: 0.08 + Math.random() * 0.18 });
+    }
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      bits.forEach(function (b) {
+        b.y -= b.s / 400;
+        if (b.y < -0.02) b.y = 1.02;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255, 236, 190, 0.28)";
+        ctx.arc(b.x * canvas.width, b.y * canvas.height, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
 
-  // Load audio manifest (zero-404 pattern) then render
-  renderOfflineCue();
   fetch("audio/manifest.json")
-    .then((res) => (res.ok ? res.json() : { available: [] }))
-    .then((m) => {
-      (m.available || []).forEach((f) => state.availableAudio.add(f));
-    })
-    .catch(() => {})
-    .finally(() => {
-      renderAll();
+    .then(function (res) { return res.ok ? res.json() : { available: [] }; })
+    .then(function (m) { (m.available || []).forEach(function (f) { state.available.add(f); }); })
+    .catch(function () {})
+    .finally(function () {
+      startAir();
+      renderHome();
     });
 })();

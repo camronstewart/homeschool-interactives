@@ -1,12 +1,36 @@
 {
   "available": [
+    "bach-1.mp3",
+    "bach-2.mp3",
+    "bach-3.mp3",
+    "bach-4.mp3",
+    "beethoven-1.mp3",
+    "beethoven-2.mp3",
+    "beethoven-3.mp3",
+    "beethoven-4.mp3",
     "dec-vivaldi-1.mp3",
     "dec-vivaldi-2.mp3",
     "dec-vivaldi-3.mp3",
     "dec-vivaldi-4.mp3",
+    "handel-1.mp3",
+    "handel-2.mp3",
+    "handel-3.mp3",
+    "handel-4.mp3",
+    "haydn-1.mp3",
+    "haydn-2.mp3",
+    "haydn-3.mp3",
+    "haydn-4.mp3",
     "jan-debussy-1.mp3",
     "jan-debussy-2.mp3",
     "jan-debussy-3.mp3",
-    "jan-debussy-4.mp3"
+    "jan-debussy-4.mp3",
+    "mozart-1.mp3",
+    "mozart-2.mp3",
+    "mozart-3.mp3",
+    "mozart-4.mp3",
+    "tchaikovsky-1.mp3",
+    "tchaikovsky-2.mp3",
+    "tchaikovsky-3.mp3",
+    "tchaikovsky-4.mp3"
   ]
 }
