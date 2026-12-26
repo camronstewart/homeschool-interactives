@@ -21,6 +21,22 @@ Month numbers: 1 September, 2 October, 3 November, 4 December, 5 January … 12 
 
 Every app should keep the shared `← Home` pill by including `../site-home.css` and `../site-home.js`.
 
+## Offline downloads
+
+Parents can open **Offline downloads** from Home (`#offline`) and save selected apps, printables, or videos to an iPad. The site does not download the full library automatically.
+
+After adding or changing a catalog app, printable, or video, rebuild the offline file list and commit the result:
+
+```bash
+node scripts/build-offline-manifest.js
+```
+
+That script reads `catalog.js` and includes every file in each app folder, plus printable PDFs, video MP4s, card pictures, shared Home files, and the local three.js bundle used by the 3D pages. The small Home shell, including card pictures, is cached automatically so the catalog can open offline. Full activities are saved only when a parent downloads them.
+
+Rebuilding the manifest is still the reliable way to publish exact sizes and every file in a folder. If a push to `main` forgets that step, Offline downloads still works: a new catalog item can be downloaded by reading the live pages, and a saved item is marked for update when its live files no longer match what was stored. New Poetry Corner poems, printables, or a life-of-Christ timeline page should still get a manifest rebuild before deploy.
+
+Utah Valley in 3D and A Real Dutch Windmill load three.js from `vendor/three/` so those pages can run without a CDN.
+
 - **[Studio Coach](https://camronstewart.github.io/homeschool-interactives/studio-coach/)**: For everyone (Eliza, Ian and Luke; a small tag-along idea for Theo): a drawing companion for real paper sketchbooks. Barn Owl and Red Fox X-ray layers (look, hidden shapes, construction, contour, light and shadow), photo fade to ghosted or paper, age tiers for Luke (3 steps), Ian (4) and Eliza (5) with read-aloud coaching, an optional 1-minute eye warm-up, and sketchbook stamps. Photo credits are behind the "Photo credits" button.
 - **[Squire to Knight](https://camronstewart.github.io/homeschool-interactives/squire-to-knight/)**: For everyone (Eliza, Ian and Luke): King Arthur unit. Grow from page (about 7) to squire (about 14) to knight (about 21). Brush a muddy horse clean, feed him hay, oats and water, and saddle him in order; find the servers, the duke and the dog in a real medieval New Year's feast and share bread at the castle gate; rub the rust off a real suit of armor, learn the names of its pieces, and arm the knight from the feet up; read the Round Table promise from Malory and Howard Pyle's young Arthur (courage, honesty, kindness, keeping your word, helping those in need) and choose what a true knight would do; then keep a candlelit vigil and be dubbed Sir or Dame with a virtue name. Big pictures, sounds and read-aloud, very little reading. Photo credits and fact sources are behind the "Photo credits" button on its home screen.
 - **[Heraldry Workshop](https://camronstewart.github.io/homeschool-interactives/heraldry-workshop/)**: For everyone (Eliza, Ian and Luke): design your own coat of arms for the King Arthur unit. Pick a shield shape and a split (per pale, per fess, per bend, per chevron, quarterly, per saltire), choose the heraldic colors while following the rule of tincture (metal next to color), and add a symbol such as a lion, eagle, tree, crown or castle, each with what it traditionally means. Add a motto like Be Brave or Be Kind, see King Arthur's, England's and France's shields, then print the finished shield big on one page, print a black-outline color-in page, or save it to Photos.

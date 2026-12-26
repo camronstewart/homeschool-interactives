@@ -43,10 +43,25 @@
     document.body.appendChild(a);
   }
 
+  function registerOffline() {
+    if (!("serviceWorker" in navigator)) return;
+    var src = "";
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++) {
+      if (/site-home\.js/.test(scripts[i].getAttribute("src") || "")) {
+        src = scripts[i].getAttribute("src") || "";
+        break;
+      }
+    }
+    var root = src.replace(/site-home\.js.*$/, "") || "./";
+    navigator.serviceWorker.register(root + "sw.js", { scope: root, updateViaCache: "none" }).catch(function () {});
+  }
+
   function boot() {
     inject();
     hideOldSiteLinks();
     upgradeMenuButtons();
+    registerOffline();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
