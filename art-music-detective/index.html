@@ -3,56 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Art &amp; Music Detective — Stewart Homeschooling Resources</title>
+  <meta name="theme-color" content="#2a4256">
+  <title>Art &amp; Music — Stewart Homeschooling Resources</title>
   <link rel="stylesheet" href="../site-home.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#amd-stage">Skip to Art &amp; Music Detective</a>
+  <a class="skip" href="#amd-stage">Skip to Art and Music</a>
 
-  <header class="amd-head">
-    <p class="amd-brand">Stewart Homeschooling Resources</p>
-    <h1>Art &amp; Music Detective</h1>
-    <p class="amd-flavor">spot the fingerprints of great art &amp; music</p>
-    <p class="amd-intro">Notice the brushwork, light, instruments, and mood — joyful exposure to twelve months of master artists and composers.</p>
-  </header>
-
-  <nav class="monthbar" aria-label="12-month artist and composer rotation">
-    <div class="monthscroll" id="amd-months" role="tablist"></div>
-  </nav>
-
-  <section class="amd-controls" aria-label="Mode and difficulty controls">
-    <div class="modebar" id="amd-modes" role="tablist" aria-label="Activity modes"></div>
-    <div class="tierbar" id="amd-tiers" role="group" aria-label="Kid difficulty level"></div>
-  </section>
-
-  <main id="amd-stage" class="amd-stage" aria-live="polite"></main>
-
-  <section class="amd-cue-wrap" aria-label="5-Minute Offline Home Cue">
-    <details class="amd-cue" id="amd-cue">
-      <summary>
-        <span class="cue-badge">5-Min Home Cue</span>
-        <span class="cue-title">Simple offline habits for the kitchen table</span>
-        <span class="cue-chev" aria-hidden="true">▾</span>
-      </summary>
-      <div class="cue-body" id="amd-cue-body"></div>
-    </details>
-  </section>
-
-  <section class="amd-print-only" id="amd-print-sheet" aria-hidden="true"></section>
-
-  <div class="amd-lightbox" id="amd-lightbox" hidden role="dialog" aria-modal="true" aria-label="Artwork detail view">
-    <div class="lb-backdrop" data-close-lb></div>
-    <figure class="lb-card">
-      <button type="button" class="lb-close" data-close-lb aria-label="Close artwork view">✕</button>
-      <img id="lb-img" alt="">
-      <figcaption id="lb-cap"></figcaption>
-    </figure>
+  <div class="scene" aria-hidden="true">
+    <img class="scene-img" id="amd-scene" src="img/scene-welcome.webp" alt="">
+    <div class="scene-wash"></div>
+    <canvas id="amd-air" class="scene-air"></canvas>
   </div>
 
-  <footer class="amd-foot">
-    <p>Stewart Homeschooling Resources · 100% public-domain artworks &amp; musical motifs stored locally.</p>
+  <header class="topbar">
+    <p class="brand">Stewart Homeschooling Resources</p>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="amd-speak" aria-label="Read aloud" data-say="Art and Music. Choose Art or Music.">
+        <span aria-hidden="true">♪</span>
+      </button>
+      <button type="button" class="text-btn" id="amd-stop" hidden>Stop</button>
+    </div>
+  </header>
+
+  <main id="amd-stage" class="stage" aria-live="polite"></main>
+
+  <footer class="foot">
+    <button type="button" class="text-btn" id="amd-look">Look around</button>
+    <button type="button" class="text-btn" id="amd-credits">Picture credits</button>
+    <p>Stewart Homeschooling Resources</p>
   </footer>
+
+  <dialog class="credits" id="amd-credits-box">
+    <form method="dialog">
+      <h2>Picture credits</h2>
+      <div id="amd-credits-body"></div>
+      <button type="submit" class="big-btn">Close</button>
+    </form>
+  </dialog>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
