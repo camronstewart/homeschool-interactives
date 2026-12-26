@@ -194,8 +194,15 @@
     const artMusic = APPS.find((a) => a.id === "art-music-detective");
     const utah = APPS.find((a) => a.id === "utah-valley");
 
+    const offlineHome = window.SHR_OFFLINE ? SHR_OFFLINE.renderHomeSection() : "";
+    const offlineNow = window.SHR_OFFLINE && SHR_OFFLINE.isOffline ? SHR_OFFLINE.isOffline() : navigator.onLine === false;
+    const offlineFirst = offlineNow ? offlineHome : "";
+    const offlineLater = offlineNow ? "" : offlineHome;
+
     return (
+      offlineFirst +
       renderChristmasHighlight() +
+      offlineLater +
       renderPoetryFeature(poetry) +
       renderArtMusicFeature(artMusic) +
       '<section class="block" id="this-month-home">' +
@@ -414,6 +421,7 @@
     if (path === "gospel") return "gospel";
     if (path === "studio-coach") return "studio-coach";
     if (path === "printables") return "printables";
+    if (path === "offline") return "home";
     if (path === "library" || path === "videos" || path === "anytime" || path === "christmas" || /^month-\d+$/.test(path)) return path === "printables" ? "printables" : "library";
     return "home";
   }
@@ -441,6 +449,7 @@
     else if (path === "studio-coach") html = renderStudio();
     else if (path === "library") html = renderLibrary(params);
     else if (path === "printables") html = renderPrintables(params);
+    else if (path === "offline") html = '<div id="offlineManager"><p class="lead">Loading download sizes…</p></div>';
     else if (path === "christmas") html = renderChristmas();
     else if (path === "videos") html = renderLibrary(new URLSearchParams("type=video"));
     else if (path === "anytime") html = renderLibrary(new URLSearchParams("month=anytime"));
@@ -463,6 +472,7 @@
     }
     if (keepScroll) { keepScroll = false; window.scrollTo(0, y); }
     else window.scrollTo(0, 0);
+    document.dispatchEvent(new Event("shr:rendered"));
   }
 
   function writeFilters(path, params) {
@@ -541,6 +551,16 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !vmodal.hidden) closeVideo();
   });
+
+  document.addEventListener("shr-offline-change", () => {
+    const { path } = parseRoute();
+    if (path === "home") {
+      keepScroll = true;
+      render();
+    }
+  });
+  window.addEventListener("online", () => { keepScroll = true; render(); });
+  window.addEventListener("offline", () => { keepScroll = true; render(); });
 
   if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#home");
   render();
