@@ -920,7 +920,7 @@ window.SHR_CATALOG = {
       "id": "life-of-jesus-christ-timeline",
       "slug": "life-of-jesus-christ-timeline",
       "title": "Life of Jesus Christ Timeline",
-      "summary": "Tape-together scripture timeline, picture cards, and matching cards for sorting and retelling actual events from the New Testament and the Book of Mormon, with a parent guide and answer key.",
+      "summary": "Sorting board, untitled picture cards, and matching cards for placing and retelling actual events from the New Testament and the Book of Mormon, with a parent guide and answer key.",
       "month": null,
       "type": "printable",
       "ages": [
@@ -936,7 +936,7 @@ window.SHR_CATALOG = {
         "luke",
         "theo"
       ],
-      "pages": 26,
+      "pages": 11,
       "tag": "Gospel · Anytime",
       "strand": "Gospel & Scriptures",
       "href": "printables/life-of-jesus-christ-timeline.pdf",
