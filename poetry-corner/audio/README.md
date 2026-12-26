@@ -47,7 +47,12 @@ Example once all four are in place:
 }
 ```
 
-## Rest of the rotation (text not added yet)
+## Rest of the rotation (text is ready; recordings are not)
+
+The poem texts for every month are in `../data.js`. Only the four December and
+January files above are listed in `manifest.json`. For the other poems, **Listen**
+uses the browser voice, and a parent may read aloud. Do not add a filename to
+the manifest until that MP3 is actually in this folder.
 
 | Month | Family Anchor | Little Ears Companion |
 |---|---|---|
