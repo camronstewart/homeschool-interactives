@@ -21,6 +21,7 @@ const SHELL_PATHS = [
   "./offline-manifest.json",
   "./site-home.css",
   "./site-home.js",
+  "./pwa.js",
   "./favicon.ico",
   "./favicon.svg",
   "./apple-touch-icon.png",
@@ -29,6 +30,8 @@ const SHELL_PATHS = [
   "./icons/favicon-32.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/icon-192-maskable.png",
+  "./icons/icon-512-maskable.png",
   "./icons/apple-touch-icon.png"
 ];
 

@@ -31,6 +31,7 @@ const SHELL_FILES = [
   "offline-manifest.json",
   "site-home.css",
   "site-home.js",
+  "pwa.js",
   "favicon.ico",
   "favicon.svg",
   "apple-touch-icon.png",
@@ -39,12 +40,16 @@ const SHELL_FILES = [
   "icons/favicon-32.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
+  "icons/icon-192-maskable.png",
+  "icons/icon-512-maskable.png",
   "icons/apple-touch-icon.png"
 ];
 
 const SHARED_APP_FILES = [
   "site-home.css",
   "site-home.js",
+  "catalog.js",
+  "offline.js",
   "favicon.ico",
   "favicon.svg",
   "apple-touch-icon.png",

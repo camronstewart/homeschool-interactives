@@ -115,6 +115,8 @@
   const SHARED_APP_FILES = [
     "site-home.css",
     "site-home.js",
+    "catalog.js",
+    "offline.js",
     "favicon.ico",
     "favicon.svg",
     "apple-touch-icon.png",
@@ -152,8 +154,15 @@
     } catch (e) { return null; }
   }
 
-  function allowedDiscovery(item, path) {
+  function looksLikeAssetPath(path) {
     if (!path || path.indexOf("..") !== -1) return false;
+    if (/[${}+#\s,]/.test(path)) return false;
+    if (path.slice(-1) === "/") return true;
+    return /\.[a-z0-9]{2,5}$/i.test(path);
+  }
+
+  function allowedDiscovery(item, path) {
+    if (!looksLikeAssetPath(path)) return false;
     if (item.type === "printable" || item.type === "video") return path === item.href || path === item.img;
     const folder = folderOf(item);
     if (folder && path.indexOf(folder + "/") === 0) return true;
@@ -284,7 +293,12 @@
     if (navigator.onLine !== false && !netDown) {
       try {
         const live = await discoverFiles(item);
-        live.forEach(add);
+        for (const path of live) {
+          if (seen[cleanPath(path)]) continue;
+          if (!looksLikeAssetPath(path)) continue;
+          const fp = await liveFingerprint(path);
+          if (fp) add(path);
+        }
       } catch (e) {}
     }
     if (!files.length) throw new Error("Could not find the files for " + item.title + ".");
@@ -685,10 +699,46 @@
     return html;
   }
 
+  function currentActivity() {
+    const parts = location.pathname.split("/").filter(Boolean);
+    let folder = parts.length ? parts[parts.length - 1] : "";
+    if (folder === "index.html") folder = parts[parts.length - 2] || "";
+    if (!folder) return null;
+    return catalogItems().find((item) => {
+      if (item.type !== "app" && item.type !== "game") return false;
+      return folderOf(item) === folder;
+    }) || null;
+  }
+
+  function listingActions(item) {
+    const s = packState(item.id);
+    const downloading = busyId === item.id || s.status === "downloading";
+    if (downloading) {
+      const pct = s.filesTotal ? Math.round((s.filesDone / s.filesTotal) * 100) : 0;
+      return '<button type="button" class="off-btn" data-off-cancel="' + item.id + '">Saving ' + pct + "%</button>";
+    }
+    if (needsUpdate(item.id)) {
+      return '<button type="button" class="off-btn primary" data-off-update="' + item.id + '">Update</button>' +
+        '<button type="button" class="off-btn danger" data-off-remove="' + item.id + '">Remove</button>';
+    }
+    if (s.status === "complete") {
+      return '<span class="off-saved">Saved offline</span>' +
+        '<button type="button" class="off-btn danger" data-off-remove="' + item.id + '">Remove</button>';
+    }
+    if (s.status === "partial" || s.status === "error") {
+      return '<button type="button" class="off-btn primary" data-off-download="' + item.id + '">Retry</button>' +
+        '<button type="button" class="off-btn danger" data-off-remove="' + item.id + '">Remove</button>';
+    }
+    return '<button type="button" class="off-btn primary" data-off-download="' + item.id + '">' +
+      (item.type === "printable" ? "Save for offline" : "Save offline") + "</button>";
+  }
+
   function decorateCards() {
     document.querySelectorAll("a.card, article.pcard, button.vcard, a.xmas-app").forEach((el) => {
       const href = el.getAttribute("href") || (el.querySelector("[href]") && el.querySelector("[href]").getAttribute("href")) || "";
-      const item = catalogItems().find((x) => x.href === href || (x.href && href.indexOf(x.href) === 0));
+      const slot = el.closest("[data-shr-id]");
+      const item = (slot && itemById(slot.getAttribute("data-shr-id"))) ||
+        catalogItems().find((x) => x.href === href || (x.href && href.indexOf(x.href) === 0));
       if (!item) return;
       const host = el.matches("article.pcard") ? el.querySelector(".pthumb") || el : (el.querySelector(".pic, .xmas-pic, .pthumb") || el);
       const old = host.querySelector(".off-flag");
@@ -700,10 +750,226 @@
         host.appendChild(flag);
       }
     });
+    document.querySelectorAll("[data-off-host]").forEach((host) => {
+      const item = itemById(host.getAttribute("data-off-host"));
+      if (!item) return;
+      host.innerHTML = listingActions(item);
+    });
+  }
+
+  function renderActivityControl() {
+    const item = currentActivity();
+    if (!item) return;
+    let box = document.getElementById("shrOffline");
+    if (!box) {
+      box = document.createElement("aside");
+      box.id = "shrOffline";
+      box.className = "shr-offline";
+      box.setAttribute("aria-label", "Save this activity for offline use");
+      document.body.appendChild(box);
+    }
+    const s = packState(item.id);
+    const downloading = busyId === item.id || s.status === "downloading";
+    const pct = s.filesTotal ? Math.round((s.filesDone / s.filesTotal) * 100) : 0;
+    let chip = "Save offline";
+    let shortChip = "Save";
+    let icon = "↓";
+    if (downloading) { chip = "Saving " + pct + "%"; shortChip = pct + "%"; icon = "…"; }
+    else if (needsUpdate(item.id)) { chip = "Update available"; shortChip = "Update"; icon = "↻"; }
+    else if (s.status === "complete") { chip = "Saved offline"; shortChip = "Saved"; icon = "✓"; }
+    else if (s.status === "partial" || s.status === "error") { chip = "Download problem"; shortChip = "Retry"; icon = "!"; }
+    const open = box.getAttribute("data-open") === "1" || downloading || s.status === "error" || s.status === "partial";
+    box.setAttribute("data-chip", chip);
+    box.setAttribute("data-short", shortChip);
+    box.setAttribute("data-icon", icon);
+    box.innerHTML =
+      '<button type="button" class="shr-offline-chip" data-off-toggle aria-expanded="' + (open ? "true" : "false") + '" aria-label="' + escapeHtml(chip) + '">' +
+        escapeHtml(chip) + "</button>" +
+      (open
+        ? '<div class="shr-offline-panel">' +
+            "<b>" + escapeHtml(item.title) + "</b>" +
+            '<p class="off-status' + ((s.status === "error" || s.status === "partial" || needsUpdate(item.id)) ? " warn" : "") + '">' +
+              escapeHtml(statusLabel(item.id)) + "</p>" +
+            (downloading ? '<div class="off-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : "") +
+            '<div class="shr-offline-actions">' + listingActions(item) +
+              (downloading ? "" : '<button type="button" class="off-btn" data-off-toggle>Close</button>') +
+            "</div></div>"
+        : "");
+    placeActivityControl();
+    window.setTimeout(placeActivityControl, 250);
+    window.setTimeout(placeActivityControl, 900);
+    window.setTimeout(placeActivityControl, 2000);
+  }
+
+  function rectsOverlap(a, b) {
+    return !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.bottom <= b.top + 1 || a.top >= b.bottom - 1);
+  }
+
+  function isShown(el) {
+    let node = el;
+    while (node && node.nodeType === 1) {
+      const style = window.getComputedStyle(node);
+      if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return false;
+      node = node.parentElement;
+    }
+    return true;
+  }
+
+  function visibleControls() {
+    return Array.prototype.filter.call(document.querySelectorAll("button, a, input, select, textarea, [role='button']"), function (el) {
+      if (el.closest("#shrOffline") || el.classList.contains("shr-home")) return false;
+      const style = window.getComputedStyle(el);
+      if (style.pointerEvents === "none" || !isShown(el)) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 2 && rect.height > 2 && rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    });
+  }
+
+  function chipHitsControls(chip) {
+    const rect = chip.getBoundingClientRect();
+    return visibleControls().some(function (el) { return rectsOverlap(rect, el.getBoundingClientRect()); });
+  }
+
+  function visibleHeadings() {
+    return Array.prototype.filter.call(document.querySelectorAll("h1, h2, .kicker, .tb-title, .tb-center, #tbTitle, .home-title, .app-title, .cover-title, #title"), function (el) {
+      if (el.closest("#shrOffline") || !isShown(el)) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 2 && rect.height > 2 && rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    });
+  }
+
+  function chipHitsHeadings(chip) {
+    const rect = chip.getBoundingClientRect();
+    return visibleHeadings().some(function (el) { return rectsOverlap(rect, el.getBoundingClientRect()); });
+  }
+
+  function syncChromeInsets() {
+    const home = document.querySelector(".shr-home");
+    const chip = document.querySelector(".shr-offline-chip");
+    if (!home || !chip) return null;
+    const homeRect = home.getBoundingClientRect();
+    const chipRect = chip.getBoundingClientRect();
+    const chrome = {
+      left: Math.min(homeRect.left, chipRect.left),
+      top: Math.min(homeRect.top, chipRect.top),
+      right: Math.max(homeRect.right, chipRect.right),
+      bottom: Math.max(homeRect.bottom, chipRect.bottom)
+    };
+    const root = document.documentElement;
+    root.style.setProperty("--shr-chrome-right", Math.ceil(chrome.right + 10) + "px");
+    root.style.setProperty("--shr-chrome-bottom", Math.ceil(chrome.bottom + 8) + "px");
+    return chrome;
+  }
+
+  function clearChromeBlocks() {
+    document.querySelectorAll(".shr-clear-chrome").forEach(function (el) {
+      el.classList.remove("shr-clear-chrome");
+    });
+    if (window.innerWidth > 720) return;
+    const chrome = syncChromeInsets();
+    if (!chrome) return;
+    const nodes = document.querySelectorAll("header.top, .topbar, .home-topbar, .home-chrome, .home-head, .home-title, #title, #tbTitle, .tb-center, .cover-title, h1, .kicker");
+    Array.prototype.forEach.call(nodes, function (el) {
+      if (el.closest("#shrOffline") || el.classList.contains("shr-home")) return;
+      if (!isShown(el)) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2 || rect.bottom < 0 || rect.top > window.innerHeight) return;
+      if (!rectsOverlap(chrome, rect)) return;
+      const block = el.closest("header.top, .topbar, .home-topbar, .home-chrome, .home-head, #title") || el;
+      if (block.closest("#shrOffline")) return;
+      if (block.parentElement && block.parentElement.closest(".shr-clear-chrome")) return;
+      block.classList.add("shr-clear-chrome");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("h1, .kicker, .home-title, #title, #tbTitle, .tb-center, .cover-title"), function (el) {
+      if (el.closest("#shrOffline") || !isShown(el)) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      if (rectsOverlap(chrome, rect)) el.classList.add("shr-clear-chrome");
+    });
+  }
+
+  function placeActivityControl() {
+    const box = document.getElementById("shrOffline");
+    const home = document.querySelector(".shr-home");
+    const chip = box && box.querySelector(".shr-offline-chip");
+    if (!box || !home || !chip) return;
+    const homeRect = home.getBoundingClientRect();
+    const gap = 8;
+    const safeTop = homeRect.top;
+    const safeLeft = homeRect.left;
+    const safeRight = Math.max(8, window.innerWidth - 10);
+    const safeBottom = Math.max(8, window.innerHeight - 10);
+
+    function apply(mode, label, iconOnly) {
+      box.classList.toggle("shr-offline-below", mode === "below");
+      chip.classList.toggle("shr-offline-icon", !!iconOnly);
+      chip.textContent = iconOnly ? (box.getAttribute("data-icon") || "↓") : label;
+      box.style.right = "auto";
+      box.style.bottom = "auto";
+      if (mode === "beside") {
+        box.style.top = safeTop + "px";
+        box.style.left = (homeRect.right + gap) + "px";
+      } else if (mode === "below") {
+        box.style.top = (homeRect.bottom + gap) + "px";
+        box.style.left = safeLeft + "px";
+      } else if (mode === "top-right") {
+        box.style.top = safeTop + "px";
+        box.style.left = "auto";
+        box.style.right = Math.max(10, window.innerWidth - safeRight) + "px";
+      } else {
+        box.style.top = "auto";
+        box.style.left = safeLeft + "px";
+        box.style.bottom = Math.max(10, window.innerHeight - safeBottom) + "px";
+      }
+      document.documentElement.setAttribute("data-shr-save", mode === "beside" ? "beside" : "away");
+    }
+
+    function fits() {
+      syncChromeInsets();
+      clearChromeBlocks();
+      const rect = chip.getBoundingClientRect();
+      return rect.right <= window.innerWidth - 6 && rect.left >= 6 &&
+        rect.bottom <= window.innerHeight - 6 && rect.top >= 6 &&
+        !chipHitsControls(chip) &&
+        !chipHitsHeadings(chip) &&
+        !rectsOverlap(rect, home.getBoundingClientRect());
+    }
+
+    const full = box.getAttribute("data-chip") || "Save offline";
+    const shortLabel = box.getAttribute("data-short") || "Save";
+    const narrow = window.innerWidth < 430;
+    const tries = [
+      ["beside", narrow ? shortLabel : full, false],
+      ["beside", shortLabel, false],
+      ["beside", shortLabel, true],
+      ["top-right", shortLabel, true],
+      ["bottom-left", shortLabel, true],
+      ["below", shortLabel, true]
+    ];
+    for (let i = 0; i < tries.length; i++) {
+      apply(tries[i][0], tries[i][1], tries[i][2]);
+      if (fits()) return;
+    }
+
+    chip.classList.add("shr-offline-icon");
+    chip.textContent = box.getAttribute("data-icon") || "↓";
+    box.style.right = "auto";
+    box.style.bottom = "auto";
+    document.documentElement.setAttribute("data-shr-save", "away");
+    const size = 48;
+    for (let y = 8; y <= window.innerHeight - size - 8; y += 8) {
+      for (let x = 8; x <= window.innerWidth - size - 8; x += 8) {
+        box.style.top = y + "px";
+        box.style.left = x + "px";
+        if (fits()) return;
+      }
+    }
   }
 
   function paintProgress() {
     if (!busyId) return;
+    decorateCards();
+    renderActivityControl();
     const row = document.querySelector('.off-row[data-off-id="' + busyId + '"]');
     if (!row) return;
     const s = packState(busyId);
@@ -726,9 +992,19 @@
     const manager = document.getElementById("offlineManager");
     if (manager) renderManager(manager);
     decorateCards();
+    renderActivityControl();
   }
 
   function onClick(e) {
+    const toggle = e.target.closest("[data-off-toggle]");
+    if (toggle) {
+      const box = document.getElementById("shrOffline");
+      if (box) {
+        box.setAttribute("data-open", box.getAttribute("data-open") === "1" ? "0" : "1");
+        renderActivityControl();
+      }
+      return;
+    }
     const filterBtn = e.target.closest("[data-off-filter]");
     if (filterBtn) {
       filter = filterBtn.getAttribute("data-off-filter");
@@ -850,6 +1126,7 @@
     } else run();
   }
 
+  window.addEventListener("resize", function () { placeActivityControl(); });
   window.addEventListener("online", function () { probeNetwork(); renderManager.checkedAt = 0; paint(); });
   window.addEventListener("pageshow", function () { renderManager.checkedAt = 0; paint(); });
   window.addEventListener("offline", function () { netDown = true; paint(); });
@@ -864,7 +1141,7 @@
     probeNetwork();
     await registerWorker();
     try { await loadManifest(); } catch (e) { manifest = { items: {}, shell: { files: [] } }; }
-    precacheShell();
+    if (!currentActivity()) precacheShell();
     saveState();
     probeNetwork();
     paint();

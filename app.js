@@ -64,15 +64,17 @@
   }
 
   function appCard(a) {
-    return '<a class="card" href="' + a.href + '" style="--accent:' + cardAccent(a) + '">' +
+    return '<article class="card-slot" data-shr-id="' + esc(a.id) + '">' +
+      '<a class="card" href="' + a.href + '" style="--accent:' + cardAccent(a) + '">' +
       '<span class="pic"><img src="' + a.img + '" alt="" decoding="async"><span class="ico" aria-hidden="true">' + a.icon + "</span></span>" +
       '<span class="txt"><h3>' + esc(a.title) + "</h3><p>" + esc(a.summary) + "</p>" +
-      '<span class="strand">' + esc(a.strand || "") + "</span></span></a>";
+      '<span class="strand">' + esc(a.strand || "") + "</span></span></a>" +
+      '<div class="card-offline" data-off-host="' + esc(a.id) + '"></div></article>';
   }
 
   function printableCard(p) {
     const who = (p.kids || []).map(kidName).join(", ");
-    return '<article class="pcard">' +
+    return '<article class="pcard" data-shr-id="' + esc(p.id) + '">' +
       '<span class="pflag">Printable · ' + p.pages + "p</span>" +
       '<a class="pthumb" href="' + p.href + '" target="_blank" rel="noopener" aria-label="Open ' + esc(p.title) + " (" + esc(who) + ') PDF">' +
       '<img src="' + p.img + '" alt="First page of ' + esc(p.title) + '" loading="lazy" decoding="async" width="495" height="640"></a>' +
@@ -80,15 +82,18 @@
       '<div class="pmeta">' + (p.kids || []).map((id) => '<span class="tag kid">' + esc(kidName(id)) + "</span>").join("") +
       '<span class="tag">' + esc(p.tag) + "</span></div>" +
       '<div class="pact"><a class="pbtn open" href="' + p.href + '" target="_blank" rel="noopener">Open / Print PDF</a>' +
-      '<a class="pbtn" href="' + p.href + '" download>Download</a></div></div></article>';
+      '<a class="pbtn" href="' + p.href + '" download>Download PDF</a></div>' +
+      '<div class="card-offline" data-off-host="' + esc(p.id) + '"></div></div></article>';
   }
 
   function videoCard(v) {
-    return '<button type="button" class="vcard" data-video="' + v.slug + '" aria-label="Play ' + esc(v.title) + " (" + v.duration + ')">' +
+    return '<article class="card-slot" data-shr-id="' + esc(v.id) + '">' +
+      '<button type="button" class="vcard" data-video="' + v.slug + '" aria-label="Play ' + esc(v.title) + " (" + v.duration + ')">' +
       '<span class="pic"><img src="' + v.img + '" alt="" loading="lazy" decoding="async" width="1280" height="720">' +
       '<span class="vflag">Video · ' + v.duration + '</span><span class="vplay" aria-hidden="true"></span><span class="vdur">' + v.duration + "</span></span>" +
       '<span class="txt"><h3>' + esc(v.title) + "</h3><p>" + esc(v.summary) + "</p>" +
-      '<span class="strand">' + esc(v.tag) + "</span></span></button>";
+      '<span class="strand">' + esc(v.tag) + "</span></span></button>" +
+      '<div class="card-offline" data-off-host="' + esc(v.id) + '"></div></article>';
   }
 
   function renderGroup(title, items) {
@@ -117,9 +122,11 @@
   let gameAge = "all";
 
   function christmasAppTile(a) {
-    return '<a class="xmas-app" href="' + a.href + '">' +
+    return '<article class="xmas-slot" data-shr-id="' + esc(a.id) + '">' +
+      '<a class="xmas-app" href="' + a.href + '">' +
       '<span class="xmas-pic"><img src="' + a.img + '" alt="" decoding="async"></span>' +
-      '<span class="xmas-name">' + esc(a.title) + "</span></a>";
+      '<span class="xmas-name">' + esc(a.title) + "</span></a>" +
+      '<div class="card-offline" data-off-host="' + esc(a.id) + '"></div></article>';
   }
 
   function adventPrintLink(p) {
@@ -244,8 +251,8 @@
       '<section class="block" id="recent-home">' +
         '<p class="kicker">✨ Recently Added</p><h2>New on the shelf</h2>' +
         '<div class="recentstrip">' + recent.map((a, i) =>
-          '<a href="' + a.href + '"><img src="' + a.img + '" alt=""><span>' + esc(a.title) + "</span>" +
-          (i === 0 ? '<span class="new">New</span>' : "") + "</a>").join("") +
+          '<span class="recent-slot" data-shr-id="' + esc(a.id) + '"><a href="' + a.href + '"><img src="' + a.img + '" alt=""><span>' + esc(a.title) + "</span>" +
+          (i === 0 ? '<span class="new">New</span>' : "") + '</a><span class="card-offline" data-off-host="' + esc(a.id) + '"></span></span>').join("") +
         "</div>" +
       "</section>" +
 

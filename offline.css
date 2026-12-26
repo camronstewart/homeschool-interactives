@@ -32,6 +32,14 @@
 .card .off-flag,.pcard .off-flag,.vcard .off-flag{position:absolute;z-index:3;top:8px;right:8px;
   background:#2f5d50;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
   padding:4px 7px;border-radius:99px}
+.card-slot,.xmas-slot{display:flex;flex-direction:column;min-width:0;gap:8px}
+.card-slot .card,.card-slot .vcard,.xmas-slot .xmas-app{flex:1}
+.card-offline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card-offline .off-btn{min-height:44px}
+.card-offline .off-saved{font-weight:800;color:var(--forest);font-size:13px}
+.recent-slot{display:inline-flex;align-items:center;gap:6px;flex:none}
+.recent-slot .card-offline .off-btn{min-height:44px;padding:6px 10px;font-size:13px}
+.pcard .card-offline{margin-top:10px}
 .card .pic,.pcard .pthumb,.vcard .pic{position:relative}
 .offline-missing{padding:48px 0}
 .offline-missing h1{font-family:var(--serif);font-weight:600}
