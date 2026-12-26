@@ -243,7 +243,7 @@
 
   function renderIntro() {
     state.screen = "intro";
-    setStageClass("");
+    setStageClass("intro");
     const list = sessionMakers();
     const maker = list[state.introIndex];
     const work = maker.works[0];
@@ -264,14 +264,21 @@
     stage.innerHTML =
       '<div class="dots">' + list.map(function (_, i) { return "<i class='" + (i <= state.introIndex ? "on" : "") + "'></i>"; }).join("") + "</div>" +
       '<p class="prompt">Meet ' + esc(maker.short) + "</p>" +
-      media +
-      '<div class="who"><img src="' + esc(maker.portrait) + '" alt=""><div><strong>' + esc(maker.name) + "</strong><span>" + esc(maker.period) + "</span></div></div>" +
-      '<p class="clue">' + esc(maker.clue) + "</p>" +
-      '<div class="row-actions"><button type="button" class="big-btn gold" data-intro-next>Next</button></div>';
+      '<div class="session-board">' +
+        '<div class="session-media">' + media + "</div>" +
+        '<div class="session-side">' +
+          '<div class="who"><img src="' + esc(maker.portrait) + '" alt=""><div><strong>' + esc(maker.name) + "</strong><span>" + esc(maker.period) + "</span></div></div>" +
+          '<p class="clue">' + esc(maker.clue) + "</p>" +
+          '<div class="row-actions"><button type="button" class="big-btn gold" data-intro-next>Next</button></div>' +
+        "</div>" +
+      "</div>";
     if (state.mode === "music") {
       const btn = stage.querySelector("[data-play]");
       playFile(work.file, btn);
     }
+    const introImg = stage.querySelector(".art-frame img");
+    if (introImg) introImg.addEventListener("load", fitSession);
+    fitSession();
   }
 
   function currentQuestion() {
@@ -354,16 +361,21 @@
         "</div>";
     }
 
-    const body = state.answered
-      ? media + feedback + choiceHtml + periodHtml
+    const side = state.answered
+      ? feedback + choiceHtml + periodHtml
       : periodStep
-        ? media + periodHtml
-        : media + clueHtml + choiceHtml;
+        ? periodHtml
+        : clueHtml + choiceHtml;
 
     stage.innerHTML =
       '<div class="dots">' + state.questions.map(function (_, i) { return "<i class='" + (i <= state.qIndex ? "on" : "") + "'></i>"; }).join("") + "</div>" +
       '<p class="prompt">' + ask + "</p>" +
-      body;
+      '<div class="session-board">' +
+        '<div class="session-media">' + media + "</div>" +
+        '<div class="session-side">' + side + "</div>" +
+      "</div>";
+    const artImg = stage.querySelector(".art-frame img");
+    if (artImg) artImg.addEventListener("load", fitSession);
 
     if (!state.answered && !state.picked && !state.pickedPeriod && !state.clueOpen) {
       window.scrollTo(0, 0);
@@ -380,6 +392,32 @@
     }
     if (state.answered) {
       window.scrollTo(0, 0);
+    }
+    fitSession();
+  }
+
+  function fitSession() {
+    const img = stage.querySelector(".art-frame img");
+    if (img) img.style.maxHeight = "";
+    const limit = window.innerHeight - 4;
+    function overflows() {
+      const nodes = stage.querySelectorAll(".choice-btn, .choice-btn span, .period-btn, .clue, .feedback, .who, .play-btn, [data-intro-next], [data-clue], [data-next-q]");
+      for (let i = 0; i < nodes.length; i++) {
+        const r = nodes[i].getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.bottom > limit) return true;
+      }
+      return false;
+    }
+    if (!img) return;
+    const floor = window.innerWidth < 641
+      ? (stage.classList.contains("answered") ? 108 : (window.innerWidth < 361 ? 132 : 148))
+      : 240;
+    let guard = 0;
+    while (overflows() && guard < 24) {
+      const h = img.getBoundingClientRect().height;
+      if (h <= floor + 1) break;
+      img.style.maxHeight = Math.max(floor, Math.floor(h - 10)) + "px";
+      guard += 1;
     }
   }
 
@@ -536,6 +574,7 @@
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      fitSession();
     }
     resize();
     window.addEventListener("resize", resize);

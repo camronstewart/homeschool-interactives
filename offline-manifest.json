@@ -1,6 +1,6 @@
 {
   "brand": "Stewart Homeschooling Resources",
-  "generatedAt": "2026-12-26T19:21:42.560Z",
+  "generatedAt": "2026-12-26T19:52:51.215Z",
   "shell": {
     "version": "f8e6ca551adbfe3f",
     "bytes": 11143855,
@@ -106,8 +106,8 @@
       "type": "app",
       "href": "art-music-detective/",
       "img": "art-music-detective/screenshot.jpg",
-      "version": "46005044659800a9",
-      "bytes": 12531120,
+      "version": "8e7887200e77bfb6",
+      "bytes": 12537231,
       "files": [
         "apple-touch-icon.png",
         "art-music-detective/app.js",
