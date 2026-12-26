@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ee">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Stewart Homeschooling Resources">
+<meta name="apple-mobile-web-app-title" content="Stewart Homeschool">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Stewart Homeschooling Resources — illustrated apps, games, printables, and videos for our family.">
 <title>Stewart Homeschooling Resources</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="offline.css">
@@ -46,6 +48,8 @@
 
 <main class="wrap" id="main"></main>
 
+<section class="wrap pwa-install" id="pwaInstall" hidden aria-label="Add to Home Screen"></section>
+
 <footer class="wrap">
   <p style="margin:0">Photos in the monthly apps are public domain or Creative Commons; each app lists its credits. Utah Valley: USGS 3DEP (public domain), Sentinel-2 cloudless by EOX (CC BY-NC-SA 4.0). 3D scans CC BY 4.0 — see <a href="windmill/">Credits</a> in each page and the README.</p>
 </footer>
@@ -79,5 +83,6 @@
 <script src="catalog.js"></script>
 <script src="offline.js"></script>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

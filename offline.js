@@ -115,6 +115,8 @@
   const SHARED_APP_FILES = [
     "site-home.css",
     "site-home.js",
+    "catalog.js",
+    "offline.js",
     "favicon.ico",
     "favicon.svg",
     "apple-touch-icon.png",
@@ -152,8 +154,15 @@
     } catch (e) { return null; }
   }
 
-  function allowedDiscovery(item, path) {
+  function looksLikeAssetPath(path) {
     if (!path || path.indexOf("..") !== -1) return false;
+    if (/[${}+#\s,]/.test(path)) return false;
+    if (path.slice(-1) === "/") return true;
+    return /\.[a-z0-9]{2,5}$/i.test(path);
+  }
+
+  function allowedDiscovery(item, path) {
+    if (!looksLikeAssetPath(path)) return false;
     if (item.type === "printable" || item.type === "video") return path === item.href || path === item.img;
     const folder = folderOf(item);
     if (folder && path.indexOf(folder + "/") === 0) return true;
@@ -284,7 +293,12 @@
     if (navigator.onLine !== false && !netDown) {
       try {
         const live = await discoverFiles(item);
-        live.forEach(add);
+        for (const path of live) {
+          if (seen[cleanPath(path)]) continue;
+          if (!looksLikeAssetPath(path)) continue;
+          const fp = await liveFingerprint(path);
+          if (fp) add(path);
+        }
       } catch (e) {}
     }
     if (!files.length) throw new Error("Could not find the files for " + item.title + ".");
@@ -685,10 +699,45 @@
     return html;
   }
 
+  function currentActivity() {
+    const parts = location.pathname.split("/").filter(Boolean);
+    let folder = parts.length ? parts[parts.length - 1] : "";
+    if (folder === "index.html") folder = parts[parts.length - 2] || "";
+    if (!folder) return null;
+    return catalogItems().find((item) => {
+      if (item.type !== "app" && item.type !== "game") return false;
+      return folderOf(item) === folder;
+    }) || null;
+  }
+
+  function listingActions(item) {
+    const s = packState(item.id);
+    const downloading = busyId === item.id || s.status === "downloading";
+    if (downloading) {
+      const pct = s.filesTotal ? Math.round((s.filesDone / s.filesTotal) * 100) : 0;
+      return '<button type="button" class="off-btn" data-off-cancel="' + item.id + '">Saving ' + pct + "%</button>";
+    }
+    if (needsUpdate(item.id)) {
+      return '<button type="button" class="off-btn primary" data-off-update="' + item.id + '">Update</button>' +
+        '<button type="button" class="off-btn danger" data-off-remove="' + item.id + '">Remove</button>';
+    }
+    if (s.status === "complete") {
+      return '<span class="off-saved">Saved offline</span>' +
+        '<button type="button" class="off-btn danger" data-off-remove="' + item.id + '">Remove</button>';
+    }
+    if (s.status === "partial" || s.status === "error") {
+      return '<button type="button" class="off-btn primary" data-off-download="' + item.id + '">Retry</button>' +
+        '<button type="button" class="off-btn danger" data-off-remove="' + item.id + '">Remove</button>';
+    }
+    return '<button type="button" class="off-btn primary" data-off-download="' + item.id + '">Save offline</button>';
+  }
+
   function decorateCards() {
     document.querySelectorAll("a.card, article.pcard, button.vcard, a.xmas-app").forEach((el) => {
       const href = el.getAttribute("href") || (el.querySelector("[href]") && el.querySelector("[href]").getAttribute("href")) || "";
-      const item = catalogItems().find((x) => x.href === href || (x.href && href.indexOf(x.href) === 0));
+      const slot = el.closest("[data-shr-id]");
+      const item = (slot && itemById(slot.getAttribute("data-shr-id"))) ||
+        catalogItems().find((x) => x.href === href || (x.href && href.indexOf(x.href) === 0));
       if (!item) return;
       const host = el.matches("article.pcard") ? el.querySelector(".pthumb") || el : (el.querySelector(".pic, .xmas-pic, .pthumb") || el);
       const old = host.querySelector(".off-flag");
@@ -700,10 +749,52 @@
         host.appendChild(flag);
       }
     });
+    document.querySelectorAll("[data-off-host]").forEach((host) => {
+      const item = itemById(host.getAttribute("data-off-host"));
+      if (!item) return;
+      host.innerHTML = listingActions(item);
+    });
+  }
+
+  function renderActivityControl() {
+    const item = currentActivity();
+    if (!item) return;
+    let box = document.getElementById("shrOffline");
+    if (!box) {
+      box = document.createElement("aside");
+      box.id = "shrOffline";
+      box.className = "shr-offline";
+      box.setAttribute("aria-label", "Save this activity for offline use");
+      document.body.appendChild(box);
+    }
+    const s = packState(item.id);
+    const downloading = busyId === item.id || s.status === "downloading";
+    const pct = s.filesTotal ? Math.round((s.filesDone / s.filesTotal) * 100) : 0;
+    let chip = "Save offline";
+    if (downloading) chip = "Saving " + pct + "%";
+    else if (needsUpdate(item.id)) chip = "Update available";
+    else if (s.status === "complete") chip = "Saved offline";
+    else if (s.status === "partial" || s.status === "error") chip = "Download problem";
+    const open = box.getAttribute("data-open") === "1" || downloading || s.status === "error" || s.status === "partial";
+    box.innerHTML =
+      '<button type="button" class="shr-offline-chip" data-off-toggle aria-expanded="' + (open ? "true" : "false") + '">' +
+        escapeHtml(chip) + "</button>" +
+      (open
+        ? '<div class="shr-offline-panel">' +
+            "<b>" + escapeHtml(item.title) + "</b>" +
+            '<p class="off-status' + ((s.status === "error" || s.status === "partial" || needsUpdate(item.id)) ? " warn" : "") + '">' +
+              escapeHtml(statusLabel(item.id)) + "</p>" +
+            (downloading ? '<div class="off-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : "") +
+            '<div class="shr-offline-actions">' + listingActions(item) +
+              (downloading ? "" : '<button type="button" class="off-btn" data-off-toggle>Close</button>') +
+            "</div></div>"
+        : "");
   }
 
   function paintProgress() {
     if (!busyId) return;
+    decorateCards();
+    renderActivityControl();
     const row = document.querySelector('.off-row[data-off-id="' + busyId + '"]');
     if (!row) return;
     const s = packState(busyId);
@@ -726,9 +817,19 @@
     const manager = document.getElementById("offlineManager");
     if (manager) renderManager(manager);
     decorateCards();
+    renderActivityControl();
   }
 
   function onClick(e) {
+    const toggle = e.target.closest("[data-off-toggle]");
+    if (toggle) {
+      const box = document.getElementById("shrOffline");
+      if (box) {
+        box.setAttribute("data-open", box.getAttribute("data-open") === "1" ? "0" : "1");
+        renderActivityControl();
+      }
+      return;
+    }
     const filterBtn = e.target.closest("[data-off-filter]");
     if (filterBtn) {
       filter = filterBtn.getAttribute("data-off-filter");
@@ -864,7 +965,7 @@
     probeNetwork();
     await registerWorker();
     try { await loadManifest(); } catch (e) { manifest = { items: {}, shell: { files: [] } }; }
-    precacheShell();
+    if (!currentActivity()) precacheShell();
     saveState();
     probeNetwork();
     paint();

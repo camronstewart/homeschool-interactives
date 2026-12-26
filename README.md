@@ -21,6 +21,14 @@ Month numbers: 1 September, 2 October, 3 November, 4 December, 5 January … 12 
 
 Every app should keep the shared `← Home` pill by including `../site-home.css` and `../site-home.js`.
 
+## Home Screen app
+
+The whole site is one installable app named **Stewart Homeschooling Resources**. Installing from Home or from any activity adds a single icon that opens the main Home page. Keep each activity linked to `../manifest.webmanifest`, with `apple-mobile-web-app-title` set to `Stewart Homeschool`. Do not give an activity its own manifest or Home Screen name.
+
+On the Home page, families can use the quiet **Add to Home Screen** card. It stays hidden while the site is already running as an installed app, and it does not appear inside kids' activities.
+
+Each activity can be saved for offline use from the activity itself, from its listing card, or from **Offline downloads**. A download includes that activity’s pages, scripts, styles, fonts, pictures, and audio. Nothing is downloaded automatically.
+
 ## Offline downloads
 
 Parents can open **Offline downloads** from Home (`#offline`) and save selected apps, printables, or videos to an iPad. The site does not download the full library automatically.
