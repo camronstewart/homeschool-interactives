@@ -82,7 +82,7 @@
       '<div class="pmeta">' + (p.kids || []).map((id) => '<span class="tag kid">' + esc(kidName(id)) + "</span>").join("") +
       '<span class="tag">' + esc(p.tag) + "</span></div>" +
       '<div class="pact"><a class="pbtn open" href="' + p.href + '" target="_blank" rel="noopener">Open / Print PDF</a>' +
-      '<a class="pbtn" href="' + p.href + '" download>Download</a></div>' +
+      '<a class="pbtn" href="' + p.href + '" download>Download PDF</a></div>' +
       '<div class="card-offline" data-off-host="' + esc(p.id) + '"></div></div></article>';
   }
 

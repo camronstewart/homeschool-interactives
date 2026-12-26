@@ -285,7 +285,7 @@ footer a{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .amd-feature .cta{background:#3c5b74}
 
 /* Discreet home-screen install help. Hidden while the site is already installed. */
-.pwa-install{margin:8px auto 0;padding-bottom:8px}
+.pwa-install{margin:0 auto 8px;padding-bottom:0}
 .pwa-install[hidden]{display:none !important}
 .pwa-install-card{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line);
   border-radius:16px;background:var(--card)}
