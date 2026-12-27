@@ -35,11 +35,11 @@ Parents can open **Offline downloads** from Home (`#offline`) and save selected 
 
 **Standing requirement:** every item listed in [`catalog.js`](catalog.js) must be available to download for offline use, including items added later. That covers apps, games, printable PDFs, videos, and any other catalog type. Later additions inside an existing item — a new poem, picture, audio clip, script, font, or other asset — must also be included, and a previously saved copy must show as an update. Do not rely on someone remembering a manual publish step.
 
-The download screen reads the live catalog and the live pages. It follows linked files, import maps, and dynamic paths such as `assets/` + name, `audio/` + id + `.mp3`, and `assets/th-${id}.jpg`. A new catalog item can be downloaded even if `offline-manifest.json` was not rebuilt. Shared Home files used by activities are included with each activity download.
+The download screen uses the published `offline-manifest.json`. That file is generated from the catalog and the files on disk, so a new item is downloadable even when its pictures, audio, or scripts are loaded dynamically. Shared Home files used by activities are included with each activity download.
 
-GitHub Pages currently publishes the `main` branch directly. Until Pages is switched to GitHub Actions, a push can go live before the rebuilt manifest is committed. Live discovery covers that gap, so downloads stay complete. After the Pages source is changed to GitHub Actions, the deploy workflow rebuilds the manifest before publishing, so the first deploy already has exact sizes.
+GitHub Pages currently publishes the `main` branch directly. After this change is merged, switch Pages to GitHub Actions. The deploy workflow then rebuilds the manifest before publishing, so every future item is complete from its first publication. Until that switch, the site keeps publishing from `main`.
 
-Rebuilding the manifest is still useful because it publishes exact sizes quickly:
+Rebuild the manifest locally with:
 
 ```bash
 node scripts/build-offline-manifest.js
@@ -52,6 +52,7 @@ After adding or changing catalog content, run the offline download test:
 ```bash
 npm install
 npm run test:offline
+npm run test:deploy
 ```
 
 Utah Valley in 3D and A Real Dutch Windmill load three.js from `vendor/three/` so those pages can run without a CDN.

@@ -25,10 +25,38 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/build-offline-manifest.js
+      - name: Decide whether this run should publish
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)"
+          echo "Pages build type: ${build_type:-unknown}"
+          if [ "$build_type" = "workflow" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$build_type" != "legacy" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Pages still publishes from the branch. Skipping the Actions deploy so this run stays quiet during the transition."
+          fi
+      - name: Build the complete offline file list
+        if: steps.pages.outputs.deploy == 'true'
+        run: node scripts/build-offline-manifest.js
+      - name: Stage the site
+        if: steps.pages.outputs.deploy == 'true'
+        run: |
+          mkdir -p _site
+          rsync -a --exclude .git --exclude node_modules --exclude _site ./ _site/
+          test -f _site/CNAME
+          test -f _site/offline-manifest.json
+          test -f _site/.nojekyll
       - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.deploy == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.deploy == 'true'
         with:
-          path: .
+          path: _site
       - id: deployment
+        if: steps.pages.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4

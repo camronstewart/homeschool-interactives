@@ -625,31 +625,24 @@
       files.push(path);
     }
     let livePrints = {};
-    if (navigator.onLine !== false && !netDown) {
+    if (info && info.files && info.files.length) {
+      urlsForPack(info).forEach(add);
+    } else if (navigator.onLine !== false && !netDown) {
       try {
         const live = await discoverFiles(item);
         live.forEach(add);
         livePrints = live.fingerprints || {};
       } catch (e) {}
-      if (info) {
-        for (const path of urlsForPack(info)) {
-          if (seen[cleanPath(path)]) continue;
-          if (/\/$/.test(path) || await liveFingerprint(path)) add(path);
-        }
-      }
-    } else if (info) {
-      urlsForPack(info).forEach(add);
     }
     if (!files.length) throw new Error("Could not find the files for " + item.title + ".");
-    let bytes = 0;
-    if (navigator.onLine !== false && !netDown) {
+    let bytes = info && info.bytes ? info.bytes : 0;
+    if (!bytes && navigator.onLine !== false && !netDown) {
       for (const path of files) {
         if (/\/$/.test(path)) continue;
         const fp = livePrints[path] || await liveFingerprint(path);
         if (fp && fp.bytes) bytes += fp.bytes;
       }
     }
-    if (!bytes && info && info.bytes) bytes = info.bytes;
     const pack = {
       id: item.id,
       title: item.title,
@@ -677,6 +670,8 @@
       try { pack = await resolvePack(item); } catch (e) { continue; }
       const savedFiles = saved.files || [];
       let stale = pack.files.some((path) => savedFiles.indexOf(path) === -1 && !/\/$/.test(path));
+      const info = packInfo(id);
+      if (!stale && info && info.version && saved.version && info.version !== saved.version && !/^live-/.test(saved.version)) stale = true;
       const prints = saved.fingerprints || {};
       if (!stale) {
         for (const path of savedFiles) {
