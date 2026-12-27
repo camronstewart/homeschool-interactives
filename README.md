@@ -35,7 +35,9 @@ Parents can open **Offline downloads** from Home (`#offline`) and save selected 
 
 **Standing requirement:** every item listed in [`catalog.js`](catalog.js) must be available to download for offline use, including items added later. That covers apps, games, printable PDFs, videos, and any other catalog type. Later additions inside an existing item — a new poem, picture, audio clip, script, font, or other asset — must also be included, and a previously saved copy must show as an update. Do not rely on someone remembering a manual publish step.
 
-The download screen reads the live catalog and the live pages. It follows linked files and reconstructs common dynamic paths such as `audio/` + id + `.mp3` or `img/` + name. A new catalog item can be downloaded even if `offline-manifest.json` was not rebuilt. Shared Home files used by activities are included with each activity download.
+The download screen reads the live catalog and the live pages. It follows linked files, import maps, and dynamic paths such as `assets/` + name, `audio/` + id + `.mp3`, and `assets/th-${id}.jpg`. A new catalog item can be downloaded even if `offline-manifest.json` was not rebuilt. Shared Home files used by activities are included with each activity download.
+
+GitHub Pages currently publishes the `main` branch directly. Until Pages is switched to GitHub Actions, a push can go live before the rebuilt manifest is committed. Live discovery covers that gap, so downloads stay complete. After the Pages source is changed to GitHub Actions, the deploy workflow rebuilds the manifest before publishing, so the first deploy already has exact sizes.
 
 Rebuilding the manifest is still useful because it publishes exact sizes quickly:
 

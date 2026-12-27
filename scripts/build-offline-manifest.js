@@ -142,7 +142,10 @@ function filesForItem(item) {
   walkFiles(path.join(ROOT, folder), folder, paths);
   if (item.img) paths.push(item.img);
   for (const shared of SHARED_APP_FILES) paths.push(shared);
-  if (THREE_APPS.has(item.id) || THREE_APPS.has(folder)) {
+  const folderText = paths.filter((rel) => rel.indexOf(folder + "/") === 0 && /\.(html|js|css)$/i.test(rel)).map((rel) => {
+    try { return fs.readFileSync(path.join(ROOT, rel), "utf8"); } catch (e) { return ""; }
+  }).join("\n");
+  if (THREE_APPS.has(item.id) || THREE_APPS.has(folder) || /vendor\/three|three\/addons|from ['"]three['"]/.test(folderText)) {
     walkFiles(path.join(ROOT, "vendor/three"), "vendor/three", paths);
   }
   return uniqueRecords(paths);

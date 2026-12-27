@@ -84,9 +84,11 @@ function addFutureItems(site) {
   fs.writeFileSync(path.join(site, "future-lab/audio/manifest.json"), JSON.stringify({ available: ["hello.mp3"] }, null, 2) + "\n");
   fs.writeFileSync(path.join(site, "future-lab/style.css"), "@font-face{font-family:Nunito;src:url('assets/fonts/Nunito.woff2') format('woff2')}body{font-family:Nunito,sans-serif;margin:24px}img{width:160px;height:160px;object-fit:contain}\n");
   fs.writeFileSync(path.join(site, "future-lab/extra.js"), "window.FUTURE_LAB_READY = true;\n");
+  copyFile(site, "ships/assets/obj-rock.webp", "future-lab/img/pan1.webp");
+  copyFile(site, "ships/assets/obj-apple.webp", "future-lab/img/th-apple.webp");
   fs.writeFileSync(path.join(site, "future-lab/app.js"), `/* Future lab fixture */
 (function () {
-  const items = [{ id: "apple", audio: "hello" }];
+  const items = [{ id: "apple", audio: "hello", img: "apple.webp" }];
   const img = document.getElementById("pic");
   const status = document.getElementById("status");
   function loadScript(src) {
@@ -98,13 +100,24 @@ function addFutureItems(site) {
       document.body.appendChild(s);
     });
   }
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      const image = new Image();
+      image.onload = function () { resolve(image); };
+      image.onerror = reject;
+      image.src = src;
+    });
+  }
   loadScript("extra.js").then(function () {
     const item = items[0];
     img.src = "img/" + item.id + ".webp";
+    img.style.backgroundImage = "url(img/" + item.img + ")";
     const audio = new Audio("audio/" + item.audio + ".mp3");
-    audio.preload = "auto";
     return Promise.all([
-      img.decode ? img.decode() : Promise.resolve(),
+      loadImage(img.src),
+      loadImage("img/" + item.img),
+      loadImage("img/pan" + (0 + 1) + ".webp"),
+      loadImage("img/th-" + item.id + ".webp"),
       fetch("audio/manifest.json").then(function (r) { return r.json(); }),
       fetch(audio.src).then(function (r) { if (!r.ok) throw new Error("audio"); return r.arrayBuffer(); })
     ]);
@@ -190,18 +203,45 @@ function addFutureItems(site) {
 
   const manifestPath = path.join(site, "offline-manifest.json");
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  delete manifest.items["future-lab"];
-  delete manifest.items["future-lab-sheet"];
-  delete manifest.items["future-lab-clip"];
-  delete manifest.items.ships;
+  manifest.items = {};
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+}
+
+function folderFiles(site, folder) {
+  const out = [];
+  function walk(abs, rel) {
+    if (!fs.existsSync(abs)) return;
+    for (const name of fs.readdirSync(abs)) {
+      if (name.startsWith(".")) continue;
+      const next = path.join(abs, name);
+      const child = rel + "/" + name;
+      if (fs.statSync(next).isDirectory()) walk(next, child);
+      else if (!name.endsWith(".md")) out.push(child);
+    }
+  }
+  walk(path.join(site, folder), folder);
+  return out;
+}
+
+function usedFiles(site, folder) {
+  const files = folderFiles(site, folder);
+  let text = "";
+  for (const rel of files) {
+    if (/\.(html|js|css|json)$/i.test(rel)) text += fs.readFileSync(path.join(site, rel), "utf8") + "\n";
+  }
+  return files.filter((rel) => {
+    const base = rel.split("/").pop();
+    if (/^(index\.html|screenshot\.jpg|screenshot-overview\.jpg|screenshot-outside\.png)$/.test(base)) return true;
+    return text.indexOf(base) !== -1;
+  });
 }
 
 function addContentToSavedItems(site) {
   copyFile(site, "ships/assets/obj-rock.webp", "future-lab/img/rock.webp");
   copyFile(site, "pattern-train/audio/20_item_apple.mp3", "future-lab/audio/more.mp3");
   const app = fs.readFileSync(path.join(site, "future-lab/app.js"), "utf8")
-    .replace('[{ id: "apple", audio: "hello" }]', '[{ id: "apple", audio: "hello" }, { id: "rock", audio: "more" }]');
+    .replace('[{ id: "apple", audio: "hello", img: "apple.webp" }]', '[{ id: "apple", audio: "hello", img: "apple.webp" }, { id: "rock", audio: "more", img: "rock.webp" }]');
+  copyFile(site, "ships/assets/obj-rock.webp", "future-lab/img/rock.webp");
   fs.writeFileSync(path.join(site, "future-lab/app.js"), app);
   fs.writeFileSync(path.join(site, "future-lab/audio/manifest.json"), JSON.stringify({ available: ["hello.mp3", "more.mp3"] }, null, 2) + "\n");
 
@@ -299,8 +339,39 @@ async function main() {
     const autoCachedVideo = await cached(page, "videos/future-lab-clip.mp4");
     assert(!autoCachedVideo, "Full-size video was cached before a parent downloaded it.");
 
+    await page.setBypassServiceWorker(true);
+    await page.setCacheEnabled(false);
+    await page.goto(origin + "?manifest=empty", { waitUntil: "domcontentloaded" });
+    await waitReady(page);
+    const catalog = await page.evaluate(() => window.SHR_CATALOG);
+    const allItems = [].concat(catalog.apps, catalog.printables, catalog.videos);
+    let resolveRequests = 0;
+    const onReq = () => { resolveRequests += 1; };
+    page.on("request", onReq);
+    for (const item of allItems) {
+      const pack = await page.evaluate(async (id) => window.SHR_OFFLINE.resolvePack(id), item.id);
+      if (item.type === "printable" || item.type === "video") {
+        assert(pack.files.indexOf(item.href) !== -1 && pack.files.indexOf(item.img) !== -1, item.id + " is missing its printable or video files.");
+      } else {
+        const folder = String(item.href).replace(/\/+$/, "").split("/")[0];
+        const missing = usedFiles(site, folder).filter((file) => pack.files.indexOf(file) === -1);
+        assert(!missing.length, item.id + " is missing " + missing.slice(0, 6).join(", "));
+        if (folder === "utah-valley" || folder === "windmill") {
+          assert(pack.files.indexOf("vendor/three/examples/jsm/controls/OrbitControls.js") !== -1, item.id + " missed a three.js add-on.");
+        }
+      }
+    }
+    page.off("request", onReq);
+    assert(resolveRequests < 25000, "Discovery used too many requests: " + resolveRequests);
+    results.push("Resolved every catalog item with an empty manifest, including used activity files.");
+
+    await page.setBypassServiceWorker(false);
+    await page.goto(origin, { waitUntil: "domcontentloaded" });
+    await waitReady(page);
+
     const shipsPack = await page.evaluate(() => window.SHR_OFFLINE.resolvePack("ships"));
-    assert(shipsPack.files.indexOf("ships/assets/obj-apple.webp") !== -1, "Ships download missed dynamically named pictures after the manifest entry was removed.");
+    assert(shipsPack.files.indexOf("ships/assets/th-egypt.jpg") !== -1, "Ships download missed timeline thumbnails after the manifest was emptied.");
+    assert(shipsPack.files.indexOf("ships/assets/obj-apple.webp") !== -1, "Ships download missed dynamically named pictures after the manifest was emptied.");
 
     await download(page, "poetry-corner");
     await download(page, "future-lab");
@@ -313,6 +384,8 @@ async function main() {
       "future-lab/app.js",
       "future-lab/extra.js",
       "future-lab/img/apple.webp",
+      "future-lab/img/pan1.webp",
+      "future-lab/img/th-apple.webp",
       "future-lab/audio/hello.mp3",
       "future-lab/assets/fonts/Nunito.woff2",
       "site-home.js",
@@ -356,6 +429,13 @@ async function main() {
       return img.naturalWidth;
     });
     assert(shipImg > 0, "Existing Ships activity could not load a dynamic picture offline.");
+    const shipThumb = await page.evaluate(async () => {
+      const img = new Image();
+      img.src = "assets/th-egypt.jpg";
+      await img.decode();
+      return img.naturalWidth;
+    });
+    assert(shipThumb > 0, "Existing Ships activity could not load a timeline thumbnail offline.");
 
     await page.goto(origin + "poetry-corner/", { waitUntil: "domcontentloaded" });
     const poetryOk = await page.evaluate(() => !!document.getElementById("listenBtn") || !!document.querySelector("h1, .pc-brandname"));
