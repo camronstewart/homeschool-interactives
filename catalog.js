@@ -95,7 +95,7 @@ window.SHR_CATALOG = {
       "id": "art-music-detective",
       "slug": "art-music-detective/",
       "title": "Art & Music Detective",
-      "summary": "A self-serve art and music session: choose Art or Music, pick a level, meet the makers, then recognize other paintings and songs by their look and sound.",
+      "summary": "A self-serve art and music session with 21 artists and 22 composers: choose Art or Music, pick a level, meet a fresh random set of makers, then recognize other paintings and songs by their look and sound.",
       "month": null,
       "type": "app",
       "ages": [
