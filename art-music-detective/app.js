@@ -30,7 +30,9 @@
     answered: false,
     clueOpen: false,
     audio: null,
-    available: new Set()
+    available: new Set(),
+    sessionIds: [],
+    lastSubset: {}
   };
 
   function esc(s) {
@@ -51,7 +53,55 @@
   }
 
   function sessionIds() {
-    return DATA.sets[state.mode][state.level];
+    return state.sessionIds;
+  }
+
+  function subsetKey(ids) {
+    return ids.slice().sort().join(",");
+  }
+
+  function pickFrom(list, count) {
+    return shuffle(list).slice(0, count);
+  }
+
+  function pickVaried(bank, count, requireDifferent) {
+    const chosen = [];
+    const usedPeriods = {};
+    const pool = shuffle(bank);
+    pool.forEach(function (maker) {
+      if (chosen.length >= count) return;
+      if (!usedPeriods[maker.period]) {
+        chosen.push(maker);
+        usedPeriods[maker.period] = true;
+      }
+    });
+    if (chosen.length < count) {
+      shuffle(bank).forEach(function (maker) {
+        if (chosen.length >= count) return;
+        if (!chosen.some(function (c) { return c.id === maker.id; })) chosen.push(maker);
+      });
+    }
+    if (requireDifferent && chosen.length >= 2 && chosen[0].period === chosen[1].period) {
+      const other = shuffle(bank).find(function (maker) { return maker.period !== chosen[0].period; });
+      if (other) chosen[1] = other;
+    }
+    return chosen.slice(0, count);
+  }
+
+  function drawSessionIds() {
+    const info = levelInfo();
+    const bank = makers();
+    const key = state.mode + ":" + state.level;
+    const last = state.lastSubset[key] || "";
+    let picked = [];
+    for (let attempt = 0; attempt < 24; attempt++) {
+      if (state.level === "easy") picked = pickVaried(bank, info.count, true);
+      else picked = pickVaried(bank, info.count, false);
+      if (subsetKey(picked.map(function (m) { return m.id; })) !== last) break;
+    }
+    const ids = picked.map(function (m) { return m.id; });
+    state.lastSubset[key] = subsetKey(ids);
+    return ids;
   }
 
   function sessionMakers() {
@@ -184,12 +234,19 @@
   }
 
   function periodSet(correct) {
-    const all = [];
-    makers().forEach(function (m) {
-      if (all.indexOf(m.period) < 0) all.push(m.period);
+    const sessionPeriods = [];
+    sessionMakers().forEach(function (m) {
+      if (sessionPeriods.indexOf(m.period) < 0) sessionPeriods.push(m.period);
     });
-    const others = shuffle(all.filter(function (p) { return p !== correct; }));
-    return shuffle([correct].concat(others.slice(0, 2)));
+    const bankPeriods = [];
+    makers().forEach(function (m) {
+      if (bankPeriods.indexOf(m.period) < 0) bankPeriods.push(m.period);
+    });
+    const preferred = shuffle(sessionPeriods.filter(function (p) { return p !== correct; }));
+    const fallback = shuffle(bankPeriods.filter(function (p) {
+      return p !== correct && preferred.indexOf(p) < 0;
+    }));
+    return shuffle([correct].concat(preferred.concat(fallback).slice(0, 2)));
   }
 
   function showStop(on) {
@@ -429,7 +486,7 @@
     speakBtn.setAttribute("data-say", "You finished. Play again, or choose something new.");
     stage.innerHTML =
       '<p class="prompt">You did it!</p>' +
-      '<p class="sub">Same makers, new pictures and songs next time.</p>' +
+      '<p class="sub">New makers, pictures, and songs next time.</p>' +
       '<div class="row-actions">' +
         '<button type="button" class="big-btn gold" data-again>Again</button>' +
         '<button type="button" class="big-btn" data-change>Change</button>' +
@@ -462,6 +519,7 @@
     state.clueOpen = false;
     state.choiceIds = null;
     state.periodIds = null;
+    state.sessionIds = drawSessionIds();
     buildQuestions();
     renderIntro();
   }
