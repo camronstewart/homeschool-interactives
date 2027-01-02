@@ -1635,6 +1635,23 @@ window.SHR_CATALOG = {
       "href": "videos/why-is-the-ocean-salty.mp4",
       "img": "videos/thumbs/why-is-the-ocean-salty.jpg",
       "icon": "🎬"
+    },
+    {
+      "id": "how-does-a-seed-know-which-way-is-up",
+      "slug": "how-does-a-seed-know-which-way-is-up",
+      "title": "How Does a Seed Know Which Way Is Up?",
+      "summary": "See how water and warmth wake a seed, how roots grow down, and how shoots grow up toward the light.",
+      "month": 5,
+      "type": "video",
+      "ages": [
+        "family"
+      ],
+      "tag": "Gardening · January",
+      "strand": "Gardening · January",
+      "duration": "1:35",
+      "href": "videos/how-does-a-seed-know-which-way-is-up.mp4",
+      "img": "videos/thumbs/how-does-a-seed-know-which-way-is-up.jpg",
+      "icon": "🎬"
     }
   ],
   "kids": [
