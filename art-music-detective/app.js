@@ -5,10 +5,15 @@
   "use strict";
 
   const DATA = window.AMD_DATA;
+  const SPEECH = window.AMD_SPEECH;
   const stage = document.getElementById("amd-stage");
   const scene = document.getElementById("amd-scene");
   const stopBtn = document.getElementById("amd-stop");
-  const speakBtn = document.getElementById("amd-speak");
+  const muteBtn = document.getElementById("amd-mute");
+  const muteLbl = document.getElementById("amd-mute-lbl");
+  const replayBtn = document.getElementById("amd-replay");
+  const voiceNote = document.getElementById("amd-voice-note");
+  const liveRegion = document.getElementById("amd-live");
   const foot = document.querySelector(".foot");
   const LEVEL_ICONS = {
     easy: "img/icon-easy.webp",
@@ -32,7 +37,13 @@
     audio: null,
     available: new Set(),
     sessionIds: [],
-    lastSubset: {}
+    lastSubset: {},
+    currentSay: "",
+    score: 0,
+    asked: 0,
+    musicHold: false,
+    pendingLevelSay: false,
+    justOpenedClue: false
   };
 
   function esc(s) {
@@ -113,15 +124,82 @@
     scene.src = src;
   }
 
-  function speak(text) {
-    if (!text || !window.speechSynthesis) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.92;
-      u.pitch = 1.02;
-      window.speechSynthesis.speak(u);
-    } catch (_) {}
+  function musicIsPlaying() {
+    return !!(state.audio && !state.audio.paused);
+  }
+
+  function pauseMusicForSpeech() {
+    if (!musicIsPlaying()) return;
+    try { state.audio.pause(); } catch (_) {}
+    document.querySelectorAll(".play-btn.playing").forEach(function (b) {
+      b.classList.remove("playing");
+      b.textContent = "▶";
+    });
+    state.musicHold = true;
+  }
+
+  function resumeHeldMusic() {
+    if (!state.musicHold || !state.audio) {
+      state.musicHold = false;
+      return;
+    }
+    const audio = state.audio;
+    state.musicHold = false;
+    const btn = document.querySelector("[data-play]");
+    audio.play().then(function () {
+      if (btn) { btn.classList.add("playing"); btn.textContent = "❚❚"; }
+    }).catch(function () {});
+  }
+
+  function setCurrentSay(text) {
+    state.currentSay = String(text || "").replace(/\s+/g, " ").trim();
+    if (SPEECH) SPEECH.setCurrent(state.currentSay);
+    if (liveRegion) liveRegion.textContent = state.currentSay;
+  }
+
+  function updateVoiceChrome() {
+    const muted = SPEECH ? SPEECH.isMuted() : false;
+    if (muteBtn) {
+      muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+      muteBtn.setAttribute("aria-label", muted ? "Unmute narration" : "Mute narration");
+      muteBtn.classList.toggle("muted", muted);
+      const ico = muteBtn.querySelector(".talk-ico");
+      if (ico) ico.textContent = muted ? "🔇" : "🔊";
+    }
+    if (muteLbl) muteLbl.textContent = muted ? "Sound" : "Mute";
+    if (replayBtn) replayBtn.disabled = muted || !state.currentSay;
+    if (voiceNote) {
+      const noSpeech = !SPEECH || !SPEECH.supported;
+      voiceNote.hidden = !noSpeech;
+    }
+  }
+
+  function narrate(text, done) {
+    const line = String(text || "").replace(/\s+/g, " ").trim();
+    setCurrentSay(line);
+    updateVoiceChrome();
+    if (!line) {
+      if (typeof done === "function") done();
+      return;
+    }
+    if (!SPEECH || SPEECH.isMuted()) {
+      if (typeof done === "function") done();
+      return;
+    }
+    pauseMusicForSpeech();
+    SPEECH.speak(line, function () {
+      resumeHeldMusic();
+      if (typeof done === "function") done();
+    });
+  }
+
+  function narrateThen(text, after) {
+    narrate(text, after);
+  }
+
+  function hushSpeech() {
+    if (SPEECH) SPEECH.cancel();
+    state.musicHold = false;
   }
 
   function audioCtx() {
@@ -154,6 +232,7 @@
   function sfxSoft() { tone(392, 0.16, "sine", 0.05); tone(330, 0.22, "sine", 0.04, 0.1); }
 
   function stopMusic() {
+    state.musicHold = false;
     if (state.audio) {
       try { state.audio.pause(); } catch (_) {}
       state.audio = null;
@@ -179,12 +258,19 @@
       stopMusic();
       return;
     }
+    hushSpeech();
     stopMusic();
     const audio = new Audio(audioSrc(file));
     state.audio = audio;
     if (btn) { btn.classList.add("playing"); btn.textContent = "❚❚"; }
     audio.addEventListener("ended", stopMusic);
     audio.play().catch(function () { stopMusic(); });
+  }
+
+  function playAfterSpeech(file) {
+    if (state.mode !== "music" || !file) return;
+    const btn = stage.querySelector("[data-play]");
+    playFile(file, btn);
   }
 
   function shuffle(arr) {
@@ -257,6 +343,7 @@
   function setStageClass(extra) {
     stage.className = "stage" + (extra ? " " + extra : "");
     if (foot) foot.hidden = state.screen !== "home";
+    document.body.classList.toggle("amd-play", state.screen !== "home");
   }
 
   function renderHome() {
@@ -268,7 +355,6 @@
     stopMusic();
     setScene("welcome");
     showStop(false);
-    speakBtn.setAttribute("data-say", "Art and Music. Choose Art or Music.");
     stage.innerHTML =
       '<section class="hero">' +
         "<h1>Art &amp; Music</h1>" +
@@ -278,6 +364,7 @@
         '<button type="button" class="pic-btn" data-mode="art"><img src="img/icon-art.webp" alt=""><span>Art</span></button>' +
         '<button type="button" class="pic-btn" data-mode="music"><img src="img/icon-music.webp" alt=""><span>Music</span></button>' +
       "</div>";
+    narrate("Art and Music. Choose Art or Music.");
   }
 
   function renderLevels() {
@@ -286,8 +373,6 @@
     stopMusic();
     setScene(state.mode);
     showStop(true);
-    const say = state.mode === "art" ? "Choose how easy or hard. Easy, Medium, Hard, or Expert." : "Choose how easy or hard. Easy, Medium, Hard, or Expert.";
-    speakBtn.setAttribute("data-say", say);
     stage.innerHTML =
       '<p class="prompt">' + (state.mode === "art" ? "Art" : "Music") + "</p>" +
       '<p class="sub">Pick a level</p>' +
@@ -296,6 +381,8 @@
           return '<button type="button" class="level-btn" data-level="' + lv.id + '"><img src="' + LEVEL_ICONS[lv.id] + '" alt=""><span>' + esc(lv.label) + "</span></button>";
         }).join("") +
       "</div>";
+    const kind = state.mode === "art" ? "Art" : "Music";
+    narrate(kind + ". Choose how easy or hard. Easy, Medium, Hard, or Expert.");
   }
 
   function renderIntro() {
@@ -306,8 +393,6 @@
     const work = maker.works[0];
     setScene(state.mode);
     showStop(true);
-    const say = maker.name + ". " + maker.sayClue;
-    speakBtn.setAttribute("data-say", say);
     let media = "";
     if (state.mode === "art") {
       media = '<figure class="art-frame"><img src="' + esc(work.img) + '" alt="' + esc(work.title) + '"></figure>';
@@ -329,13 +414,23 @@
           '<div class="row-actions"><button type="button" class="big-btn gold" data-intro-next>Next</button></div>' +
         "</div>" +
       "</div>";
-    if (state.mode === "music") {
-      const btn = stage.querySelector("[data-play]");
-      playFile(work.file, btn);
-    }
     const introImg = stage.querySelector(".art-frame img");
     if (introImg) introImg.addEventListener("load", fitSession);
     fitSession();
+    const look = state.mode === "art" ? (work.look || "") : (work.listen || "");
+    let line = "Meet " + maker.name + ". " + maker.sayClue + " " + work.title + ". " + look;
+    if (state.pendingLevelSay) {
+      const info = levelInfo();
+      const kind = state.mode === "art" ? "Art" : "Music";
+      line = kind + ". " + ((info && info.say) || "") + " " + line;
+      state.pendingLevelSay = false;
+    }
+    const introAt = state.introIndex;
+    narrateThen(line, function () {
+      if (state.screen === "intro" && state.introIndex === introAt && state.mode === "music") {
+        playAfterSpeech(work.file);
+      }
+    });
   }
 
   function currentQuestion() {
@@ -355,7 +450,6 @@
     setScene(state.mode);
     showStop(true);
     const ask = periodStep ? "Which period?" : (state.mode === "art" ? "Who made this?" : "Who made this music?");
-    speakBtn.setAttribute("data-say", ask + (!periodStep && (state.clueOpen || info.clues === "always") ? " " + maker.sayClue : ""));
 
     let media = "";
     if (state.mode === "art") {
@@ -437,10 +531,7 @@
     if (!state.answered && !state.picked && !state.pickedPeriod && !state.clueOpen) {
       window.scrollTo(0, 0);
     }
-    if (state.mode === "music" && !state.answered && !periodStep) {
-      const btn = stage.querySelector("[data-play]");
-      playFile(q.work.file, btn);
-    } else if (state.mode === "music" && periodStep) {
+    if (state.mode === "music" && periodStep) {
       const btn = stage.querySelector("[data-play]");
       if (btn && state.audio && !state.audio.paused) {
         btn.classList.add("playing");
@@ -451,6 +542,68 @@
       window.scrollTo(0, 0);
     }
     fitSession();
+    speakQuizLine(ask, maker, info, periodStep, choices, q);
+  }
+
+  function clueSpeech(maker, info) {
+    if (state.answered) return "";
+    if (info.clues === "always" || state.clueOpen) return maker.sayClue || maker.clue;
+    if (info.clues === "some") return maker.clues[state.mode === "art" ? "subject" : "mood"] || "";
+    return "";
+  }
+
+  function choiceSpeech(choices) {
+    const names = choices.map(function (ch) { return ch.short; });
+    if (!names.length) return "";
+    if (names.length === 1) return "The choice is " + names[0] + ".";
+    if (names.length === 2) return "Is it " + names[0] + " or " + names[1] + "?";
+    return "The choices are " + names.slice(0, -1).join(", ") + ", or " + names[names.length - 1] + ".";
+  }
+
+  function feedbackSpeech(maker, q, info) {
+    const makerOk = state.picked === maker.id;
+    const periodOk = !info.periods || state.pickedPeriod === maker.period;
+    const ok = makerOk && periodOk;
+    let line = ok ? "Yes! " : "Look again. ";
+    line += maker.name + " made " + q.work.title + ".";
+    if (info.periods) {
+      line += " It is from the " + maker.period + ".";
+      if (state.pickedPeriod && state.pickedPeriod !== maker.period) {
+        line += " You picked " + state.pickedPeriod + ".";
+      }
+    }
+    const pickedMaker = makerById(state.picked);
+    if (pickedMaker && state.picked !== maker.id) line += " You picked " + pickedMaker.short + ".";
+    line += " " + (maker.sayClue || maker.clue);
+    return line;
+  }
+
+  function maybePlayQuizClip(q, qAt) {
+    if (state.screen !== "quiz" || state.qIndex !== qAt || state.answered || state.quizStep === "period") return;
+    if (state.mode !== "music" || musicIsPlaying()) return;
+    playAfterSpeech(q.work.file);
+  }
+
+  function speakQuizLine(ask, maker, info, periodStep, choices, q) {
+    const qAt = state.qIndex;
+    if (state.answered) {
+      narrate(feedbackSpeech(maker, q, info));
+      return;
+    }
+    if (periodStep) {
+      narrate("Which period? " + state.periodIds.join(", ") + ".");
+      return;
+    }
+    if (state.justOpenedClue) {
+      state.justOpenedClue = false;
+      narrateThen(maker.sayClue || maker.clue, function () { maybePlayQuizClip(q, qAt); });
+      return;
+    }
+    let line = ask;
+    const clue = clueSpeech(maker, info);
+    if (clue) line += " " + clue;
+    line += " " + choiceSpeech(choices);
+    narrateThen(line, function () { maybePlayQuizClip(q, qAt); });
   }
 
   function fitSession() {
@@ -458,7 +611,7 @@
     if (img) img.style.maxHeight = "";
     const limit = window.innerHeight - 4;
     function overflows() {
-      const nodes = stage.querySelectorAll(".choice-btn, .choice-btn span, .period-btn, .clue, .feedback, .who, .play-btn, [data-intro-next], [data-clue], [data-next-q]");
+      const nodes = stage.querySelectorAll(".choice-btn, .choice-btn span, .period-btn, .clue, .feedback, .who, .play-btn, [data-intro-next], [data-clue], [data-next-q], .talk-btn");
       for (let i = 0; i < nodes.length; i++) {
         const r = nodes[i].getBoundingClientRect();
         if (r.width > 0 && r.height > 0 && r.bottom > limit) return true;
@@ -483,7 +636,6 @@
     setStageClass("");
     stopMusic();
     showStop(true);
-    speakBtn.setAttribute("data-say", "You finished. Play again, or choose something new.");
     stage.innerHTML =
       '<p class="prompt">You did it!</p>' +
       '<p class="sub">New makers, pictures, and songs next time.</p>' +
@@ -492,6 +644,8 @@
         '<button type="button" class="big-btn" data-change>Change</button>' +
       "</div>";
     sfxGood();
+    const total = state.asked || state.questions.length;
+    narrate("You finished. You found " + state.score + " of " + total + ". Play again, or choose something new.");
   }
 
   function renderLook() {
@@ -508,6 +662,7 @@
       return '<article class="look-card"><button type="button" class="play-btn" data-play="' + esc(w.file) + '" aria-label="Play ' + esc(c.short) + '">▶</button><p>' + esc(w.title) + " · " + esc(c.short) + "</p></article>";
     }).join("");
     stage.innerHTML = '<p class="prompt">Look around</p><div class="look-grid">' + cards + "</div>";
+    narrate("Look around. Tap a song to listen.");
   }
 
   function startSession() {
@@ -520,22 +675,40 @@
     state.choiceIds = null;
     state.periodIds = null;
     state.sessionIds = drawSessionIds();
+    state.score = 0;
+    state.asked = 0;
     buildQuestions();
+    state.pendingLevelSay = true;
     renderIntro();
   }
 
   function goHome() {
     stopMusic();
-    if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (_) {}
+    hushSpeech();
     renderHome();
   }
+
+  function unlockSpeech() {
+    if (SPEECH) SPEECH.unlock();
+    audioCtx();
+  }
+
+  document.addEventListener("pointerdown", unlockSpeech, true);
+  document.addEventListener("keydown", unlockSpeech, true);
 
   document.addEventListener("click", function (ev) {
     const t = ev.target;
     if (!(t instanceof Element)) return;
+    unlockSpeech();
 
-    if (t.closest("#amd-speak")) {
-      speak(speakBtn.getAttribute("data-say") || "");
+    if (t.closest("#amd-mute")) {
+      if (SPEECH) SPEECH.toggleMute();
+      updateVoiceChrome();
+      return;
+    }
+    if (t.closest("#amd-replay")) {
+      if (!SPEECH || SPEECH.isMuted() || !state.currentSay) return;
+      narrate(state.currentSay);
       return;
     }
     if (t.closest("#amd-stop")) { sfxTap(); goHome(); return; }
@@ -563,6 +736,7 @@
     }
     if (t.closest("[data-intro-next]")) {
       sfxTap();
+      hushSpeech();
       stopMusic();
       state.introIndex += 1;
       if (state.introIndex >= sessionMakers().length) renderQuiz();
@@ -576,6 +750,7 @@
     }
     if (t.closest("[data-clue]") && !state.answered) {
       state.clueOpen = true;
+      state.justOpenedClue = true;
       renderQuiz();
       return;
     }
@@ -585,7 +760,10 @@
       state.answered = true;
       const maker = makerById(currentQuestion().makerId);
       const ok = state.picked === maker.id && state.pickedPeriod === maker.period;
+      state.asked += 1;
+      if (ok) state.score += 1;
       if (ok) sfxGood(); else sfxSoft();
+      hushSpeech();
       stopMusic();
       renderQuiz();
       return;
@@ -598,7 +776,10 @@
       if (!info.periods) {
         state.answered = true;
         const maker = makerById(currentQuestion().makerId);
+        state.asked += 1;
+        if (id === maker.id) state.score += 1;
         if (id === maker.id) sfxGood(); else sfxSoft();
+        hushSpeech();
         stopMusic();
       } else {
         sfxTap();
@@ -609,6 +790,7 @@
     }
     if (t.closest("[data-next-q]")) {
       sfxTap();
+      hushSpeech();
       state.qIndex += 1;
       state.answered = false;
       state.picked = null;
@@ -660,6 +842,7 @@
     .catch(function () {})
     .finally(function () {
       startAir();
+      updateVoiceChrome();
       renderHome();
     });
 })();
