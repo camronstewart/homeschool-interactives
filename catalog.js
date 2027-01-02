@@ -1512,6 +1512,59 @@ window.SHR_CATALOG = {
       "href": "printables/poetry-corner-family-packet.pdf",
       "img": "printables/thumbs/poetry-corner-family-packet.jpg",
       "icon": "🖨️"
+    },
+    {
+      "id": "magnet-tile-challenge-cards",
+      "slug": "magnet-tile-challenge-cards",
+      "title": "Magnet-Tile Architecture Challenge Cards",
+      "summary": "Build the Eiffel Tower, Arc de Triomphe, a Swiss chalet, a Canadian cabin and voyageur canoe, and a greenhouse with square and triangle magnet tiles. Easy, medium, and challenge cards for ages 4, 6, and 8.",
+      "month": 5,
+      "type": "printable",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "kids": [
+        "family",
+        "eliza",
+        "ian",
+        "luke"
+      ],
+      "pages": 17,
+      "tag": "Architecture · January",
+      "strand": "France, Canada & Switzerland · January",
+      "href": "printables/magnet-tile-challenge-cards.pdf",
+      "img": "printables/thumbs/magnet-tile-challenge-cards.jpg",
+      "icon": "🖨️"
+    },
+    {
+      "id": "lafayette-living-room-play",
+      "slug": "lafayette-living-room-play",
+      "title": "The Boy Who Sailed for Liberty",
+      "summary": "A ten-minute living-room play about young Lafayette, the ship Victoire, and his friendship with Washington, with a director part for Eliza, short lines for Ian and Luke, and a bell-and-flag job for Theo.",
+      "month": 5,
+      "type": "printable",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "kids": [
+        "family",
+        "eliza",
+        "ian",
+        "luke",
+        "theo"
+      ],
+      "pages": 9,
+      "tag": "American Revolution · January",
+      "strand": "American Revolution · January",
+      "href": "printables/lafayette-living-room-play.pdf",
+      "img": "printables/thumbs/lafayette-living-room-play.jpg",
+      "icon": "🖨️"
     }
   ],
   "videos": [
