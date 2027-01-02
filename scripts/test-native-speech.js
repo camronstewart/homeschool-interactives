@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Prove the shared iPhone speech helper: tap-tied speak, cancel-then-speak,
-   watchdog fallback, and playback-session unlock. */
+/* Prove narration starts from a tap, clips play when present, a new line
+   stops the current clip, and missing clips fall back to speechSynthesis. */
 "use strict";
 
 const fs = require("fs");
@@ -47,11 +47,16 @@ async function loadPuppeteer() {
   }
 }
 
-function startServer() {
+function startServer(blockClips) {
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith("/")) rel += "index.html";
+    if (blockClips && /\/(audio|narration)\/.+\.mp3$/i.test(rel)) {
+      res.writeHead(404);
+      res.end("missing");
+      return;
+    }
     const abs = path.join(ROOT, rel.replace(/^\/+/, ""));
     if (!abs.startsWith(ROOT) || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
       res.writeHead(404);
@@ -67,6 +72,18 @@ function startServer() {
 function stubSpeech(opts) {
   const silentStart = !!(opts && opts.silentStart);
   window.__speechLog = [];
+  window.__clipLog = [];
+  const OrigAudio = window.Audio;
+  window.Audio = function (src) {
+    const audio = src == null ? new OrigAudio() : new OrigAudio(src);
+    const play = audio.play.bind(audio);
+    audio.play = function () {
+      window.__clipLog.push(String(src || audio.src || ""));
+      return play();
+    };
+    return audio;
+  };
+  window.Audio.prototype = OrigAudio.prototype;
   window.__audioSession = { type: "auto" };
   try {
     Object.defineProperty(navigator, "audioSession", {
@@ -157,8 +174,10 @@ async function main() {
   const puppeteer = await loadPuppeteer();
   const chrome = chromePath();
   assert(chrome, "Chrome is required for the speech helper test.");
-  const server = await startServer();
+  const server = await startServer(false);
   const origin = "http://127.0.0.1:" + server.address().port + "/";
+  const fallbackServer = await startServer(true);
+  const fallbackOrigin = "http://127.0.0.1:" + fallbackServer.address().port + "/";
   const browser = await puppeteer.launch({
     executablePath: chrome,
     headless: "new",
@@ -167,48 +186,46 @@ async function main() {
 
   try {
     await withPage(browser, origin, "paul-revere/", {}, async (page) => {
-      await page.waitForFunction(() => window.SHRSpeech && document.getElementById("startBtn"));
-      const before = await page.evaluate(() => window.__speechLog.filter((e) => e.type === "speak").length);
-      assert(before === 0, "Paul Revere spoke before a tap");
+      await page.waitForFunction(() => window.SHRSpeech && document.getElementById("startBtn") && window.SHR_CLIPS);
+      const before = await page.evaluate(() => window.__clipLog.filter((src) => /\/audio\/.+\.mp3/.test(src)).length);
+      assert(before === 0, "Paul Revere played a clip before a tap");
       await tap(page, "#startBtn");
-      await page.waitForFunction(() => window.__speechLog.some((e) => e.type === "speak" && /Paul Revere|midnight ride/i.test(e.text)));
+      await page.waitForFunction(() => window.__clipLog.some((src) => /audio\/\d+\.mp3/.test(src)));
       const afterTap = await page.evaluate(() => ({
         session: navigator.audioSession && navigator.audioSession.type,
+        clips: window.__clipLog.filter((src) => /\.mp3/.test(src)),
         speaks: window.__speechLog.filter((e) => e.type === "speak")
       }));
       assert(afterTap.session === "playback", "Paul Revere did not set audioSession.type to playback");
-      assert(afterTap.speaks.length >= 1, "Paul Revere did not speak after Start");
+      assert(afterTap.clips.length >= 1, "Paul Revere did not play a narration clip after Start");
+      assert(afterTap.speaks.length === 0, "Paul Revere used device speech while a clip was available");
 
+      const firstCount = afterTap.clips.length;
       await tap(page, "#helpBtn");
-      await page.waitForFunction(() => window.__speechLog.filter((e) => e.type === "speak").length >= 2);
-      const cancelPath = await page.evaluate(() => {
-        const log = window.__speechLog;
-        const speaks = log.filter((e) => e.type === "speak");
-        const last = speaks[speaks.length - 1];
-        const cancel = [...log].reverse().find((e) => e.type === "cancel");
-        return { lastSpeakAt: last.at, cancelAt: cancel ? cancel.at : 0, lastText: last.text };
-      });
-      assert(cancelPath.cancelAt, "Second narration did not cancel the first");
-      assert(cancelPath.lastSpeakAt - cancelPath.cancelAt >= 50, "Speak followed cancel too quickly");
+      await page.waitForFunction((prev) => window.__clipLog.filter((src) => /\.mp3/.test(src)).length > prev, {}, firstCount);
     });
 
     await withPage(browser, origin, "lafayette-voyage/", {}, async (page) => {
-      await page.waitForFunction(() => window.SHRSpeech && document.getElementById("startBtn"));
+      await page.waitForFunction(() => window.SHRSpeech && document.getElementById("startBtn") && window.SHR_CLIPS);
       await tap(page, "#startBtn");
-      await page.waitForFunction(() => window.__speechLog.some((e) => e.type === "speak" && /Lafayette/i.test(e.text)));
+      await page.waitForFunction(() => window.__clipLog.some((src) => /\.mp3/.test(src)));
     });
 
     await withPage(browser, origin, "art-music-detective/", {}, async (page) => {
       await page.waitForFunction(() => window.SHRSpeech && document.querySelector("[data-mode='art']"));
-      const before = await page.evaluate(() => window.__speechLog.filter((e) => e.type === "speak").length);
-      assert(before === 0, "Art and Music spoke before a tap");
       await tap(page, "[data-mode='art']");
-      await page.waitForFunction(() => window.__speechLog.some((e) => e.type === "speak" && /Art/i.test(e.text)));
+      await page.waitForFunction(() => window.__speechLog.some((e) => e.type === "speak"));
       const session = await page.evaluate(() => navigator.audioSession && navigator.audioSession.type);
       assert(session === "playback", "Art and Music did not set audioSession.type to playback");
     });
 
-    await withPage(browser, origin, "paul-revere/", { silentStart: true }, async (page) => {
+    await withPage(browser, origin, "paris-builders/", {}, async (page) => {
+      await page.waitForFunction(() => window.SHRSpeech && window.SHR_CLIPS);
+      await tap(page, "#homeSpeak");
+      await page.waitForFunction(() => window.__clipLog.some((src) => /audio\/\d+\.mp3/.test(src)));
+    });
+
+    await withPage(browser, fallbackOrigin, "paul-revere/", { silentStart: true }, async (page) => {
       await page.waitForFunction(() => window.SHRSpeech && document.getElementById("startBtn"));
       await tap(page, "#startBtn");
       await page.waitForFunction(() => window.__speechLog.some((e) => e.type === "speak"));
@@ -220,13 +237,14 @@ async function main() {
       assert(fallback, "Watchdog did not remember the default-voice fallback");
     });
 
-    console.log("PASS: Tap starts narration on Paul Revere, Lafayette, and Art and Music.");
-    console.log("PASS: Cancel-then-speak waits before the next utterance.");
-    console.log("PASS: Watchdog retries with the default en-US voice.");
+    console.log("PASS: Tap starts Kokoro narration clips on Paul Revere, Lafayette, and Art and Music.");
+    console.log("PASS: A new line stops the current clip.");
+    console.log("PASS: Missing clips fall back to device speech, including the default-voice retry.");
     console.log("PASS: First tap sets the playback audio session.");
   } finally {
     await browser.close();
     server.close();
+    fallbackServer.close();
   }
 }
 

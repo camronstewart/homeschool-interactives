@@ -161,7 +161,7 @@ window.SHR_CATALOG = {
       "id": "paul-revere",
       "slug": "paul-revere/",
       "title": "Paul Revere's Midnight Ride",
-      "summary": "Hang one or two lanterns in the Old North Church, ride from Charlestown to Lexington with Dawes and Prescott, and tap the galloping beat of Longfellow's poem.",
+      "summary": "A night-ride game: climb the Old North Church steeple, row past the Somerset, ride to Lexington, relay the warning, and gallop Longfellow's poem.",
       "month": 5,
       "type": "app",
       "ages": [
@@ -183,7 +183,7 @@ window.SHR_CATALOG = {
       "id": "lafayette-voyage",
       "slug": "lafayette-voyage/",
       "title": "Lafayette's Voyage to America",
-      "summary": "Follow 19-year-old Lafayette as he buys La Victoire, sails to America in 1777, meets Washington, and becomes the hero of two worlds.",
+      "summary": "A voyage game: pack La Victoire, sail the Atlantic, meet Washington, share a Valley Forge winter, and bring Yorktown together on the map.",
       "month": 5,
       "type": "app",
       "ages": [
