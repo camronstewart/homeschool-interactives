@@ -95,8 +95,19 @@ function boop(){const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscill
 /* ---------- speech ---------- */
 let voice=null;function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/Samantha|Karen|Daniel/.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(t,btn){if(!('speechSynthesis' in window))return;if(speechSynthesis.speaking){speechSynthesis.cancel();$$('.speaking').forEach(b=>b.classList.remove('speaking'));return}
-  const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.rate=.92;if(btn){btn.classList.add('speaking');u.onend=u.onerror=()=>btn.classList.remove('speaking')}speechSynthesis.speak(u)}
+function speak(t,btn){
+  t=String(t||'').replace(/\s+/g,' ').trim();
+  if(!t)return;
+  if(window.SHRSpeech&&SHRSpeech.isSpeaking()){SHRSpeech.stop();$$('.speaking').forEach(b=>b.classList.remove('speaking'));return}
+  if(window.SHRSpeech)SHRSpeech.stop();
+  const done=()=>{if(btn)btn.classList.remove('speaking')};
+  if(btn)btn.classList.add('speaking');
+  const clip=(window.SHR_CLIPS||{})[t];
+  const opts={text:t,rate:.92,onend:done,onerror:done};
+  if(clip&&window.SHRSpeech&&SHRSpeech.play)SHRSpeech.play(clip,opts);
+  else if(window.SHRSpeech&&SHRSpeech.supported)SHRSpeech.speak(t,opts);
+  else done();
+}
 
 let tt;function toast(m,ms=2200){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms)}
 function msg(m){$('#matMsg').innerHTML=m}

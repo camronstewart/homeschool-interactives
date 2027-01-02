@@ -21,7 +21,9 @@ Month numbers: 1 September, 2 October, 3 November, 4 December, 5 January … 12 
 
 Every app should keep the shared `← Home` pill by including `../site-home.css` and `../site-home.js`.
 
-Pages that read aloud with the device voice should load [`native-speech.js`](native-speech.js) and speak through `SHRSpeech`. That helper keeps narration working on iPhone, iPad, and desktop: tap-tied `speak()`, a short gap after `cancel()`, a default-voice retry if a listed voice stays silent, and `navigator.audioSession.type = "playback"` when Safari exposes it. The same helper starts a quiet looping audio element on the first tap so Web Audio sound effects still play when an iPhone is on silent. Pre-rendered narration clips play through `SHRSpeech.play()`, which uses that same playback unlock and falls back to the device voice if a clip cannot start.
+All narration is prerecorded. Pages use Kokoro `af_heart` clips, or the ElevenLabs recordings already on that page. Live device speech is not the normal path.
+
+Pages that read aloud should load [`native-speech.js`](native-speech.js) and play clips through `SHRSpeech.play()`. That helper keeps narration working on iPhone, iPad, and desktop, including when an iPhone is on silent: it sets `navigator.audioSession.type = "playback"` when Safari exposes it and starts a quiet looping audio element on the first tap. If a clip cannot start, `SHRSpeech.play()` may fall back to the device voice. Web Audio sound effects still call `SHRSpeech.unlockPlayback()` on the first tap.
 
 ## Home Screen app
 

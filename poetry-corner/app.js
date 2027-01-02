@@ -151,7 +151,7 @@
         '<button type="button" class="btn btn-listen" id="listenBtn" data-audio="idle">' + icon("play") + '<span class="lbl">Listen</span></button>' +
         '<button type="button" class="btn btn-stop" id="stopBtn" aria-label="Stop listening" disabled>' + icon("stop") + '<span class="lbl">Stop</span></button>' +
         '<span class="listen-status" id="listenStatus" aria-live="polite"></span>' +
-        '<p class="listen-note" id="listenNote">A parent may read this poem aloud. Listen plays a recording when one is ready, or the device voice.</p>' +
+        '<p class="listen-note" id="listenNote">A parent may read this poem aloud. Listen plays a recording.</p>' +
       "</div>" +
       renderVerse(p) +
       '<div class="tools">' +
@@ -280,52 +280,43 @@
   }
 
   function speak(p, token) {
-    if (!("speechSynthesis" in window)) { finish(token); return; }
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(poemText(p));
-      u.rate = 0.82;
-      u.pitch = 1.0;
-      u.lang = "en-US";
-      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      var pick = voices.filter(function (v) { return /^en/i.test(v.lang) && /samantha|karen|serena|daniel|google uk english female|natural/i.test(v.name); })[0] ||
-        voices.filter(function (v) { return /^en/i.test(v.lang); })[0];
-      if (pick) u.voice = pick;
-      u.onend = function () { finish(token); };
-      u.onerror = function () { finish(token); };
-      player.source = "speech";
-      player.mode = "playing";
-      window.speechSynthesis.speak(u);
-      syncListenUI();
-    } catch (e) { finish(token); }
+    var line = poemText(p);
+    var clip = (window.SHR_CLIPS || {})[line];
+    player.source = clip ? "mp3" : "speech";
+    player.mode = "playing";
+    syncListenUI();
+    if (clip && window.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(clip, {
+        text: line,
+        onend: function () { finish(token); },
+        onerror: function () { finish(token); }
+      });
+      return;
+    }
+    if (window.SHRSpeech && SHRSpeech.supported) {
+      SHRSpeech.speak(line, {
+        rate: 0.82,
+        onend: function () { finish(token); },
+        onerror: function () { finish(token); }
+      });
+      return;
+    }
+    finish(token);
   }
 
   function playMp3(p, token) {
-    var a = new Audio(p.audio);
-    a.preload = "auto";
-    player.audio = a;
-    var fellBack = false;
-    function fallback() {
-      if (fellBack || token !== player.token) return;
-      fellBack = true;
-      player.audio = null;
-      speak(p, token);
+    player.source = "mp3";
+    player.mode = "playing";
+    syncListenUI();
+    if (window.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(p.audio, {
+        text: poemText(p),
+        onend: function () { finish(token); },
+        onerror: function () { finish(token); }
+      });
+      return;
     }
-    a.addEventListener("ended", function () { finish(token); }, { once: true });
-    a.addEventListener("error", fallback, { once: true });
-    var pr = a.play();
-    if (pr && pr.then) {
-      pr.then(function () {
-        if (token !== player.token) return;
-        player.source = "mp3";
-        player.mode = "playing";
-        syncListenUI();
-      }).catch(fallback);
-    } else {
-      player.source = "mp3";
-      player.mode = "playing";
-      syncListenUI();
-    }
+    speak(p, token);
   }
 
   function startListen() {
@@ -337,27 +328,26 @@
     loadManifest().then(function (list) {
       if (token !== player.token) return;
       var file = p.audio.replace(/^.*\//, "");
-      if (list.indexOf(file) !== -1) playMp3(p, token);
+      if (state.stanza === -1 && list.indexOf(file) !== -1) playMp3(p, token);
       else speak(p, token);
     });
   }
 
   function pauseListen() {
-    if (player.audio) { try { player.audio.pause(); } catch (e) {} }
+    if (window.SHRSpeech) SHRSpeech.stop();
+    else if (player.audio) { try { player.audio.pause(); } catch (e) {} }
     else if ("speechSynthesis" in window) { try { window.speechSynthesis.pause(); } catch (e) {} }
     player.mode = "paused";
     syncListenUI();
   }
 
   function resumeListen() {
-    if (player.audio) { var pr = player.audio.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    else if ("speechSynthesis" in window) { try { window.speechSynthesis.resume(); } catch (e) {} }
-    player.mode = "playing";
-    syncListenUI();
+    startListen();
   }
 
   function stopListen() {
     player.token++;
+    if (window.SHRSpeech) SHRSpeech.stop();
     if (player.audio) { try { player.audio.pause(); player.audio.currentTime = 0; } catch (e) {} player.audio = null; }
     if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     player.mode = "idle";

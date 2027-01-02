@@ -190,44 +190,20 @@
       currentBtn = btn;
     }
 
-    const audio = new Audio(src);
-    currentAudio = audio;
-
     const cleanup = () => {
-      if (currentAudio === audio) currentAudio = null;
+      currentAudio = null;
       if (currentBtn === btn && btn) {
         btn.classList.remove("playing");
         currentBtn = null;
       }
     };
 
-    audio.addEventListener("ended", cleanup);
-    audio.addEventListener("error", () => {
-      cleanup();
-      if (fallbackText && "speechSynthesis" in window) {
-        try {
-          const u = new SpeechSynthesisUtterance(fallbackText);
-          u.rate = 0.94;
-          if (btn) {
-            btn.classList.add("playing");
-            currentBtn = btn;
-            u.onend = () => {
-              if (currentBtn === btn) {
-                btn.classList.remove("playing");
-                currentBtn = null;
-              }
-            };
-          }
-          window.speechSynthesis.speak(u);
-        } catch {
-          /* ignore */
-        }
-      }
-    });
-
-    audio.play().catch(() => {
-      audio.dispatchEvent(new Event("error"));
-    });
+    if (window.SHRSpeech && SHRSpeech.play) {
+      currentAudio = { pause: function () { SHRSpeech.stop(); }, currentTime: 0 };
+      SHRSpeech.play(src, { text: fallbackText || "", onend: cleanup, onerror: cleanup });
+      return;
+    }
+    cleanup();
   }
 
   /* ===================== AMBIENT GOLDEN MOTES ===================== */

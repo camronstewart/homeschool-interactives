@@ -138,6 +138,7 @@
     stopNarration();
     if (sameClip) return;
 
+    if (window.SHRSpeech) SHRSpeech.unlockPlayback();
     const audio = new Audio(src);
     activeAudio = audio;
     activeAudioMeta = meta;

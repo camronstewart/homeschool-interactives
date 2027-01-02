@@ -57,10 +57,19 @@ function rumble(){const a=ac();if(!a)return;const t=a.currentTime;const o=a.crea
 /* speech */
 let voice=null;function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/Samantha|Karen|Moira|Daniel/.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(text,btn){if(!('speechSynthesis' in window)){toast('Reading aloud is not available here');return}
-  if(speechSynthesis.speaking){speechSynthesis.cancel();$$('.speaking').forEach(b=>b.classList.remove('speaking'));if(btn&&btn._on){btn._on=false;return}}
-  const u=new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,'').replace(/\s+/g,' '));if(voice)u.voice=voice;u.rate=.92;
-  if(btn){btn.classList.add('speaking');btn._on=true;u.onend=u.onerror=()=>{btn.classList.remove('speaking');btn._on=false}}speechSynthesis.speak(u)}
+function speak(text,btn){
+  text=String(text||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  if(!text)return;
+  if(btn&&btn._on&&window.SHRSpeech&&SHRSpeech.isSpeaking()){if(window.SHRSpeech)SHRSpeech.stop();$$('.speaking').forEach(b=>{b.classList.remove('speaking');b._on=false});return}
+  if(window.SHRSpeech)SHRSpeech.stop();
+  const done=()=>{if(btn){btn.classList.remove('speaking');btn._on=false}};
+  if(btn){btn.classList.add('speaking');btn._on=true}
+  const clip=(window.SHR_CLIPS||{})[text];
+  const opts={text:text,rate:.92,onend:done,onerror:done};
+  if(clip&&window.SHRSpeech&&SHRSpeech.play)SHRSpeech.play(clip,opts);
+  else if(window.SHRSpeech&&SHRSpeech.supported)SHRSpeech.speak(text,opts);
+  else{toast('Reading aloud is not available here');done()}
+}
 let toastT;function toast(m,ms=2400){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
 const readSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1A9 9 0 0 0 14 3.2z"/></svg>';
 /* build */

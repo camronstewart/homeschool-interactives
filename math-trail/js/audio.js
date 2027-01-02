@@ -53,7 +53,8 @@
       } catch (_) {}
       currentAudio = null;
     }
-    if (global.speechSynthesis) {
+    if (global.SHRSpeech) SHRSpeech.stop();
+    else if (global.speechSynthesis) {
       try { global.speechSynthesis.cancel(); } catch (_) {}
     }
   }
@@ -74,23 +75,11 @@
     const clip = CLIPS[key];
     if (!clip) return;
     stopVoice();
-    try {
-      const a = new Audio(clip.src);
-      a.preload = 'auto';
-      currentAudio = a;
-      const p = a.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () {
-          // Only fall back to speechSynthesis if file actually failed to load, not autoplay policy block
-          if (a.error) fallbackSpeak(clip.text);
-        });
-      }
-      a.addEventListener('error', function () {
-        if (currentAudio === a) fallbackSpeak(clip.text);
-      });
-    } catch (_) {
-      fallbackSpeak(clip.text);
+    if (global.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(clip.src, { text: clip.text });
+      return;
     }
+    fallbackSpeak(clip.text);
   }
 
   /* Tactile Web Audio Sound Effects */

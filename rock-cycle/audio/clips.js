@@ -1,0 +1,23 @@
+window.SHR_CLIPS = {
+  "Magma. Magma is rock so hot it has melted into a glowing liquid. Push a button to see what happens!": "audio/k0001.mp3",
+  "It’s already melted! Try Cool.": "audio/k0002.mp3",
+  "Magma. It’s already melted! Try Cool.": "audio/k0003.mp3",
+  "Granite. The magma cooled slowly, deep underground. Crystals grew big enough to see. Now it is granite, an igneous rock: made by fire!": "audio/k0004.mp3",
+  "The magma cooled slowly, deep underground. Crystals grew big enough to see. Now it is granite, an igneous rock: made by fire!": "audio/k0005.mp3",
+  "The river carried the tiny pieces all the way to a warm sea. Sea creatures used minerals from the worn-away rock to build their shells. Now shells and lime mud pile up on the sea floor.": "audio/k0006.mp3",
+  "Layer after layer piled on top. The heavy weight pressed the sand, and minerals glued the grains together. Now it is sandstone, a sedimentary rock: made in layers!": "audio/k0007.mp3",
+  "More layers piled on top and pressed the shells and lime mud into hard rock. Now it is limestone, a sedimentary rock!": "audio/k0008.mp3",
+  "Deep underground, heat and squeezing baked the sandstone until its grains fused together. Now it is quartzite, a metamorphic rock: changed!": "audio/k0009.mp3",
+  "Heat and squeezing changed the limestone into sparkly marble, a metamorphic rock!": "audio/k0010.mp3",
+  "Heat and squeezing pushed the granite’s crystals into stripes. Now it is gneiss, a metamorphic rock!": "audio/k0011.mp3",
+  "Magma. Magma is rock so hot it has melted into a glowing liquid.": "audio/k0012.mp3",
+  "Granite. Granite has speckled crystals that grew as magma cooled slowly underground.": "audio/k0013.mp3",
+  "Sand. Sand is rock broken into tiny grains.": "audio/k0014.mp3",
+  "Shells & Lime Mud. On the sea floor, shells and lime mud pile up.": "audio/k0015.mp3",
+  "Sandstone. Sandstone is sand grains glued together.": "audio/k0016.mp3",
+  "Limestone. Limestone is made from shells and lime mud pressed into rock.": "audio/k0017.mp3",
+  "Quartzite. Quartzite is sandstone baked so hard the grains fused together.": "audio/k0018.mp3",
+  "Marble. Marble is limestone changed by heat and squeezing.": "audio/k0019.mp3",
+  "Gneiss. Gneiss (say “nice”) is granite squeezed into stripes.": "audio/k0020.mp3",
+  "Magma. Back to magma! Magma is rock so hot it has melted into a glowing liquid. Push a button to see what happens!": "audio/k0021.mp3"
+};

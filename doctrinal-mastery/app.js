@@ -181,13 +181,11 @@
   function playClip(src, fallbackText) {
     stopAudio();
     if (muted) return;
-    try {
-      const a = new Audio(src);
-      currentAudio = a;
-      a.play().catch(function () { speakFallback(fallbackText); });
-    } catch (e) {
-      speakFallback(fallbackText);
+    if (window.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(src, { text: fallbackText || "" });
+      return;
     }
+    speakFallback(fallbackText);
   }
 
   function updateSoundUI() {

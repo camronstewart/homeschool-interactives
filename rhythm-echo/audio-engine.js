@@ -333,6 +333,10 @@
       if (onDone) onDone();
       return;
     }
+    if (window.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(clip.file, { text: clip.text, onend: onDone, onerror: onDone });
+      return;
+    }
     const audio = new Audio(clip.file);
     currentVoiceAudio = audio;
     let settled = false;

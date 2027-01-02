@@ -125,7 +125,8 @@ function speak(text, btn) {
   stopSpeak();
   speakText = clean;
   const clip = AUDIO_EXACT[clean];
-  if (!AUDIO || !clip) return;
+  const mapped = clip ? ('audio/' + clip + '.mp3') : ((window.SHR_CLIPS || {})[clean] || null);
+  if (!mapped) return;
   const myId = ++speakSeqId;
   if (btn) { btn.classList.add('speaking'); speakBtn = btn; }
   const finish = () => {
@@ -135,10 +136,14 @@ function speak(text, btn) {
     if (speakBtn === btn) speakBtn = null;
   };
   audioPlaying = true;
+  if (window.SHRSpeech && SHRSpeech.play) {
+    SHRSpeech.play(mapped, { text: clean, onend: finish, onerror: finish });
+    return;
+  }
   AUDIO.muted = false;
   AUDIO.onended = finish;
   AUDIO.onerror = finish;
-  AUDIO.src = 'audio/' + clip + '.mp3';
+  AUDIO.src = mapped;
   const p = AUDIO.play();
   if (p && p.catch) p.catch(finish);
 }

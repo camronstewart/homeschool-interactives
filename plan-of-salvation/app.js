@@ -393,24 +393,20 @@
   function playClip(src, fallbackText, btn) {
     stopNarration();
     if (muted) return;
-    const a = new Audio(src);
-    audioEl = a;
     if (btn) {
       btn.classList.add("playing");
       activeSpeakBtn = btn;
     }
-    a.addEventListener("ended", () => {
+    const done = () => {
       if (btn) btn.classList.remove("playing");
       if (activeSpeakBtn === btn) activeSpeakBtn = null;
-    });
-    a.addEventListener("error", () => {
-      if (btn) btn.classList.remove("playing");
-      if (fallbackText) speakFallback(fallbackText, btn);
-    });
-    a.play().catch(() => {
-      if (btn) btn.classList.remove("playing");
-      if (fallbackText) speakFallback(fallbackText, btn);
-    });
+    };
+    if (window.SHRSpeech && SHRSpeech.play) {
+      audioEl = { pause: function () { SHRSpeech.stop(); }, currentTime: 0 };
+      SHRSpeech.play(src, { text: fallbackText || "", onend: done, onerror: done });
+      return;
+    }
+    done();
   }
 
   function initStarCanvas() {
@@ -956,7 +952,12 @@
       const q = reviewQueue[revIdx];
       if (q) {
         stopNarration();
-        speakFallback(q.prompt, e.currentTarget);
+        const clip = (window.SHR_CLIPS || {})[q.prompt];
+        if (clip && window.SHRSpeech && SHRSpeech.play) {
+          SHRSpeech.play(clip, { text: q.prompt });
+        } else {
+          speakFallback(q.prompt, e.currentTarget);
+        }
       }
     });
     document.getElementById("btnRevNext").addEventListener("click", () => {

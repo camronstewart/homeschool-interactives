@@ -58,11 +58,17 @@ let voice=null;
 function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/Samantha|Karen|Moira|Daniel/.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function speak(text,btn){
-  if(!('speechSynthesis' in window)){toast('Reading aloud is not available on this device');return}
-  if(speechSynthesis.speaking){speechSynthesis.cancel(); $$('.speaking').forEach(b=>b.classList.remove('speaking')); if(btn&&btn._on){btn._on=false;return}}
-  const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' ')); if(voice)u.voice=voice; u.rate=.92; u.pitch=1.02;
-  if(btn){btn.classList.add('speaking');btn._on=true;u.onend=u.onerror=()=>{btn.classList.remove('speaking');btn._on=false}}
-  speechSynthesis.speak(u);
+  text=String(text||'').replace(/\s+/g,' ').trim();
+  if(!text)return;
+  if(btn&&btn._on&&window.SHRSpeech&&SHRSpeech.isSpeaking()){if(window.SHRSpeech)SHRSpeech.stop();$$('.speaking').forEach(b=>{b.classList.remove('speaking');b._on=false});return}
+  if(window.SHRSpeech)SHRSpeech.stop();
+  const done=()=>{if(btn){btn.classList.remove('speaking');btn._on=false}};
+  if(btn){btn.classList.add('speaking');btn._on=true}
+  const clip=(window.SHR_CLIPS||{})[text];
+  const opts={text:text,rate:.92,pitch:1.02,onend:done,onerror:done};
+  if(clip&&window.SHRSpeech&&SHRSpeech.play)SHRSpeech.play(clip,opts);
+  else if(window.SHRSpeech&&SHRSpeech.supported)SHRSpeech.speak(text,opts);
+  else{toast('Reading aloud is not available on this device');done()}
 }
 const readBtn=(label='Read to me')=>`<button class="pill ghost read"><svg viewBox="0 0 24 24"><use href="#i-speak"/></svg>${label}</button>`;
 function wireRead(root,getText){$$('.read',root).forEach(b=>b.addEventListener('click',()=>speak(getText(),b)))}
@@ -130,7 +136,7 @@ window.addEventListener('resize',()=>{layout(false); if(onResize) onResize()});
 let onResize=null, hist=[];
 const sheet=$('#sheet'), body=$('#sheetBody');
 function openSheet(html,cls='',{push=true}={}){
-  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(window.SHRSpeech) SHRSpeech.stop(); else if('speechSynthesis' in window) speechSynthesis.cancel();
   if(push && sheet.classList.contains('open') && current) hist.push(current);
   body.innerHTML=`<div class="panel ${cls}">${html}</div>`;
   sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
@@ -139,10 +145,10 @@ function openSheet(html,cls='',{push=true}={}){
 }
 let current=null;
 function show(fn,...args){ if(sheet.classList.contains('open')&&current) hist.push(current); current=()=>fn(...args); fn(...args); $('#backSheet').hidden=!hist.length }
-function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');hist=[];current=null;onResize=null;stopBell();if('speechSynthesis' in window)speechSynthesis.cancel();setTimeout(()=>{if(!sheet.classList.contains('open'))body.innerHTML=''},400)}
+function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');hist=[];current=null;onResize=null;stopBell();if(window.SHRSpeech)SHRSpeech.stop();else if('speechSynthesis' in window)speechSynthesis.cancel();setTimeout(()=>{if(!sheet.classList.contains('open'))body.innerHTML=''},400)}
 $('#closeSheet').addEventListener('click',closeSheet);
 $('#backSheet').addEventListener('click',()=>{const prev=hist.pop(); if(prev){current=prev;prev();$('#backSheet').hidden=!hist.length}else closeSheet()});
-function render(html,cls){ if('speechSynthesis' in window)speechSynthesis.cancel(); stopBell(); onResize=null; body.innerHTML=`<div class="panel ${cls}">${html}</div>`; sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); return body.firstElementChild }
+function render(html,cls){ if(window.SHRSpeech)SHRSpeech.stop(); else if('speechSynthesis' in window)speechSynthesis.cancel(); stopBell(); onResize=null; body.innerHTML=`<div class="panel ${cls}">${html}</div>`; sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); return body.firstElementChild }
 
 /* ---------------- the bell ---------------- */
 const COLONIES=['New Hampshire','Massachusetts','Rhode Island','Connecticut','New York','New Jersey','Pennsylvania','Delaware','Maryland','Virginia','North Carolina','South Carolina','Georgia'];

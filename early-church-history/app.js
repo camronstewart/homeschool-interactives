@@ -319,29 +319,17 @@
   function playClip(src, fallbackText, onEnd) {
     stopNarration();
     if (!state.soundOn) return;
-    try {
-      const a = new Audio(src);
-      activeAudio = a;
-      a.addEventListener('ended', () => {
-        if (activeAudio === a) activeAudio = null;
-        if (onEnd) onEnd();
-      });
-      a.addEventListener('error', () => {
-        if (activeAudio === a) activeAudio = null;
-        if (fallbackText) speakFallback(fallbackText);
-        if (onEnd) onEnd();
-      });
-      const p = a.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          if (fallbackText) speakFallback(fallbackText);
-          if (onEnd) onEnd();
-        });
-      }
-    } catch {
-      if (fallbackText) speakFallback(fallbackText);
+    const finish = () => {
+      activeAudio = null;
       if (onEnd) onEnd();
+    };
+    if (window.SHRSpeech && SHRSpeech.play) {
+      activeAudio = { pause: function () { SHRSpeech.stop(); }, currentTime: 0 };
+      SHRSpeech.play(src, { text: fallbackText || "", onend: finish, onerror: finish });
+      return;
     }
+    if (fallbackText) speakFallback(fallbackText);
+    finish();
   }
 
   let toastTimer = null;
@@ -921,7 +909,12 @@
     });
     document.getElementById('btnReadClue').addEventListener('click', () => {
       SFX.tap();
-      if (state.connectCurrentClue) speakFallback(state.connectCurrentClue.text);
+      if (state.connectCurrentClue) {
+        const line = state.connectCurrentClue.text;
+        const clip = (window.SHR_CLIPS || {})[line];
+        if (clip && window.SHRSpeech && SHRSpeech.play) SHRSpeech.play(clip, { text: line });
+        else speakFallback(line);
+      }
     });
     document.getElementById('btnHearClueStory').addEventListener('click', () => {
       if (!state.connectCurrentClue) return;

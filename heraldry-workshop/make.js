@@ -131,7 +131,7 @@ function wireStep(id){
     const mi=$('#mottoIn'), ni=$('#nameIn');
     const upd=()=>{D.motto=mi.value.replace(/\s+/g,' ').slice(0,28);persist();renderShield();$$('.chip[data-motto]',body).forEach(ch=>ch.classList.toggle('on',ch.dataset.motto===D.motto))};
     mi.addEventListener('input',upd);
-    mi.addEventListener('focus',()=>{document.body.classList.add('typing')});mi.addEventListener('blur',()=>{document.body.classList.remove('typing');if(D.motto)speak('Your motto: '+D.motto)});
+    mi.addEventListener('focus',()=>{document.body.classList.add('typing')});mi.addEventListener('blur',()=>{document.body.classList.remove('typing');if(D.motto){if(MOTTO_CLIPS[D.motto.trim().toLowerCase()])speak('Your motto: '+D.motto);else speak('Your motto is on the shield.')}});
     ni.addEventListener('input',()=>{D.owner=ni.value.slice(0,22);persist();$$('.chip.own',body).forEach(ch=>ch.classList.toggle('on',ch.dataset.owner===D.owner))});
     onTap($('#mottoClear'),()=>{mi.value='';upd();SFX.tap()});
     $$('[data-motto]',body).forEach(b=>onTap(b,()=>{D.motto=b.dataset.motto;mi.value=D.motto;SFX.pick();persist();renderShield();renderStep(false);speak('Motto: '+D.motto)}));

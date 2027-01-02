@@ -1,0 +1,13 @@
+window.SHR_CLIPS = {
+  "Nazareth was a small town in the hills of Galilee. Here the angel Gabriel came to Mary and told her she would be the mother of Jesus, the Son of God. Later, Caesar Augustus sent out a decree that everyone should be counted and taxed. So Joseph took Mary and went up from Nazareth to Bethlehem, the city of David, because Joseph was of the house and lineage of David.": "audio/k0001.mp3",
+  "Mary and Joseph set out from Nazareth and walked down through the hills of Galilee. Travelers in Bible times often walked about fifteen to twenty miles in a day, along dusty paths, with their bundles.": "audio/k0002.mp3",
+  "Many travelers went around Samaria by walking down into the warm Jordan Valley, beside the Jordan River. The road was long, but Mary and Joseph kept going, one step at a time.": "audio/k0003.mp3",
+  "By the third day they were far south in the valley, near Jericho. Mary was soon to have her baby, so the long walk was tiring. Joseph cared for her, and Heavenly Father watched over them.": "audio/k0004.mp3",
+  "The road climbed up out of the valley into the hill country of Judea. From the hills, travelers could see Jerusalem on the horizon, with the temple of the Lord. Bethlehem was only about six miles farther.": "audio/k0005.mp3",
+  "At last they reached Bethlehem! But the town was crowded with travelers, and there was no room for them in the inn. Mary brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger. The Savior of the world was born.": "audio/k0006.mp3",
+  "Wise men from the east saw a new star and followed it to find the newborn King. They came into the house, saw the young child with Mary his mother, and fell down and worshipped him. They gave him gifts of gold, frankincense, and myrrh.": "audio/k0007.mp3",
+  "King Herod wanted to hurt the young child. The Wise Men were warned in a dream not to go back to Herod, so they went home another way. Then the angel of the Lord appeared to Joseph in a dream and said to take the young child and his mother and flee into Egypt.": "audio/k0008.mp3",
+  "Joseph got up in the night, took the young child and his mother, and they left for Egypt. The road was long, across the desert, but Heavenly Father kept Jesus safe. They stayed in Egypt until Herod died.": "audio/k0009.mp3",
+  "When Herod was dead, an angel appeared to Joseph in a dream in Egypt and told him to go back. Joseph was warned in another dream, so he took his family to Galilee, to the town of Nazareth.": "audio/k0010.mp3",
+  "In Nazareth, Jesus grew up with Mary and Joseph. The child grew, and waxed strong in spirit, filled with wisdom. And Jesus increased in wisdom and stature, and in favour with God and man.": "audio/k0011.mp3"
+};

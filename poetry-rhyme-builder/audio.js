@@ -96,37 +96,16 @@ window.POETRY_AUDIO = (function () {
       speakFallback(fallbackText, onDone);
       return;
     }
-    const audio = new Audio(src);
-    audio.preload = "auto";
-    currentAudio = audio;
     setSpeaking(true);
-
-    let finished = false;
-    function done() {
-      if (finished) return;
-      finished = true;
-      if (currentAudio === audio) currentAudio = null;
+    const done = function () {
       setSpeaking(false);
       if (onDone) onDone();
+    };
+    if (window.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(src, { text: fallbackText || "", onend: done, onerror: done });
+      return;
     }
-
-    audio.addEventListener("ended", done, { once: true });
-    audio.addEventListener("error", function () {
-      if (finished) return;
-      finished = true;
-      if (currentAudio === audio) currentAudio = null;
-      speakFallback(fallbackText, onDone);
-    }, { once: true });
-
-    const p = audio.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(function () {
-        if (finished) return;
-        finished = true;
-        if (currentAudio === audio) currentAudio = null;
-        setSpeaking(false);
-      });
-    }
+    speakFallback(fallbackText, onDone);
   }
 
   // ---- Tactile Web Audio Sound Effects ----
