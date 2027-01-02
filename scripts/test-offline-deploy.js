@@ -247,7 +247,7 @@ async function main() {
     assert(state && state.status === "complete", "novel-lab download did not complete");
     for (const file of needed) {
       const cached = await page.evaluate(async (path) => {
-        const cache = await caches.open("shr-files-v2");
+        const cache = await caches.open("shr-files-v3");
         const hit = await cache.match(new URL(path, location.href).href);
         return !!(hit && hit.ok);
       }, file);

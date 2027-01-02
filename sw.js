@@ -4,9 +4,9 @@
    so iPad Safari can play saved audio and video. */
 "use strict";
 
-const SHELL_CACHE = "shr-shell-v2";
-const FILE_CACHE = "shr-files-v2";
-const META_CACHE = "shr-meta-v2";
+const SHELL_CACHE = "shr-shell-v3";
+const FILE_CACHE = "shr-files-v3";
+const META_CACHE = "shr-meta-v3";
 const META_URL = "./offline-state.json";
 
 const SHELL_PATHS = [

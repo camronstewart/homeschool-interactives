@@ -305,7 +305,7 @@ async function download(page, id) {
 
 async function cached(page, file) {
   return page.evaluate(async (path) => {
-    const cache = await caches.open("shr-files-v2");
+    const cache = await caches.open("shr-files-v3");
     const hit = await cache.match(new URL(path, location.href).href);
     return !!(hit && hit.ok);
   }, file);
