@@ -32,5 +32,6 @@ npm run test:deploy
 - The whole site remains one installable web app.
 - Use local bundled fonts and assets. The only allowed external links are lds.org and churchofjesuschrist.org.
 - Save controls must not cover activity controls on desktop, iPad, or iPhone.
+- New pages that read aloud should use pre-rendered Kokoro-82M `af_heart` narration clips, played through `SHRSpeech.play()` in [`native-speech.js`](native-speech.js). Keep device `speechSynthesis` only as a fallback when a clip is missing or fails to load. Do not use paid or online TTS.
 - Device narration uses [`native-speech.js`](native-speech.js). Load it before the activity speech code. Speak from a tap (`touchend` or `click`), never from a silent volume-0 unlock utterance. After `speechSynthesis.cancel()`, wait a short gap before the next `speak()`. If a chosen voice never starts, retry with the engine default `en-US` voice.
 - iPhone sound effects made with Web Audio must call `SHRSpeech.unlockPlayback()` on the first tap. That sets `navigator.audioSession.type = "playback"` when Safari has it, and starts a quiet looping `<audio>` element so the ring/silent switch does not mute the page.

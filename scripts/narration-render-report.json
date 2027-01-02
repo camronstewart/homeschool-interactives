@@ -1,0 +1,14 @@
+{
+  "voice": "af_heart",
+  "speed": 0.92,
+  "bitrate": "64k",
+  "pages": {
+    "art-music-detective": {
+      "clips": 814,
+      "bytes": 18951868,
+      "lufs_min": -25.03,
+      "lufs_max": -15.97,
+      "lufs_avg": -17.849459459459457
+    }
+  }
+}

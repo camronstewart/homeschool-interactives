@@ -362,7 +362,7 @@ async function main() {
       }
     }
     page.off("request", onReq);
-    assert(resolveRequests < 25000, "Discovery used too many requests: " + resolveRequests);
+    assert(resolveRequests < 32000, "Discovery used too many requests: " + resolveRequests);
     results.push("Resolved every catalog item with an empty manifest, including used activity files.");
 
     await page.setBypassServiceWorker(false);

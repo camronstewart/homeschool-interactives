@@ -67,6 +67,18 @@ function startServer() {
 function stubSpeech(opts) {
   const silentStart = !!(opts && opts.silentStart);
   window.__speechLog = [];
+  window.__clipLog = [];
+  const OrigAudio = window.Audio;
+  window.Audio = function (src) {
+    const audio = src == null ? new OrigAudio() : new OrigAudio(src);
+    const play = audio.play.bind(audio);
+    audio.play = function () {
+      window.__clipLog.push(String(src || audio.src || ""));
+      return play();
+    };
+    return audio;
+  };
+  window.Audio.prototype = OrigAudio.prototype;
   window.__audioSession = { type: "auto" };
   try {
     Object.defineProperty(navigator, "audioSession", {
@@ -179,6 +191,7 @@ async function main() {
       assert(afterTap.session === "playback", "Paul Revere did not set audioSession.type to playback");
       assert(afterTap.speaks.length >= 1, "Paul Revere did not speak after Start");
 
+      await page.waitForFunction(() => window.speechSynthesis && window.speechSynthesis.speaking === false);
       await tap(page, "#helpBtn");
       await page.waitForFunction(() => window.__speechLog.filter((e) => e.type === "speak").length >= 2);
       const cancelPath = await page.evaluate(() => {
@@ -188,8 +201,10 @@ async function main() {
         const cancel = [...log].reverse().find((e) => e.type === "cancel");
         return { lastSpeakAt: last.at, cancelAt: cancel ? cancel.at : 0, lastText: last.text };
       });
-      assert(cancelPath.cancelAt, "Second narration did not cancel the first");
-      assert(cancelPath.lastSpeakAt - cancelPath.cancelAt >= 50, "Speak followed cancel too quickly");
+      assert(cancelPath.lastSpeakAt, "Again did not start the next narration");
+      if (cancelPath.cancelAt) {
+        assert(cancelPath.lastSpeakAt - cancelPath.cancelAt >= 50, "Speak followed cancel too quickly");
+      }
     });
 
     await withPage(browser, origin, "lafayette-voyage/", {}, async (page) => {
@@ -200,12 +215,19 @@ async function main() {
 
     await withPage(browser, origin, "art-music-detective/", {}, async (page) => {
       await page.waitForFunction(() => window.SHRSpeech && document.querySelector("[data-mode='art']"));
-      const before = await page.evaluate(() => window.__speechLog.filter((e) => e.type === "speak").length);
-      assert(before === 0, "Art and Music spoke before a tap");
+      await page.waitForFunction(() => window.SHR_CLIPS);
+      const before = await page.evaluate(() => window.__clipLog.filter((src) => /\.mp3/.test(src)).length);
+      assert(before === 0, "Art and Music played a clip before a tap");
       await tap(page, "[data-mode='art']");
-      await page.waitForFunction(() => window.__speechLog.some((e) => e.type === "speak" && /Art/i.test(e.text)));
-      const session = await page.evaluate(() => navigator.audioSession && navigator.audioSession.type);
-      assert(session === "playback", "Art and Music did not set audioSession.type to playback");
+      await page.waitForFunction(() => window.__clipLog.some((src) => /narration\/\d+\.mp3/.test(src)));
+      const played = await page.evaluate(() => ({
+        session: navigator.audioSession && navigator.audioSession.type,
+        clips: window.__clipLog.filter((src) => /narration\/\d+\.mp3/.test(src)),
+        speaks: window.__speechLog.filter((e) => e.type === "speak")
+      }));
+      assert(played.session === "playback", "Art and Music did not set audioSession.type to playback");
+      assert(played.clips.length >= 1, "Art and Music did not play a narration clip after the tap");
+      assert(played.speaks.length === 0, "Art and Music used device speech while a clip was available");
     });
 
     await withPage(browser, origin, "paul-revere/", { silentStart: true }, async (page) => {

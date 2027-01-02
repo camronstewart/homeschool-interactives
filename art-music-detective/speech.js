@@ -45,8 +45,36 @@
     notify();
   }
 
+  function clipFor(text) {
+    const clips = global.SHR_CLIPS || {};
+    return clips[text] || "";
+  }
+
+  function playParts(parts, index, token, done) {
+    if (token !== speakToken) return;
+    if (index >= parts.length) {
+      finishSpeak(token, done);
+      return;
+    }
+    const line = parts[index];
+    const clip = clipFor(line);
+    const opts = {
+      text: line,
+      rate: 0.92,
+      pitch: 1.02,
+      volume: 1,
+      onend: function () { playParts(parts, index + 1, token, done); },
+      onerror: function () { playParts(parts, index + 1, token, done); }
+    };
+    if (clip && helper.play) helper.play(clip, opts);
+    else helper.speak(line, opts);
+  }
+
   function speakNow(text, done) {
-    const line = String(text || "").replace(/\s+/g, " ").trim();
+    const parts = Array.isArray(text)
+      ? text.map(function (part) { return String(part || "").replace(/\s+/g, " ").trim(); }).filter(Boolean)
+      : [String(text || "").replace(/\s+/g, " ").trim()].filter(Boolean);
+    const line = parts.join(" ");
     currentText = line;
     if (!line) {
       if (typeof done === "function") done();
@@ -73,13 +101,7 @@
     const token = ++speakToken;
     speaking = true;
     notify();
-    helper.speak(line, {
-      rate: 0.92,
-      pitch: 1.02,
-      volume: 1,
-      onend: function () { finishSpeak(token, done); },
-      onerror: function () { finishSpeak(token, done); }
-    });
+    playParts(parts, 0, token, done);
   }
 
   function unlock() {

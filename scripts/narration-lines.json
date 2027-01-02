@@ -1,0 +1,3263 @@
+{
+  "voice": "af_heart",
+  "pages": {
+    "art-music-detective": [
+      {
+        "text": "Art and Music. Choose Art or Music.",
+        "speak": "Art and Music. Choose Art or Music."
+      },
+      {
+        "text": "Art. Choose how easy or hard. Easy, Medium, Hard, or Expert.",
+        "speak": "Art. Choose how easy or hard. Easy, Medium, Hard, or Expert."
+      },
+      {
+        "text": "Music. Choose how easy or hard. Easy, Medium, Hard, or Expert.",
+        "speak": "Music. Choose how easy or hard. Easy, Medium, Hard, or Expert."
+      },
+      {
+        "text": "Look around. Tap a song to listen.",
+        "speak": "Look around. Tap a song to listen."
+      },
+      {
+        "text": "Who made this?",
+        "speak": "Who made this?"
+      },
+      {
+        "text": "Who made this music?",
+        "speak": "Who made this music?"
+      },
+      {
+        "text": "Which period?",
+        "speak": "Which period?"
+      },
+      {
+        "text": "Yes!",
+        "speak": "Yes!"
+      },
+      {
+        "text": "Look again.",
+        "speak": "Look again."
+      },
+      {
+        "text": "You finished.",
+        "speak": "You finished."
+      },
+      {
+        "text": "Play again, or choose something new.",
+        "speak": "Play again, or choose something new."
+      },
+      {
+        "text": "Art.",
+        "speak": "Art."
+      },
+      {
+        "text": "Music.",
+        "speak": "Music."
+      },
+      {
+        "text": "Easy. Two very different makers.",
+        "speak": "Easy. Two very different makers."
+      },
+      {
+        "text": "Medium. Four makers, with a few clues.",
+        "speak": "Medium. Four makers, with a few clues."
+      },
+      {
+        "text": "Hard. Six makers. Clues only if you ask.",
+        "speak": "Hard. Six makers. Clues only if you ask."
+      },
+      {
+        "text": "Expert. Eight makers, and the time they worked.",
+        "speak": "Expert. Eight makers, and the time they worked."
+      },
+      {
+        "text": "Meet Michelangelo.",
+        "speak": "Meet Michelangelo."
+      },
+      {
+        "text": "Michelangelo",
+        "speak": "Michelangelo"
+      },
+      {
+        "text": "Michelangelo makes strong figures that look carved, like marble.",
+        "speak": "Michelangelo makes strong figures that look carved, like marble."
+      },
+      {
+        "text": "Bible heroes, prophets, and lifelike people.",
+        "speak": "Bible heroes, prophets, and lifelike people."
+      },
+      {
+        "text": "High Renaissance",
+        "speak": "High Renaissance"
+      },
+      {
+        "text": "It is from the High Renaissance.",
+        "speak": "It is from the High Renaissance."
+      },
+      {
+        "text": "You picked High Renaissance.",
+        "speak": "You picked High Renaissance."
+      },
+      {
+        "text": "You picked Michelangelo.",
+        "speak": "You picked Michelangelo."
+      },
+      {
+        "text": "The Creation of Adam",
+        "speak": "The Creation of Adam"
+      },
+      {
+        "text": "Two hands almost touch.",
+        "speak": "Two hands almost touch."
+      },
+      {
+        "text": "Michelangelo made The Creation of Adam.",
+        "speak": "Michelangelo made The Creation of Adam."
+      },
+      {
+        "text": "The Delphic Sibyl",
+        "speak": "The Delphic Sibyl"
+      },
+      {
+        "text": "A strong figure holding a scroll.",
+        "speak": "A strong figure holding a scroll."
+      },
+      {
+        "text": "Michelangelo made The Delphic Sibyl.",
+        "speak": "Michelangelo made The Delphic Sibyl."
+      },
+      {
+        "text": "David",
+        "speak": "David"
+      },
+      {
+        "text": "White marble with curly hair.",
+        "speak": "White marble with curly hair."
+      },
+      {
+        "text": "Michelangelo made David.",
+        "speak": "Michelangelo made David."
+      },
+      {
+        "text": "Piet\u00e0",
+        "speak": "Piet\u00e0"
+      },
+      {
+        "text": "Marble carved to look like soft cloth.",
+        "speak": "Marble carved to look like soft cloth."
+      },
+      {
+        "text": "Michelangelo made Piet\u00e0.",
+        "speak": "Michelangelo made Piet\u00e0."
+      },
+      {
+        "text": "Meet Leonardo da Vinci.",
+        "speak": "Meet Leonardo da Vinci."
+      },
+      {
+        "text": "Leonardo",
+        "speak": "Leonardo"
+      },
+      {
+        "text": "Leonardo uses soft, smoky shadows and quiet faces.",
+        "speak": "Leonardo uses soft, smoky shadows and quiet faces."
+      },
+      {
+        "text": "Portraits, holy scenes, and careful drawings.",
+        "speak": "Portraits, holy scenes, and careful drawings."
+      },
+      {
+        "text": "You picked Leonardo.",
+        "speak": "You picked Leonardo."
+      },
+      {
+        "text": "Mona Lisa",
+        "speak": "Mona Lisa"
+      },
+      {
+        "text": "A quiet smile and soft shadows.",
+        "speak": "A quiet smile and soft shadows."
+      },
+      {
+        "text": "Leonardo da Vinci made Mona Lisa.",
+        "speak": "Leonardo da Vinci made Mona Lisa."
+      },
+      {
+        "text": "Lady with an Ermine",
+        "speak": "Lady with an Ermine"
+      },
+      {
+        "text": "A woman holding a white ermine.",
+        "speak": "A woman holding a white ermine."
+      },
+      {
+        "text": "Leonardo da Vinci made Lady with an Ermine.",
+        "speak": "Leonardo da Vinci made Lady with an Ermine."
+      },
+      {
+        "text": "The Last Supper",
+        "speak": "The Last Supper"
+      },
+      {
+        "text": "Jesus and the apostles at a long table.",
+        "speak": "Jesus and the apostles at a long table."
+      },
+      {
+        "text": "Leonardo da Vinci made The Last Supper.",
+        "speak": "Leonardo da Vinci made The Last Supper."
+      },
+      {
+        "text": "Vitruvian Man",
+        "speak": "Vitruvian Man"
+      },
+      {
+        "text": "A drawing of a man in a circle and square.",
+        "speak": "A drawing of a man in a circle and square."
+      },
+      {
+        "text": "Leonardo da Vinci made Vitruvian Man.",
+        "speak": "Leonardo da Vinci made Vitruvian Man."
+      },
+      {
+        "text": "Meet Johannes Vermeer.",
+        "speak": "Meet Johannes Vermeer."
+      },
+      {
+        "text": "Vermeer",
+        "speak": "Vermeer"
+      },
+      {
+        "text": "Vermeer paints quiet pictures with soft daylight and deep blue.",
+        "speak": "Vermeer paints quiet pictures with soft daylight and deep blue."
+      },
+      {
+        "text": "People at home, and a city across the water.",
+        "speak": "People at home, and a city across the water."
+      },
+      {
+        "text": "Baroque",
+        "speak": "Baroque"
+      },
+      {
+        "text": "It is from the Baroque.",
+        "speak": "It is from the Baroque."
+      },
+      {
+        "text": "You picked Baroque.",
+        "speak": "You picked Baroque."
+      },
+      {
+        "text": "You picked Vermeer.",
+        "speak": "You picked Vermeer."
+      },
+      {
+        "text": "Girl with a Pearl Earring",
+        "speak": "Girl with a Pearl Earring"
+      },
+      {
+        "text": "A girl looking back, with a pearl earring.",
+        "speak": "A girl looking back, with a pearl earring."
+      },
+      {
+        "text": "Johannes Vermeer made Girl with a Pearl Earring.",
+        "speak": "Johannes Vermeer made Girl with a Pearl Earring."
+      },
+      {
+        "text": "The Milkmaid",
+        "speak": "The Milkmaid"
+      },
+      {
+        "text": "A woman pouring milk by a window.",
+        "speak": "A woman pouring milk by a window."
+      },
+      {
+        "text": "Johannes Vermeer made The Milkmaid.",
+        "speak": "Johannes Vermeer made The Milkmaid."
+      },
+      {
+        "text": "Girl Reading a Letter at an Open Window",
+        "speak": "Girl Reading a Letter at an Open Window"
+      },
+      {
+        "text": "A girl reading a letter by a window.",
+        "speak": "A girl reading a letter by a window."
+      },
+      {
+        "text": "Johannes Vermeer made Girl Reading a Letter at an Open Window.",
+        "speak": "Johannes Vermeer made Girl Reading a Letter at an Open Window."
+      },
+      {
+        "text": "View of Delft",
+        "speak": "View of Delft"
+      },
+      {
+        "text": "A city across the water under big clouds.",
+        "speak": "A city across the water under big clouds."
+      },
+      {
+        "text": "Johannes Vermeer made View of Delft.",
+        "speak": "Johannes Vermeer made View of Delft."
+      },
+      {
+        "text": "Meet Claude Monet.",
+        "speak": "Meet Claude Monet."
+      },
+      {
+        "text": "Monet",
+        "speak": "Monet"
+      },
+      {
+        "text": "Monet uses quick dabs of outdoor light and color.",
+        "speak": "Monet uses quick dabs of outdoor light and color."
+      },
+      {
+        "text": "Gardens, water, bridges, and skies.",
+        "speak": "Gardens, water, bridges, and skies."
+      },
+      {
+        "text": "Impressionism",
+        "speak": "Impressionism"
+      },
+      {
+        "text": "It is from the Impressionism.",
+        "speak": "It is from the Impressionism."
+      },
+      {
+        "text": "You picked Impressionism.",
+        "speak": "You picked Impressionism."
+      },
+      {
+        "text": "You picked Monet.",
+        "speak": "You picked Monet."
+      },
+      {
+        "text": "Water Lilies",
+        "speak": "Water Lilies"
+      },
+      {
+        "text": "Floating flowers on shining water.",
+        "speak": "Floating flowers on shining water."
+      },
+      {
+        "text": "Claude Monet made Water Lilies.",
+        "speak": "Claude Monet made Water Lilies."
+      },
+      {
+        "text": "Bridge over a Pond of Water Lilies",
+        "speak": "Bridge over a Pond of Water Lilies"
+      },
+      {
+        "text": "A green bridge over a garden pond.",
+        "speak": "A green bridge over a garden pond."
+      },
+      {
+        "text": "Claude Monet made Bridge over a Pond of Water Lilies.",
+        "speak": "Claude Monet made Bridge over a Pond of Water Lilies."
+      },
+      {
+        "text": "Impression, Sunrise",
+        "speak": "Impression, Sunrise"
+      },
+      {
+        "text": "An orange sun over misty water.",
+        "speak": "An orange sun over misty water."
+      },
+      {
+        "text": "Claude Monet made Impression, Sunrise.",
+        "speak": "Claude Monet made Impression, Sunrise."
+      },
+      {
+        "text": "Woman with a Parasol",
+        "speak": "Woman with a Parasol"
+      },
+      {
+        "text": "A windy, sunny walk outdoors.",
+        "speak": "A windy, sunny walk outdoors."
+      },
+      {
+        "text": "Claude Monet made Woman with a Parasol.",
+        "speak": "Claude Monet made Woman with a Parasol."
+      },
+      {
+        "text": "Meet Vincent van Gogh.",
+        "speak": "Meet Vincent van Gogh."
+      },
+      {
+        "text": "Van Gogh",
+        "speak": "Van Gogh"
+      },
+      {
+        "text": "Van Gogh uses thick, swirling strokes and glowing yellow.",
+        "speak": "Van Gogh uses thick, swirling strokes and glowing yellow."
+      },
+      {
+        "text": "Starry skies, sunflowers, rooms, and night caf\u00e9s.",
+        "speak": "Starry skies, sunflowers, rooms, and night caf\u00e9s."
+      },
+      {
+        "text": "Post-Impressionism",
+        "speak": "Post-Impressionism"
+      },
+      {
+        "text": "It is from the Post-Impressionism.",
+        "speak": "It is from the Post-Impressionism."
+      },
+      {
+        "text": "You picked Post-Impressionism.",
+        "speak": "You picked Post-Impressionism."
+      },
+      {
+        "text": "You picked Van Gogh.",
+        "speak": "You picked Van Gogh."
+      },
+      {
+        "text": "The Starry Night",
+        "speak": "The Starry Night"
+      },
+      {
+        "text": "Swirling stars over a quiet town.",
+        "speak": "Swirling stars over a quiet town."
+      },
+      {
+        "text": "Vincent van Gogh made The Starry Night.",
+        "speak": "Vincent van Gogh made The Starry Night."
+      },
+      {
+        "text": "Sunflowers",
+        "speak": "Sunflowers"
+      },
+      {
+        "text": "Yellow sunflowers in a vase.",
+        "speak": "Yellow sunflowers in a vase."
+      },
+      {
+        "text": "Vincent van Gogh made Sunflowers.",
+        "speak": "Vincent van Gogh made Sunflowers."
+      },
+      {
+        "text": "The Bedroom",
+        "speak": "The Bedroom"
+      },
+      {
+        "text": "A yellow bed in a blue room.",
+        "speak": "A yellow bed in a blue room."
+      },
+      {
+        "text": "Vincent van Gogh made The Bedroom.",
+        "speak": "Vincent van Gogh made The Bedroom."
+      },
+      {
+        "text": "The Night Caf\u00e9",
+        "speak": "The Night Caf\u00e9"
+      },
+      {
+        "text": "A caf\u00e9 at night with a green table.",
+        "speak": "A caf\u00e9 at night with a green table."
+      },
+      {
+        "text": "Vincent van Gogh made The Night Caf\u00e9.",
+        "speak": "Vincent van Gogh made The Night Caf\u00e9."
+      },
+      {
+        "text": "Meet J. M. W. Turner.",
+        "speak": "Meet J. M. W. Turner."
+      },
+      {
+        "text": "Turner",
+        "speak": "Turner"
+      },
+      {
+        "text": "Turner paints golden mist, storm light, and glowing skies.",
+        "speak": "Turner paints golden mist, storm light, and glowing skies."
+      },
+      {
+        "text": "Ships, trains, mountains, and wild weather.",
+        "speak": "Ships, trains, mountains, and wild weather."
+      },
+      {
+        "text": "Romanticism",
+        "speak": "Romanticism"
+      },
+      {
+        "text": "It is from the Romanticism.",
+        "speak": "It is from the Romanticism."
+      },
+      {
+        "text": "You picked Romanticism.",
+        "speak": "You picked Romanticism."
+      },
+      {
+        "text": "You picked Turner.",
+        "speak": "You picked Turner."
+      },
+      {
+        "text": "The Fighting Temeraire",
+        "speak": "The Fighting Temeraire"
+      },
+      {
+        "text": "A tall ship towed at sunset.",
+        "speak": "A tall ship towed at sunset."
+      },
+      {
+        "text": "J. M. W. Turner made The Fighting Temeraire.",
+        "speak": "J. M. W. Turner made The Fighting Temeraire."
+      },
+      {
+        "text": "Rain, Steam and Speed",
+        "speak": "Rain, Steam and Speed"
+      },
+      {
+        "text": "A train rushing through rain and mist.",
+        "speak": "A train rushing through rain and mist."
+      },
+      {
+        "text": "J. M. W. Turner made Rain, Steam and Speed.",
+        "speak": "J. M. W. Turner made Rain, Steam and Speed."
+      },
+      {
+        "text": "Snow Storm: Hannibal and his Army Crossing the Alps",
+        "speak": "Snow Storm: Hannibal and his Army Crossing the Alps"
+      },
+      {
+        "text": "A wild snowstorm over mountains.",
+        "speak": "A wild snowstorm over mountains."
+      },
+      {
+        "text": "J. M. W. Turner made Snow Storm: Hannibal and his Army Crossing the Alps.",
+        "speak": "J. M. W. Turner made Snow Storm: Hannibal and his Army Crossing the Alps."
+      },
+      {
+        "text": "Meet Winslow Homer.",
+        "speak": "Meet Winslow Homer."
+      },
+      {
+        "text": "Homer",
+        "speak": "Homer"
+      },
+      {
+        "text": "Winslow Homer paints real outdoor light, sea spray, and everyday life.",
+        "speak": "Winslow Homer paints real outdoor light, sea spray, and everyday life."
+      },
+      {
+        "text": "Children playing, boats, and the ocean.",
+        "speak": "Children playing, boats, and the ocean."
+      },
+      {
+        "text": "American Realism",
+        "speak": "American Realism"
+      },
+      {
+        "text": "It is from the American Realism.",
+        "speak": "It is from the American Realism."
+      },
+      {
+        "text": "You picked American Realism.",
+        "speak": "You picked American Realism."
+      },
+      {
+        "text": "You picked Homer.",
+        "speak": "You picked Homer."
+      },
+      {
+        "text": "Snap the Whip",
+        "speak": "Snap the Whip"
+      },
+      {
+        "text": "Children playing snap-the-whip outdoors.",
+        "speak": "Children playing snap-the-whip outdoors."
+      },
+      {
+        "text": "Winslow Homer made Snap the Whip.",
+        "speak": "Winslow Homer made Snap the Whip."
+      },
+      {
+        "text": "Breezing Up (A Fair Wind)",
+        "speak": "Breezing Up (A Fair Wind)"
+      },
+      {
+        "text": "A sailboat on a breezy day.",
+        "speak": "A sailboat on a breezy day."
+      },
+      {
+        "text": "Winslow Homer made Breezing Up (A Fair Wind).",
+        "speak": "Winslow Homer made Breezing Up (A Fair Wind)."
+      },
+      {
+        "text": "The Gulf Stream",
+        "speak": "The Gulf Stream"
+      },
+      {
+        "text": "A small boat on a rough sea.",
+        "speak": "A small boat on a rough sea."
+      },
+      {
+        "text": "Winslow Homer made The Gulf Stream.",
+        "speak": "Winslow Homer made The Gulf Stream."
+      },
+      {
+        "text": "The Herring Net",
+        "speak": "The Herring Net"
+      },
+      {
+        "text": "Fishermen hauling a net at sea.",
+        "speak": "Fishermen hauling a net at sea."
+      },
+      {
+        "text": "Winslow Homer made The Herring Net.",
+        "speak": "Winslow Homer made The Herring Net."
+      },
+      {
+        "text": "Meet Wassily Kandinsky.",
+        "speak": "Meet Wassily Kandinsky."
+      },
+      {
+        "text": "Kandinsky",
+        "speak": "Kandinsky"
+      },
+      {
+        "text": "Kandinsky paints circles, lines, and colors dancing like music.",
+        "speak": "Kandinsky paints circles, lines, and colors dancing like music."
+      },
+      {
+        "text": "Circles, squares, and lines that feel like music.",
+        "speak": "Circles, squares, and lines that feel like music."
+      },
+      {
+        "text": "Early Modern",
+        "speak": "Early Modern"
+      },
+      {
+        "text": "It is from the Early Modern.",
+        "speak": "It is from the Early Modern."
+      },
+      {
+        "text": "You picked Early Modern.",
+        "speak": "You picked Early Modern."
+      },
+      {
+        "text": "You picked Kandinsky.",
+        "speak": "You picked Kandinsky."
+      },
+      {
+        "text": "Composition VIII",
+        "speak": "Composition VIII"
+      },
+      {
+        "text": "Circles and lines on a pale ground.",
+        "speak": "Circles and lines on a pale ground."
+      },
+      {
+        "text": "Wassily Kandinsky made Composition VIII.",
+        "speak": "Wassily Kandinsky made Composition VIII."
+      },
+      {
+        "text": "Squares with Concentric Circles",
+        "speak": "Squares with Concentric Circles"
+      },
+      {
+        "text": "A grid of squares with glowing circles.",
+        "speak": "A grid of squares with glowing circles."
+      },
+      {
+        "text": "Wassily Kandinsky made Squares with Concentric Circles.",
+        "speak": "Wassily Kandinsky made Squares with Concentric Circles."
+      },
+      {
+        "text": "Yellow-Red-Blue",
+        "speak": "Yellow-Red-Blue"
+      },
+      {
+        "text": "A yellow circle and a blue circle.",
+        "speak": "A yellow circle and a blue circle."
+      },
+      {
+        "text": "Wassily Kandinsky made Yellow-Red-Blue.",
+        "speak": "Wassily Kandinsky made Yellow-Red-Blue."
+      },
+      {
+        "text": "On White II",
+        "speak": "On White II"
+      },
+      {
+        "text": "Sharp shapes floating on white.",
+        "speak": "Sharp shapes floating on white."
+      },
+      {
+        "text": "Wassily Kandinsky made On White II.",
+        "speak": "Wassily Kandinsky made On White II."
+      },
+      {
+        "text": "Meet Raphael.",
+        "speak": "Meet Raphael."
+      },
+      {
+        "text": "Raphael",
+        "speak": "Raphael"
+      },
+      {
+        "text": "Raphael paints calm, balanced pictures with gentle faces.",
+        "speak": "Raphael paints calm, balanced pictures with gentle faces."
+      },
+      {
+        "text": "Holy families, saints, and wise teachers.",
+        "speak": "Holy families, saints, and wise teachers."
+      },
+      {
+        "text": "You picked Raphael.",
+        "speak": "You picked Raphael."
+      },
+      {
+        "text": "The School of Athens",
+        "speak": "The School of Athens"
+      },
+      {
+        "text": "Teachers gathered under a great arch.",
+        "speak": "Teachers gathered under a great arch."
+      },
+      {
+        "text": "Raphael made The School of Athens.",
+        "speak": "Raphael made The School of Athens."
+      },
+      {
+        "text": "Sistine Madonna",
+        "speak": "Sistine Madonna"
+      },
+      {
+        "text": "Mary holding the child, with two small angels.",
+        "speak": "Mary holding the child, with two small angels."
+      },
+      {
+        "text": "Raphael made Sistine Madonna.",
+        "speak": "Raphael made Sistine Madonna."
+      },
+      {
+        "text": "The Madonna of the Meadow",
+        "speak": "The Madonna of the Meadow"
+      },
+      {
+        "text": "Mary with two children in a green meadow.",
+        "speak": "Mary with two children in a green meadow."
+      },
+      {
+        "text": "Raphael made The Madonna of the Meadow.",
+        "speak": "Raphael made The Madonna of the Meadow."
+      },
+      {
+        "text": "Saint George and the Dragon",
+        "speak": "Saint George and the Dragon"
+      },
+      {
+        "text": "A knight on a white horse.",
+        "speak": "A knight on a white horse."
+      },
+      {
+        "text": "Raphael made Saint George and the Dragon.",
+        "speak": "Raphael made Saint George and the Dragon."
+      },
+      {
+        "text": "Meet Albrecht D\u00fcrer.",
+        "speak": "Meet Albrecht D\u00fcrer."
+      },
+      {
+        "text": "D\u00fcrer",
+        "speak": "D\u00fcrer"
+      },
+      {
+        "text": "D\u00fcrer makes careful drawings of animals, plants, and hands.",
+        "speak": "D\u00fcrer makes careful drawings of animals, plants, and hands."
+      },
+      {
+        "text": "Hares, turf, praying hands, and a rhinoceros.",
+        "speak": "Hares, turf, praying hands, and a rhinoceros."
+      },
+      {
+        "text": "Northern Renaissance",
+        "speak": "Northern Renaissance"
+      },
+      {
+        "text": "It is from the Northern Renaissance.",
+        "speak": "It is from the Northern Renaissance."
+      },
+      {
+        "text": "You picked Northern Renaissance.",
+        "speak": "You picked Northern Renaissance."
+      },
+      {
+        "text": "You picked D\u00fcrer.",
+        "speak": "You picked D\u00fcrer."
+      },
+      {
+        "text": "Young Hare",
+        "speak": "Young Hare"
+      },
+      {
+        "text": "A brown hare sitting still.",
+        "speak": "A brown hare sitting still."
+      },
+      {
+        "text": "Albrecht D\u00fcrer made Young Hare.",
+        "speak": "Albrecht D\u00fcrer made Young Hare."
+      },
+      {
+        "text": "Praying Hands",
+        "speak": "Praying Hands"
+      },
+      {
+        "text": "Two hands folded in prayer.",
+        "speak": "Two hands folded in prayer."
+      },
+      {
+        "text": "Albrecht D\u00fcrer made Praying Hands.",
+        "speak": "Albrecht D\u00fcrer made Praying Hands."
+      },
+      {
+        "text": "Great Piece of Turf",
+        "speak": "Great Piece of Turf"
+      },
+      {
+        "text": "Wild grasses and small plants.",
+        "speak": "Wild grasses and small plants."
+      },
+      {
+        "text": "Albrecht D\u00fcrer made Great Piece of Turf.",
+        "speak": "Albrecht D\u00fcrer made Great Piece of Turf."
+      },
+      {
+        "text": "Rhinoceros",
+        "speak": "Rhinoceros"
+      },
+      {
+        "text": "A rhinoceros that looks like armor.",
+        "speak": "A rhinoceros that looks like armor."
+      },
+      {
+        "text": "Albrecht D\u00fcrer made Rhinoceros.",
+        "speak": "Albrecht D\u00fcrer made Rhinoceros."
+      },
+      {
+        "text": "Meet Caravaggio.",
+        "speak": "Meet Caravaggio."
+      },
+      {
+        "text": "Caravaggio",
+        "speak": "Caravaggio"
+      },
+      {
+        "text": "Caravaggio uses strong light cutting through deep shadow.",
+        "speak": "Caravaggio uses strong light cutting through deep shadow."
+      },
+      {
+        "text": "Bible stories, fruit, and everyday faces.",
+        "speak": "Bible stories, fruit, and everyday faces."
+      },
+      {
+        "text": "You picked Caravaggio.",
+        "speak": "You picked Caravaggio."
+      },
+      {
+        "text": "The Calling of Saint Matthew",
+        "speak": "The Calling of Saint Matthew"
+      },
+      {
+        "text": "A beam of light points across a dark room.",
+        "speak": "A beam of light points across a dark room."
+      },
+      {
+        "text": "Caravaggio made The Calling of Saint Matthew.",
+        "speak": "Caravaggio made The Calling of Saint Matthew."
+      },
+      {
+        "text": "Basket of Fruit",
+        "speak": "Basket of Fruit"
+      },
+      {
+        "text": "A basket of apples, grapes, and leaves.",
+        "speak": "A basket of apples, grapes, and leaves."
+      },
+      {
+        "text": "Caravaggio made Basket of Fruit.",
+        "speak": "Caravaggio made Basket of Fruit."
+      },
+      {
+        "text": "Supper at Emmaus",
+        "speak": "Supper at Emmaus"
+      },
+      {
+        "text": "Friends at a table, amazed.",
+        "speak": "Friends at a table, amazed."
+      },
+      {
+        "text": "Caravaggio made Supper at Emmaus.",
+        "speak": "Caravaggio made Supper at Emmaus."
+      },
+      {
+        "text": "Boy with a Basket of Fruit",
+        "speak": "Boy with a Basket of Fruit"
+      },
+      {
+        "text": "A boy holding a basket of fruit.",
+        "speak": "A boy holding a basket of fruit."
+      },
+      {
+        "text": "Caravaggio made Boy with a Basket of Fruit.",
+        "speak": "Caravaggio made Boy with a Basket of Fruit."
+      },
+      {
+        "text": "Meet Rembrandt van Rijn.",
+        "speak": "Meet Rembrandt van Rijn."
+      },
+      {
+        "text": "Rembrandt",
+        "speak": "Rembrandt"
+      },
+      {
+        "text": "Rembrandt paints warm golden light on faces in the dark.",
+        "speak": "Rembrandt paints warm golden light on faces in the dark."
+      },
+      {
+        "text": "Night watches, storms, reunions, and self-portraits.",
+        "speak": "Night watches, storms, reunions, and self-portraits."
+      },
+      {
+        "text": "You picked Rembrandt.",
+        "speak": "You picked Rembrandt."
+      },
+      {
+        "text": "The Night Watch",
+        "speak": "The Night Watch"
+      },
+      {
+        "text": "A company stepping out of the dark.",
+        "speak": "A company stepping out of the dark."
+      },
+      {
+        "text": "Rembrandt van Rijn made The Night Watch.",
+        "speak": "Rembrandt van Rijn made The Night Watch."
+      },
+      {
+        "text": "The Storm on the Sea of Galilee",
+        "speak": "The Storm on the Sea of Galilee"
+      },
+      {
+        "text": "A boat tossed on a wild sea.",
+        "speak": "A boat tossed on a wild sea."
+      },
+      {
+        "text": "Rembrandt van Rijn made The Storm on the Sea of Galilee.",
+        "speak": "Rembrandt van Rijn made The Storm on the Sea of Galilee."
+      },
+      {
+        "text": "The Return of the Prodigal Son",
+        "speak": "The Return of the Prodigal Son"
+      },
+      {
+        "text": "A father welcoming his son home.",
+        "speak": "A father welcoming his son home."
+      },
+      {
+        "text": "Rembrandt van Rijn made The Return of the Prodigal Son.",
+        "speak": "Rembrandt van Rijn made The Return of the Prodigal Son."
+      },
+      {
+        "text": "Self-Portrait",
+        "speak": "Self-Portrait"
+      },
+      {
+        "text": "The painter looking out, with two circles behind him.",
+        "speak": "The painter looking out, with two circles behind him."
+      },
+      {
+        "text": "Rembrandt van Rijn made Self-Portrait.",
+        "speak": "Rembrandt van Rijn made Self-Portrait."
+      },
+      {
+        "text": "Meet Katsushika Hokusai.",
+        "speak": "Meet Katsushika Hokusai."
+      },
+      {
+        "text": "Hokusai",
+        "speak": "Hokusai"
+      },
+      {
+        "text": "Hokusai uses flat color, strong outlines, and Mount Fuji.",
+        "speak": "Hokusai uses flat color, strong outlines, and Mount Fuji."
+      },
+      {
+        "text": "Waves, bridges, boats, and Mount Fuji.",
+        "speak": "Waves, bridges, boats, and Mount Fuji."
+      },
+      {
+        "text": "Japanese Woodblock",
+        "speak": "Japanese Woodblock"
+      },
+      {
+        "text": "It is from the Japanese Woodblock.",
+        "speak": "It is from the Japanese Woodblock."
+      },
+      {
+        "text": "You picked Japanese Woodblock.",
+        "speak": "You picked Japanese Woodblock."
+      },
+      {
+        "text": "You picked Hokusai.",
+        "speak": "You picked Hokusai."
+      },
+      {
+        "text": "The Great Wave off Kanagawa",
+        "speak": "The Great Wave off Kanagawa"
+      },
+      {
+        "text": "A giant curling wave and tiny boats.",
+        "speak": "A giant curling wave and tiny boats."
+      },
+      {
+        "text": "Katsushika Hokusai made The Great Wave off Kanagawa.",
+        "speak": "Katsushika Hokusai made The Great Wave off Kanagawa."
+      },
+      {
+        "text": "Fine Wind, Clear Morning",
+        "speak": "Fine Wind, Clear Morning"
+      },
+      {
+        "text": "Red Mount Fuji under a clear sky.",
+        "speak": "Red Mount Fuji under a clear sky."
+      },
+      {
+        "text": "Katsushika Hokusai made Fine Wind, Clear Morning.",
+        "speak": "Katsushika Hokusai made Fine Wind, Clear Morning."
+      },
+      {
+        "text": "Under the Mannen Bridge at Fukagawa",
+        "speak": "Under the Mannen Bridge at Fukagawa"
+      },
+      {
+        "text": "A high arched bridge over boats.",
+        "speak": "A high arched bridge over boats."
+      },
+      {
+        "text": "Katsushika Hokusai made Under the Mannen Bridge at Fukagawa.",
+        "speak": "Katsushika Hokusai made Under the Mannen Bridge at Fukagawa."
+      },
+      {
+        "text": "The Fuji from Kanaya on the T\u014dkaid\u014d",
+        "speak": "The Fuji from Kanaya on the T\u014dkaid\u014d"
+      },
+      {
+        "text": "Travelers looking toward Mount Fuji.",
+        "speak": "Travelers looking toward Mount Fuji."
+      },
+      {
+        "text": "Katsushika Hokusai made The Fuji from Kanaya on the T\u014dkaid\u014d.",
+        "speak": "Katsushika Hokusai made The Fuji from Kanaya on the T\u014dkaid\u014d."
+      },
+      {
+        "text": "Meet Jean-Fran\u00e7ois Millet.",
+        "speak": "Meet Jean-Fran\u00e7ois Millet."
+      },
+      {
+        "text": "Millet",
+        "speak": "Millet"
+      },
+      {
+        "text": "Millet paints quiet farm work in soft country light.",
+        "speak": "Millet paints quiet farm work in soft country light."
+      },
+      {
+        "text": "Sowers, gleaners, shepherds, and evening prayer.",
+        "speak": "Sowers, gleaners, shepherds, and evening prayer."
+      },
+      {
+        "text": "Realism",
+        "speak": "Realism"
+      },
+      {
+        "text": "It is from the Realism.",
+        "speak": "It is from the Realism."
+      },
+      {
+        "text": "You picked Realism.",
+        "speak": "You picked Realism."
+      },
+      {
+        "text": "You picked Millet.",
+        "speak": "You picked Millet."
+      },
+      {
+        "text": "The Angelus",
+        "speak": "The Angelus"
+      },
+      {
+        "text": "Two people praying in a field at dusk.",
+        "speak": "Two people praying in a field at dusk."
+      },
+      {
+        "text": "Jean-Fran\u00e7ois Millet made The Angelus.",
+        "speak": "Jean-Fran\u00e7ois Millet made The Angelus."
+      },
+      {
+        "text": "The Gleaners",
+        "speak": "The Gleaners"
+      },
+      {
+        "text": "Three women gathering leftover grain.",
+        "speak": "Three women gathering leftover grain."
+      },
+      {
+        "text": "Jean-Fran\u00e7ois Millet made The Gleaners.",
+        "speak": "Jean-Fran\u00e7ois Millet made The Gleaners."
+      },
+      {
+        "text": "The Sower",
+        "speak": "The Sower"
+      },
+      {
+        "text": "A farmer scattering seed.",
+        "speak": "A farmer scattering seed."
+      },
+      {
+        "text": "Jean-Fran\u00e7ois Millet made The Sower.",
+        "speak": "Jean-Fran\u00e7ois Millet made The Sower."
+      },
+      {
+        "text": "Shepherdess with her Flock",
+        "speak": "Shepherdess with her Flock"
+      },
+      {
+        "text": "A shepherdess watching her sheep.",
+        "speak": "A shepherdess watching her sheep."
+      },
+      {
+        "text": "Jean-Fran\u00e7ois Millet made Shepherdess with her Flock.",
+        "speak": "Jean-Fran\u00e7ois Millet made Shepherdess with her Flock."
+      },
+      {
+        "text": "Meet Albert Bierstadt.",
+        "speak": "Meet Albert Bierstadt."
+      },
+      {
+        "text": "Bierstadt",
+        "speak": "Bierstadt"
+      },
+      {
+        "text": "Bierstadt paints huge mountains, golden light, and wide skies.",
+        "speak": "Bierstadt paints huge mountains, golden light, and wide skies."
+      },
+      {
+        "text": "Western mountains, valleys, and wagon trails.",
+        "speak": "Western mountains, valleys, and wagon trails."
+      },
+      {
+        "text": "American Landscape",
+        "speak": "American Landscape"
+      },
+      {
+        "text": "It is from the American Landscape.",
+        "speak": "It is from the American Landscape."
+      },
+      {
+        "text": "You picked American Landscape.",
+        "speak": "You picked American Landscape."
+      },
+      {
+        "text": "You picked Bierstadt.",
+        "speak": "You picked Bierstadt."
+      },
+      {
+        "text": "Among the Sierra Nevada, California",
+        "speak": "Among the Sierra Nevada, California"
+      },
+      {
+        "text": "Shining peaks above a mountain lake.",
+        "speak": "Shining peaks above a mountain lake."
+      },
+      {
+        "text": "Albert Bierstadt made Among the Sierra Nevada, California.",
+        "speak": "Albert Bierstadt made Among the Sierra Nevada, California."
+      },
+      {
+        "text": "The Rocky Mountains, Lander's Peak",
+        "speak": "The Rocky Mountains, Lander's Peak"
+      },
+      {
+        "text": "A tall peak above a camp and waterfall.",
+        "speak": "A tall peak above a camp and waterfall."
+      },
+      {
+        "text": "Albert Bierstadt made The Rocky Mountains, Lander's Peak.",
+        "speak": "Albert Bierstadt made The Rocky Mountains, Lander's Peak."
+      },
+      {
+        "text": "Looking Down Yosemite Valley",
+        "speak": "Looking Down Yosemite Valley"
+      },
+      {
+        "text": "A wide valley seen from high cliffs.",
+        "speak": "A wide valley seen from high cliffs."
+      },
+      {
+        "text": "Albert Bierstadt made Looking Down Yosemite Valley.",
+        "speak": "Albert Bierstadt made Looking Down Yosemite Valley."
+      },
+      {
+        "text": "The Oregon Trail",
+        "speak": "The Oregon Trail"
+      },
+      {
+        "text": "Wagons and animals under a glowing sky.",
+        "speak": "Wagons and animals under a glowing sky."
+      },
+      {
+        "text": "Albert Bierstadt made The Oregon Trail.",
+        "speak": "Albert Bierstadt made The Oregon Trail."
+      },
+      {
+        "text": "Meet Edgar Degas.",
+        "speak": "Meet Edgar Degas."
+      },
+      {
+        "text": "Degas",
+        "speak": "Degas"
+      },
+      {
+        "text": "Degas paints dancers, horses, and unusual cut-off views.",
+        "speak": "Degas paints dancers, horses, and unusual cut-off views."
+      },
+      {
+        "text": "Ballet class, dancers, races, and circus acts.",
+        "speak": "Ballet class, dancers, races, and circus acts."
+      },
+      {
+        "text": "You picked Degas.",
+        "speak": "You picked Degas."
+      },
+      {
+        "text": "The Dance Class",
+        "speak": "The Dance Class"
+      },
+      {
+        "text": "Ballet dancers waiting in a practice room.",
+        "speak": "Ballet dancers waiting in a practice room."
+      },
+      {
+        "text": "Edgar Degas made The Dance Class.",
+        "speak": "Edgar Degas made The Dance Class."
+      },
+      {
+        "text": "The Star",
+        "speak": "The Star"
+      },
+      {
+        "text": "A dancer bowing on stage.",
+        "speak": "A dancer bowing on stage."
+      },
+      {
+        "text": "Edgar Degas made The Star.",
+        "speak": "Edgar Degas made The Star."
+      },
+      {
+        "text": "At the Races in the Countryside",
+        "speak": "At the Races in the Countryside"
+      },
+      {
+        "text": "Horses and riders in open country.",
+        "speak": "Horses and riders in open country."
+      },
+      {
+        "text": "Edgar Degas made At the Races in the Countryside.",
+        "speak": "Edgar Degas made At the Races in the Countryside."
+      },
+      {
+        "text": "Miss La La at the Cirque Fernando",
+        "speak": "Miss La La at the Cirque Fernando"
+      },
+      {
+        "text": "A circus performer high in the air.",
+        "speak": "A circus performer high in the air."
+      },
+      {
+        "text": "Edgar Degas made Miss La La at the Cirque Fernando.",
+        "speak": "Edgar Degas made Miss La La at the Cirque Fernando."
+      },
+      {
+        "text": "Meet Pierre-Auguste Renoir.",
+        "speak": "Meet Pierre-Auguste Renoir."
+      },
+      {
+        "text": "Renoir",
+        "speak": "Renoir"
+      },
+      {
+        "text": "Renoir paints warm, rosy light and happy outdoor gatherings.",
+        "speak": "Renoir paints warm, rosy light and happy outdoor gatherings."
+      },
+      {
+        "text": "Lunches, dances, sisters, and children outdoors.",
+        "speak": "Lunches, dances, sisters, and children outdoors."
+      },
+      {
+        "text": "You picked Renoir.",
+        "speak": "You picked Renoir."
+      },
+      {
+        "text": "Two Sisters (On the Terrace)",
+        "speak": "Two Sisters (On the Terrace)"
+      },
+      {
+        "text": "Two girls on a sunny terrace.",
+        "speak": "Two girls on a sunny terrace."
+      },
+      {
+        "text": "Pierre-Auguste Renoir made Two Sisters (On the Terrace).",
+        "speak": "Pierre-Auguste Renoir made Two Sisters (On the Terrace)."
+      },
+      {
+        "text": "Luncheon of the Boating Party",
+        "speak": "Luncheon of the Boating Party"
+      },
+      {
+        "text": "Friends talking after a boat ride.",
+        "speak": "Friends talking after a boat ride."
+      },
+      {
+        "text": "Pierre-Auguste Renoir made Luncheon of the Boating Party.",
+        "speak": "Pierre-Auguste Renoir made Luncheon of the Boating Party."
+      },
+      {
+        "text": "Dance at Le Moulin de la Galette",
+        "speak": "Dance at Le Moulin de la Galette"
+      },
+      {
+        "text": "People dancing in a sunny garden.",
+        "speak": "People dancing in a sunny garden."
+      },
+      {
+        "text": "Pierre-Auguste Renoir made Dance at Le Moulin de la Galette.",
+        "speak": "Pierre-Auguste Renoir made Dance at Le Moulin de la Galette."
+      },
+      {
+        "text": "A Girl with a Watering Can",
+        "speak": "A Girl with a Watering Can"
+      },
+      {
+        "text": "A girl holding a watering can in a garden.",
+        "speak": "A girl holding a watering can in a garden."
+      },
+      {
+        "text": "Pierre-Auguste Renoir made A Girl with a Watering Can.",
+        "speak": "Pierre-Auguste Renoir made A Girl with a Watering Can."
+      },
+      {
+        "text": "Meet Mary Cassatt.",
+        "speak": "Meet Mary Cassatt."
+      },
+      {
+        "text": "Cassatt",
+        "speak": "Cassatt"
+      },
+      {
+        "text": "Cassatt paints gentle pictures of mothers, children, and daily care.",
+        "speak": "Cassatt paints gentle pictures of mothers, children, and daily care."
+      },
+      {
+        "text": "Bath time, beaches, boats, and quiet rooms.",
+        "speak": "Bath time, beaches, boats, and quiet rooms."
+      },
+      {
+        "text": "You picked Cassatt.",
+        "speak": "You picked Cassatt."
+      },
+      {
+        "text": "The Child's Bath",
+        "speak": "The Child's Bath"
+      },
+      {
+        "text": "A mother washing a child's feet.",
+        "speak": "A mother washing a child's feet."
+      },
+      {
+        "text": "Mary Cassatt made The Child's Bath.",
+        "speak": "Mary Cassatt made The Child's Bath."
+      },
+      {
+        "text": "Children Playing on the Beach",
+        "speak": "Children Playing on the Beach"
+      },
+      {
+        "text": "Children playing in the sand.",
+        "speak": "Children playing in the sand."
+      },
+      {
+        "text": "Mary Cassatt made Children Playing on the Beach.",
+        "speak": "Mary Cassatt made Children Playing on the Beach."
+      },
+      {
+        "text": "The Boating Party",
+        "speak": "The Boating Party"
+      },
+      {
+        "text": "A family in a small boat.",
+        "speak": "A family in a small boat."
+      },
+      {
+        "text": "Mary Cassatt made The Boating Party.",
+        "speak": "Mary Cassatt made The Boating Party."
+      },
+      {
+        "text": "Little Girl in a Blue Armchair",
+        "speak": "Little Girl in a Blue Armchair"
+      },
+      {
+        "text": "A child resting in a big blue chair.",
+        "speak": "A child resting in a big blue chair."
+      },
+      {
+        "text": "Mary Cassatt made Little Girl in a Blue Armchair.",
+        "speak": "Mary Cassatt made Little Girl in a Blue Armchair."
+      },
+      {
+        "text": "Meet Paul C\u00e9zanne.",
+        "speak": "Meet Paul C\u00e9zanne."
+      },
+      {
+        "text": "C\u00e9zanne",
+        "speak": "C\u00e9zanne"
+      },
+      {
+        "text": "C\u00e9zanne paints solid shapes, apples, and a mountain built from color.",
+        "speak": "C\u00e9zanne paints solid shapes, apples, and a mountain built from color."
+      },
+      {
+        "text": "Mont Sainte-Victoire, apples, and card players.",
+        "speak": "Mont Sainte-Victoire, apples, and card players."
+      },
+      {
+        "text": "You picked C\u00e9zanne.",
+        "speak": "You picked C\u00e9zanne."
+      },
+      {
+        "text": "Mont Sainte-Victoire",
+        "speak": "Mont Sainte-Victoire"
+      },
+      {
+        "text": "A mountain rising behind trees.",
+        "speak": "A mountain rising behind trees."
+      },
+      {
+        "text": "Paul C\u00e9zanne made Mont Sainte-Victoire.",
+        "speak": "Paul C\u00e9zanne made Mont Sainte-Victoire."
+      },
+      {
+        "text": "The Basket of Apples",
+        "speak": "The Basket of Apples"
+      },
+      {
+        "text": "Apples spilling from a tilted basket.",
+        "speak": "Apples spilling from a tilted basket."
+      },
+      {
+        "text": "Paul C\u00e9zanne made The Basket of Apples.",
+        "speak": "Paul C\u00e9zanne made The Basket of Apples."
+      },
+      {
+        "text": "The Card Players",
+        "speak": "The Card Players"
+      },
+      {
+        "text": "Men sitting quietly at a card game.",
+        "speak": "Men sitting quietly at a card game."
+      },
+      {
+        "text": "Paul C\u00e9zanne made The Card Players.",
+        "speak": "Paul C\u00e9zanne made The Card Players."
+      },
+      {
+        "text": "Still Life with Apples and Oranges",
+        "speak": "Still Life with Apples and Oranges"
+      },
+      {
+        "text": "Fruit, a pitcher, and a white cloth.",
+        "speak": "Fruit, a pitcher, and a white cloth."
+      },
+      {
+        "text": "Paul C\u00e9zanne made Still Life with Apples and Oranges.",
+        "speak": "Paul C\u00e9zanne made Still Life with Apples and Oranges."
+      },
+      {
+        "text": "Meet Georges Seurat.",
+        "speak": "Meet Georges Seurat."
+      },
+      {
+        "text": "Seurat",
+        "speak": "Seurat"
+      },
+      {
+        "text": "Seurat uses tiny dots of color that blend from far away.",
+        "speak": "Seurat uses tiny dots of color that blend from far away."
+      },
+      {
+        "text": "Parks, harbors, towers, and quiet shores.",
+        "speak": "Parks, harbors, towers, and quiet shores."
+      },
+      {
+        "text": "You picked Seurat.",
+        "speak": "You picked Seurat."
+      },
+      {
+        "text": "A Sunday Afternoon on the Island of La Grande Jatte",
+        "speak": "A Sunday Afternoon on the Island of La Grande Jatte"
+      },
+      {
+        "text": "People relaxing by the river on a Sunday.",
+        "speak": "People relaxing by the river on a Sunday."
+      },
+      {
+        "text": "Georges Seurat made A Sunday Afternoon on the Island of La Grande Jatte.",
+        "speak": "Georges Seurat made A Sunday Afternoon on the Island of La Grande Jatte."
+      },
+      {
+        "text": "The Channel of Gravelines, Petit Fort Philippe",
+        "speak": "The Channel of Gravelines, Petit Fort Philippe"
+      },
+      {
+        "text": "Sailboats in a quiet harbor.",
+        "speak": "Sailboats in a quiet harbor."
+      },
+      {
+        "text": "Georges Seurat made The Channel of Gravelines, Petit Fort Philippe.",
+        "speak": "Georges Seurat made The Channel of Gravelines, Petit Fort Philippe."
+      },
+      {
+        "text": "The Eiffel Tower",
+        "speak": "The Eiffel Tower"
+      },
+      {
+        "text": "The new tower rising over the city.",
+        "speak": "The new tower rising over the city."
+      },
+      {
+        "text": "Georges Seurat made The Eiffel Tower.",
+        "speak": "Georges Seurat made The Eiffel Tower."
+      },
+      {
+        "text": "The Lighthouse at Honfleur",
+        "speak": "The Lighthouse at Honfleur"
+      },
+      {
+        "text": "A lighthouse beside calm water.",
+        "speak": "A lighthouse beside calm water."
+      },
+      {
+        "text": "Georges Seurat made The Lighthouse at Honfleur.",
+        "speak": "Georges Seurat made The Lighthouse at Honfleur."
+      },
+      {
+        "text": "Meet Gustav Klimt.",
+        "speak": "Meet Gustav Klimt."
+      },
+      {
+        "text": "Klimt",
+        "speak": "Klimt"
+      },
+      {
+        "text": "Klimt paints gold patterns, gardens, and trees full of swirls.",
+        "speak": "Klimt paints gold patterns, gardens, and trees full of swirls."
+      },
+      {
+        "text": "Trees, beech woods, flower gardens, and portraits.",
+        "speak": "Trees, beech woods, flower gardens, and portraits."
+      },
+      {
+        "text": "Art Nouveau",
+        "speak": "Art Nouveau"
+      },
+      {
+        "text": "It is from the Art Nouveau.",
+        "speak": "It is from the Art Nouveau."
+      },
+      {
+        "text": "You picked Art Nouveau.",
+        "speak": "You picked Art Nouveau."
+      },
+      {
+        "text": "You picked Klimt.",
+        "speak": "You picked Klimt."
+      },
+      {
+        "text": "The Tree of Life",
+        "speak": "The Tree of Life"
+      },
+      {
+        "text": "A swirling golden tree with curling branches.",
+        "speak": "A swirling golden tree with curling branches."
+      },
+      {
+        "text": "Gustav Klimt made The Tree of Life.",
+        "speak": "Gustav Klimt made The Tree of Life."
+      },
+      {
+        "text": "Beech Grove I",
+        "speak": "Beech Grove I"
+      },
+      {
+        "text": "Tall thin trees in a quiet wood.",
+        "speak": "Tall thin trees in a quiet wood."
+      },
+      {
+        "text": "Gustav Klimt made Beech Grove I.",
+        "speak": "Gustav Klimt made Beech Grove I."
+      },
+      {
+        "text": "Farm Garden with Sunflowers",
+        "speak": "Farm Garden with Sunflowers"
+      },
+      {
+        "text": "Sunflowers and bright garden flowers.",
+        "speak": "Sunflowers and bright garden flowers."
+      },
+      {
+        "text": "Gustav Klimt made Farm Garden with Sunflowers.",
+        "speak": "Gustav Klimt made Farm Garden with Sunflowers."
+      },
+      {
+        "text": "Portrait of Adele Bloch-Bauer I",
+        "speak": "Portrait of Adele Bloch-Bauer I"
+      },
+      {
+        "text": "A woman in a gold patterned gown.",
+        "speak": "A woman in a gold patterned gown."
+      },
+      {
+        "text": "Gustav Klimt made Portrait of Adele Bloch-Bauer I.",
+        "speak": "Gustav Klimt made Portrait of Adele Bloch-Bauer I."
+      },
+      {
+        "text": "Meet Antonio Vivaldi.",
+        "speak": "Meet Antonio Vivaldi."
+      },
+      {
+        "text": "Vivaldi",
+        "speak": "Vivaldi"
+      },
+      {
+        "text": "Vivaldi uses a bright violin and a steady dancing beat.",
+        "speak": "Vivaldi uses a bright violin and a steady dancing beat."
+      },
+      {
+        "text": "Weather pictures: snow, rain, spring, harvest.",
+        "speak": "Weather pictures: snow, rain, spring, harvest."
+      },
+      {
+        "text": "You picked Vivaldi.",
+        "speak": "You picked Vivaldi."
+      },
+      {
+        "text": "Winter, from The Four Seasons",
+        "speak": "Winter, from The Four Seasons"
+      },
+      {
+        "text": "Quick notes like shivering in snow.",
+        "speak": "Quick notes like shivering in snow."
+      },
+      {
+        "text": "Antonio Vivaldi made Winter, from The Four Seasons.",
+        "speak": "Antonio Vivaldi made Winter, from The Four Seasons."
+      },
+      {
+        "text": "Winter, slow movement",
+        "speak": "Winter, slow movement"
+      },
+      {
+        "text": "Soft plucked notes, like rain by a fire.",
+        "speak": "Soft plucked notes, like rain by a fire."
+      },
+      {
+        "text": "Antonio Vivaldi made Winter, slow movement.",
+        "speak": "Antonio Vivaldi made Winter, slow movement."
+      },
+      {
+        "text": "Spring, from The Four Seasons",
+        "speak": "Spring, from The Four Seasons"
+      },
+      {
+        "text": "A bright spring song.",
+        "speak": "A bright spring song."
+      },
+      {
+        "text": "Antonio Vivaldi made Spring, from The Four Seasons.",
+        "speak": "Antonio Vivaldi made Spring, from The Four Seasons."
+      },
+      {
+        "text": "Autumn, from The Four Seasons",
+        "speak": "Autumn, from The Four Seasons"
+      },
+      {
+        "text": "A lively harvest dance.",
+        "speak": "A lively harvest dance."
+      },
+      {
+        "text": "Antonio Vivaldi made Autumn, from The Four Seasons.",
+        "speak": "Antonio Vivaldi made Autumn, from The Four Seasons."
+      },
+      {
+        "text": "Meet Johann Sebastian Bach.",
+        "speak": "Meet Johann Sebastian Bach."
+      },
+      {
+        "text": "Bach",
+        "speak": "Bach"
+      },
+      {
+        "text": "Bach weaves musical lines together like a braid.",
+        "speak": "Bach weaves musical lines together like a braid."
+      },
+      {
+        "text": "Clear, ordered, and singing.",
+        "speak": "Clear, ordered, and singing."
+      },
+      {
+        "text": "You picked Bach.",
+        "speak": "You picked Bach."
+      },
+      {
+        "text": "Goldberg Variations, Aria",
+        "speak": "Goldberg Variations, Aria"
+      },
+      {
+        "text": "A gentle keyboard song.",
+        "speak": "A gentle keyboard song."
+      },
+      {
+        "text": "Johann Sebastian Bach made Goldberg Variations, Aria.",
+        "speak": "Johann Sebastian Bach made Goldberg Variations, Aria."
+      },
+      {
+        "text": "Goldberg Variations, Variation 1",
+        "speak": "Goldberg Variations, Variation 1"
+      },
+      {
+        "text": "The same song, now dancing.",
+        "speak": "The same song, now dancing."
+      },
+      {
+        "text": "Johann Sebastian Bach made Goldberg Variations, Variation 1.",
+        "speak": "Johann Sebastian Bach made Goldberg Variations, Variation 1."
+      },
+      {
+        "text": "Badinerie",
+        "speak": "Badinerie"
+      },
+      {
+        "text": "A light, playful flute tune.",
+        "speak": "A light, playful flute tune."
+      },
+      {
+        "text": "Johann Sebastian Bach made Badinerie.",
+        "speak": "Johann Sebastian Bach made Badinerie."
+      },
+      {
+        "text": "Jesu, Joy of Man's Desiring",
+        "speak": "Jesu, Joy of Man's Desiring"
+      },
+      {
+        "text": "A flowing line over a steady pulse.",
+        "speak": "A flowing line over a steady pulse."
+      },
+      {
+        "text": "Johann Sebastian Bach made Jesu, Joy of Man's Desiring.",
+        "speak": "Johann Sebastian Bach made Jesu, Joy of Man's Desiring."
+      },
+      {
+        "text": "Meet George Frideric Handel.",
+        "speak": "Meet George Frideric Handel."
+      },
+      {
+        "text": "Handel",
+        "speak": "Handel"
+      },
+      {
+        "text": "Handel writes grand, festive music with a royal feel.",
+        "speak": "Handel writes grand, festive music with a royal feel."
+      },
+      {
+        "text": "Festive, outdoor, and ceremonial.",
+        "speak": "Festive, outdoor, and ceremonial."
+      },
+      {
+        "text": "You picked Handel.",
+        "speak": "You picked Handel."
+      },
+      {
+        "text": "Water Music, Allegro",
+        "speak": "Water Music, Allegro"
+      },
+      {
+        "text": "Bright orchestral steps.",
+        "speak": "Bright orchestral steps."
+      },
+      {
+        "text": "George Frideric Handel made Water Music, Allegro.",
+        "speak": "George Frideric Handel made Water Music, Allegro."
+      },
+      {
+        "text": "Music for the Royal Fireworks, Overture",
+        "speak": "Music for the Royal Fireworks, Overture"
+      },
+      {
+        "text": "A grand outdoor opening with brass.",
+        "speak": "A grand outdoor opening with brass."
+      },
+      {
+        "text": "George Frideric Handel made Music for the Royal Fireworks, Overture.",
+        "speak": "George Frideric Handel made Music for the Royal Fireworks, Overture."
+      },
+      {
+        "text": "Messiah, Hallelujah Chorus",
+        "speak": "Messiah, Hallelujah Chorus"
+      },
+      {
+        "text": "A choir singing Hallelujah.",
+        "speak": "A choir singing Hallelujah."
+      },
+      {
+        "text": "George Frideric Handel made Messiah, Hallelujah Chorus.",
+        "speak": "George Frideric Handel made Messiah, Hallelujah Chorus."
+      },
+      {
+        "text": "Music for the Royal Fireworks, later passage",
+        "speak": "Music for the Royal Fireworks, later passage"
+      },
+      {
+        "text": "Festive brass and drums.",
+        "speak": "Festive brass and drums."
+      },
+      {
+        "text": "George Frideric Handel made Music for the Royal Fireworks, later passage.",
+        "speak": "George Frideric Handel made Music for the Royal Fireworks, later passage."
+      },
+      {
+        "text": "Meet Wolfgang Amadeus Mozart.",
+        "speak": "Meet Wolfgang Amadeus Mozart."
+      },
+      {
+        "text": "Mozart",
+        "speak": "Mozart"
+      },
+      {
+        "text": "Mozart writes clear, singing tunes that feel balanced and bright.",
+        "speak": "Mozart writes clear, singing tunes that feel balanced and bright."
+      },
+      {
+        "text": "Playful, elegant, and songlike.",
+        "speak": "Playful, elegant, and songlike."
+      },
+      {
+        "text": "Classical",
+        "speak": "Classical"
+      },
+      {
+        "text": "It is from the Classical.",
+        "speak": "It is from the Classical."
+      },
+      {
+        "text": "You picked Classical.",
+        "speak": "You picked Classical."
+      },
+      {
+        "text": "You picked Mozart.",
+        "speak": "You picked Mozart."
+      },
+      {
+        "text": "Eine kleine Nachtmusik, Allegro",
+        "speak": "Eine kleine Nachtmusik, Allegro"
+      },
+      {
+        "text": "A bright opening everyone knows.",
+        "speak": "A bright opening everyone knows."
+      },
+      {
+        "text": "Wolfgang Amadeus Mozart made Eine kleine Nachtmusik, Allegro.",
+        "speak": "Wolfgang Amadeus Mozart made Eine kleine Nachtmusik, Allegro."
+      },
+      {
+        "text": "Symphony No. 40, first movement",
+        "speak": "Symphony No. 40, first movement"
+      },
+      {
+        "text": "A restless, singing orchestral theme.",
+        "speak": "A restless, singing orchestral theme."
+      },
+      {
+        "text": "Wolfgang Amadeus Mozart made Symphony No. 40, first movement.",
+        "speak": "Wolfgang Amadeus Mozart made Symphony No. 40, first movement."
+      },
+      {
+        "text": "The Magic Flute, Overture",
+        "speak": "The Magic Flute, Overture"
+      },
+      {
+        "text": "A bright opera opening.",
+        "speak": "A bright opera opening."
+      },
+      {
+        "text": "Wolfgang Amadeus Mozart made The Magic Flute, Overture.",
+        "speak": "Wolfgang Amadeus Mozart made The Magic Flute, Overture."
+      },
+      {
+        "text": "The Marriage of Figaro, Overture",
+        "speak": "The Marriage of Figaro, Overture"
+      },
+      {
+        "text": "A quick, bustling opera opening.",
+        "speak": "A quick, bustling opera opening."
+      },
+      {
+        "text": "Wolfgang Amadeus Mozart made The Marriage of Figaro, Overture.",
+        "speak": "Wolfgang Amadeus Mozart made The Marriage of Figaro, Overture."
+      },
+      {
+        "text": "Meet Joseph Haydn.",
+        "speak": "Meet Joseph Haydn."
+      },
+      {
+        "text": "Haydn",
+        "speak": "Haydn"
+      },
+      {
+        "text": "Haydn writes witty tunes, with little surprises.",
+        "speak": "Haydn writes witty tunes, with little surprises."
+      },
+      {
+        "text": "Cheerful, with a wink.",
+        "speak": "Cheerful, with a wink."
+      },
+      {
+        "text": "You picked Haydn.",
+        "speak": "You picked Haydn."
+      },
+      {
+        "text": "Lark Quartet, first movement",
+        "speak": "Lark Quartet, first movement"
+      },
+      {
+        "text": "A high violin sings like a lark.",
+        "speak": "A high violin sings like a lark."
+      },
+      {
+        "text": "Joseph Haydn made Lark Quartet, first movement.",
+        "speak": "Joseph Haydn made Lark Quartet, first movement."
+      },
+      {
+        "text": "Symphony No. 87, first movement",
+        "speak": "Symphony No. 87, first movement"
+      },
+      {
+        "text": "A bright orchestral opening.",
+        "speak": "A bright orchestral opening."
+      },
+      {
+        "text": "Joseph Haydn made Symphony No. 87, first movement.",
+        "speak": "Joseph Haydn made Symphony No. 87, first movement."
+      },
+      {
+        "text": "Symphony No. 104, first movement",
+        "speak": "Symphony No. 104, first movement"
+      },
+      {
+        "text": "A grand London symphony opening.",
+        "speak": "A grand London symphony opening."
+      },
+      {
+        "text": "Joseph Haydn made Symphony No. 104, first movement.",
+        "speak": "Joseph Haydn made Symphony No. 104, first movement."
+      },
+      {
+        "text": "Clock Symphony, slow movement",
+        "speak": "Clock Symphony, slow movement"
+      },
+      {
+        "text": "A steady tick-tock under the tune.",
+        "speak": "A steady tick-tock under the tune."
+      },
+      {
+        "text": "Joseph Haydn made Clock Symphony, slow movement.",
+        "speak": "Joseph Haydn made Clock Symphony, slow movement."
+      },
+      {
+        "text": "Meet Ludwig van Beethoven.",
+        "speak": "Meet Ludwig van Beethoven."
+      },
+      {
+        "text": "Beethoven",
+        "speak": "Beethoven"
+      },
+      {
+        "text": "Beethoven uses big contrasts: a whisper, then thunder.",
+        "speak": "Beethoven uses big contrasts: a whisper, then thunder."
+      },
+      {
+        "text": "Bold, stormy, and unforgettable.",
+        "speak": "Bold, stormy, and unforgettable."
+      },
+      {
+        "text": "You picked Beethoven.",
+        "speak": "You picked Beethoven."
+      },
+      {
+        "text": "Symphony No. 5, opening",
+        "speak": "Symphony No. 5, opening"
+      },
+      {
+        "text": "The famous short-short-short-long knock.",
+        "speak": "The famous short-short-short-long knock."
+      },
+      {
+        "text": "Ludwig van Beethoven made Symphony No. 5, opening.",
+        "speak": "Ludwig van Beethoven made Symphony No. 5, opening."
+      },
+      {
+        "text": "Symphony No. 5, slow movement",
+        "speak": "Symphony No. 5, slow movement"
+      },
+      {
+        "text": "A warmer, singing middle.",
+        "speak": "A warmer, singing middle."
+      },
+      {
+        "text": "Ludwig van Beethoven made Symphony No. 5, slow movement.",
+        "speak": "Ludwig van Beethoven made Symphony No. 5, slow movement."
+      },
+      {
+        "text": "Egmont Overture",
+        "speak": "Egmont Overture"
+      },
+      {
+        "text": "A bold orchestral opening.",
+        "speak": "A bold orchestral opening."
+      },
+      {
+        "text": "Ludwig van Beethoven made Egmont Overture.",
+        "speak": "Ludwig van Beethoven made Egmont Overture."
+      },
+      {
+        "text": "Path\u00e9tique Sonata, first movement",
+        "speak": "Path\u00e9tique Sonata, first movement"
+      },
+      {
+        "text": "Stormy piano, then a rushing theme.",
+        "speak": "Stormy piano, then a rushing theme."
+      },
+      {
+        "text": "Ludwig van Beethoven made Path\u00e9tique Sonata, first movement.",
+        "speak": "Ludwig van Beethoven made Path\u00e9tique Sonata, first movement."
+      },
+      {
+        "text": "Meet Pyotr Ilyich Tchaikovsky.",
+        "speak": "Meet Pyotr Ilyich Tchaikovsky."
+      },
+      {
+        "text": "Tchaikovsky",
+        "speak": "Tchaikovsky"
+      },
+      {
+        "text": "Tchaikovsky writes sweeping, emotional melodies.",
+        "speak": "Tchaikovsky writes sweeping, emotional melodies."
+      },
+      {
+        "text": "Dramatic, tender, and grand.",
+        "speak": "Dramatic, tender, and grand."
+      },
+      {
+        "text": "You picked Tchaikovsky.",
+        "speak": "You picked Tchaikovsky."
+      },
+      {
+        "text": "Path\u00e9tique Symphony, first movement",
+        "speak": "Path\u00e9tique Symphony, first movement"
+      },
+      {
+        "text": "A dark, singing opening.",
+        "speak": "A dark, singing opening."
+      },
+      {
+        "text": "Pyotr Ilyich Tchaikovsky made Path\u00e9tique Symphony, first movement.",
+        "speak": "Pyotr Ilyich Tchaikovsky made Path\u00e9tique Symphony, first movement."
+      },
+      {
+        "text": "Swan Lake, Act II",
+        "speak": "Swan Lake, Act II"
+      },
+      {
+        "text": "A sweeping ballet scene by the lake.",
+        "speak": "A sweeping ballet scene by the lake."
+      },
+      {
+        "text": "Pyotr Ilyich Tchaikovsky made Swan Lake, Act II.",
+        "speak": "Pyotr Ilyich Tchaikovsky made Swan Lake, Act II."
+      },
+      {
+        "text": "The Nutcracker, Russian Dance",
+        "speak": "The Nutcracker, Russian Dance"
+      },
+      {
+        "text": "A quick, stamping dance.",
+        "speak": "A quick, stamping dance."
+      },
+      {
+        "text": "Pyotr Ilyich Tchaikovsky made The Nutcracker, Russian Dance.",
+        "speak": "Pyotr Ilyich Tchaikovsky made The Nutcracker, Russian Dance."
+      },
+      {
+        "text": "1812 Overture",
+        "speak": "1812 Overture"
+      },
+      {
+        "text": "A grand, festive orchestra.",
+        "speak": "A grand, festive orchestra."
+      },
+      {
+        "text": "Pyotr Ilyich Tchaikovsky made 1812 Overture.",
+        "speak": "Pyotr Ilyich Tchaikovsky made 1812 Overture."
+      },
+      {
+        "text": "Meet Claude Debussy.",
+        "speak": "Meet Claude Debussy."
+      },
+      {
+        "text": "Debussy",
+        "speak": "Debussy"
+      },
+      {
+        "text": "Debussy writes floating music, like moonlight or water.",
+        "speak": "Debussy writes floating music, like moonlight or water."
+      },
+      {
+        "text": "Misty, soft, and colorful.",
+        "speak": "Misty, soft, and colorful."
+      },
+      {
+        "text": "You picked Debussy.",
+        "speak": "You picked Debussy."
+      },
+      {
+        "text": "Clair de Lune",
+        "speak": "Clair de Lune"
+      },
+      {
+        "text": "Soft moonlight on piano.",
+        "speak": "Soft moonlight on piano."
+      },
+      {
+        "text": "Claude Debussy made Clair de Lune.",
+        "speak": "Claude Debussy made Clair de Lune."
+      },
+      {
+        "text": "Arabesque No. 1",
+        "speak": "Arabesque No. 1"
+      },
+      {
+        "text": "Rippling piano notes.",
+        "speak": "Rippling piano notes."
+      },
+      {
+        "text": "Claude Debussy made Arabesque No. 1.",
+        "speak": "Claude Debussy made Arabesque No. 1."
+      },
+      {
+        "text": "La Mer",
+        "speak": "La Mer"
+      },
+      {
+        "text": "Ocean waves rising and falling.",
+        "speak": "Ocean waves rising and falling."
+      },
+      {
+        "text": "Claude Debussy made La Mer.",
+        "speak": "Claude Debussy made La Mer."
+      },
+      {
+        "text": "The Snow Is Dancing, from Children's Corner",
+        "speak": "The Snow Is Dancing, from Children's Corner"
+      },
+      {
+        "text": "Soft piano notes like falling snow.",
+        "speak": "Soft piano notes like falling snow."
+      },
+      {
+        "text": "Claude Debussy made The Snow Is Dancing, from Children's Corner.",
+        "speak": "Claude Debussy made The Snow Is Dancing, from Children's Corner."
+      },
+      {
+        "text": "Meet Franz Schubert.",
+        "speak": "Meet Franz Schubert."
+      },
+      {
+        "text": "Schubert",
+        "speak": "Schubert"
+      },
+      {
+        "text": "Schubert writes songlike melodies that feel close and warm.",
+        "speak": "Schubert writes songlike melodies that feel close and warm."
+      },
+      {
+        "text": "Tender, friendly, and a little wistful.",
+        "speak": "Tender, friendly, and a little wistful."
+      },
+      {
+        "text": "Early Romantic",
+        "speak": "Early Romantic"
+      },
+      {
+        "text": "It is from the Early Romantic.",
+        "speak": "It is from the Early Romantic."
+      },
+      {
+        "text": "You picked Early Romantic.",
+        "speak": "You picked Early Romantic."
+      },
+      {
+        "text": "You picked Schubert.",
+        "speak": "You picked Schubert."
+      },
+      {
+        "text": "Ave Maria",
+        "speak": "Ave Maria"
+      },
+      {
+        "text": "A calm prayer-like song.",
+        "speak": "A calm prayer-like song."
+      },
+      {
+        "text": "Franz Schubert made Ave Maria.",
+        "speak": "Franz Schubert made Ave Maria."
+      },
+      {
+        "text": "Unfinished Symphony, first movement",
+        "speak": "Unfinished Symphony, first movement"
+      },
+      {
+        "text": "A quiet opening, then a singing theme.",
+        "speak": "A quiet opening, then a singing theme."
+      },
+      {
+        "text": "Franz Schubert made Unfinished Symphony, first movement.",
+        "speak": "Franz Schubert made Unfinished Symphony, first movement."
+      },
+      {
+        "text": "Impromptu in G-flat",
+        "speak": "Impromptu in G-flat"
+      },
+      {
+        "text": "Rippling piano like a gentle stream.",
+        "speak": "Rippling piano like a gentle stream."
+      },
+      {
+        "text": "Franz Schubert made Impromptu in G-flat.",
+        "speak": "Franz Schubert made Impromptu in G-flat."
+      },
+      {
+        "text": "Impromptu in C minor",
+        "speak": "Impromptu in C minor"
+      },
+      {
+        "text": "A bold piano march that turns songlike.",
+        "speak": "A bold piano march that turns songlike."
+      },
+      {
+        "text": "Franz Schubert made Impromptu in C minor.",
+        "speak": "Franz Schubert made Impromptu in C minor."
+      },
+      {
+        "text": "Meet Felix Mendelssohn.",
+        "speak": "Meet Felix Mendelssohn."
+      },
+      {
+        "text": "Mendelssohn",
+        "speak": "Mendelssohn"
+      },
+      {
+        "text": "Mendelssohn writes light, fairy-like tunes and bright orchestral pictures.",
+        "speak": "Mendelssohn writes light, fairy-like tunes and bright orchestral pictures."
+      },
+      {
+        "text": "Fairy sparkle, wedding joy, and sea air.",
+        "speak": "Fairy sparkle, wedding joy, and sea air."
+      },
+      {
+        "text": "You picked Mendelssohn.",
+        "speak": "You picked Mendelssohn."
+      },
+      {
+        "text": "A Midsummer Night's Dream, Overture",
+        "speak": "A Midsummer Night's Dream, Overture"
+      },
+      {
+        "text": "Fairy chords that open a magic forest.",
+        "speak": "Fairy chords that open a magic forest."
+      },
+      {
+        "text": "Felix Mendelssohn made A Midsummer Night's Dream, Overture.",
+        "speak": "Felix Mendelssohn made A Midsummer Night's Dream, Overture."
+      },
+      {
+        "text": "Wedding March",
+        "speak": "Wedding March"
+      },
+      {
+        "text": "The famous wedding march.",
+        "speak": "The famous wedding march."
+      },
+      {
+        "text": "Felix Mendelssohn made Wedding March.",
+        "speak": "Felix Mendelssohn made Wedding March."
+      },
+      {
+        "text": "Hebrides Overture",
+        "speak": "Hebrides Overture"
+      },
+      {
+        "text": "Waves and wind around a sea cave.",
+        "speak": "Waves and wind around a sea cave."
+      },
+      {
+        "text": "Felix Mendelssohn made Hebrides Overture.",
+        "speak": "Felix Mendelssohn made Hebrides Overture."
+      },
+      {
+        "text": "Spring Song",
+        "speak": "Spring Song"
+      },
+      {
+        "text": "A light piano song of spring.",
+        "speak": "A light piano song of spring."
+      },
+      {
+        "text": "Felix Mendelssohn made Spring Song.",
+        "speak": "Felix Mendelssohn made Spring Song."
+      },
+      {
+        "text": "Meet Fr\u00e9d\u00e9ric Chopin.",
+        "speak": "Meet Fr\u00e9d\u00e9ric Chopin."
+      },
+      {
+        "text": "Chopin",
+        "speak": "Chopin"
+      },
+      {
+        "text": "Chopin writes piano music that sings like a human voice.",
+        "speak": "Chopin writes piano music that sings like a human voice."
+      },
+      {
+        "text": "Night songs, waltzes, rain, and flying fingers.",
+        "speak": "Night songs, waltzes, rain, and flying fingers."
+      },
+      {
+        "text": "You picked Chopin.",
+        "speak": "You picked Chopin."
+      },
+      {
+        "text": "Nocturne in E-flat, Op. 9 No. 2",
+        "speak": "Nocturne in E-flat, Op. 9 No. 2"
+      },
+      {
+        "text": "A famous night song on piano.",
+        "speak": "A famous night song on piano."
+      },
+      {
+        "text": "Fr\u00e9d\u00e9ric Chopin made Nocturne in E-flat, Op. 9 No. 2.",
+        "speak": "Fr\u00e9d\u00e9ric Chopin made Nocturne in E-flat, Op. 9 No. 2."
+      },
+      {
+        "text": "Minute Waltz",
+        "speak": "Minute Waltz"
+      },
+      {
+        "text": "A quick, spinning waltz.",
+        "speak": "A quick, spinning waltz."
+      },
+      {
+        "text": "Fr\u00e9d\u00e9ric Chopin made Minute Waltz.",
+        "speak": "Fr\u00e9d\u00e9ric Chopin made Minute Waltz."
+      },
+      {
+        "text": "Raindrop Prelude",
+        "speak": "Raindrop Prelude"
+      },
+      {
+        "text": "A steady drip under a singing tune.",
+        "speak": "A steady drip under a singing tune."
+      },
+      {
+        "text": "Fr\u00e9d\u00e9ric Chopin made Raindrop Prelude.",
+        "speak": "Fr\u00e9d\u00e9ric Chopin made Raindrop Prelude."
+      },
+      {
+        "text": "Fantaisie-Impromptu",
+        "speak": "Fantaisie-Impromptu"
+      },
+      {
+        "text": "Rushing piano notes that never quite settle.",
+        "speak": "Rushing piano notes that never quite settle."
+      },
+      {
+        "text": "Fr\u00e9d\u00e9ric Chopin made Fantaisie-Impromptu.",
+        "speak": "Fr\u00e9d\u00e9ric Chopin made Fantaisie-Impromptu."
+      },
+      {
+        "text": "Meet Robert Schumann.",
+        "speak": "Meet Robert Schumann."
+      },
+      {
+        "text": "Schumann",
+        "speak": "Schumann"
+      },
+      {
+        "text": "Schumann writes short piano pieces with storybook feelings.",
+        "speak": "Schumann writes short piano pieces with storybook feelings."
+      },
+      {
+        "text": "Childhood scenes, daydreams, and warm songs.",
+        "speak": "Childhood scenes, daydreams, and warm songs."
+      },
+      {
+        "text": "You picked Schumann.",
+        "speak": "You picked Schumann."
+      },
+      {
+        "text": "Tr\u00e4umerei, from Kinderszenen",
+        "speak": "Tr\u00e4umerei, from Kinderszenen"
+      },
+      {
+        "text": "A dreamy piano reverie.",
+        "speak": "A dreamy piano reverie."
+      },
+      {
+        "text": "Robert Schumann made Tr\u00e4umerei, from Kinderszenen.",
+        "speak": "Robert Schumann made Tr\u00e4umerei, from Kinderszenen."
+      },
+      {
+        "text": "Arabeske",
+        "speak": "Arabeske"
+      },
+      {
+        "text": "A graceful piano piece that curves like a vine.",
+        "speak": "A graceful piano piece that curves like a vine."
+      },
+      {
+        "text": "Robert Schumann made Arabeske.",
+        "speak": "Robert Schumann made Arabeske."
+      },
+      {
+        "text": "Piano Concerto, first movement",
+        "speak": "Piano Concerto, first movement"
+      },
+      {
+        "text": "Orchestra and piano calling to each other.",
+        "speak": "Orchestra and piano calling to each other."
+      },
+      {
+        "text": "Robert Schumann made Piano Concerto, first movement.",
+        "speak": "Robert Schumann made Piano Concerto, first movement."
+      },
+      {
+        "text": "Happiness, from Kinderszenen",
+        "speak": "Happiness, from Kinderszenen"
+      },
+      {
+        "text": "A bright little piano smile.",
+        "speak": "A bright little piano smile."
+      },
+      {
+        "text": "Robert Schumann made Happiness, from Kinderszenen.",
+        "speak": "Robert Schumann made Happiness, from Kinderszenen."
+      },
+      {
+        "text": "Meet Franz Liszt.",
+        "speak": "Meet Franz Liszt."
+      },
+      {
+        "text": "Liszt",
+        "speak": "Liszt"
+      },
+      {
+        "text": "Liszt writes showy piano music with thunder and sparkle.",
+        "speak": "Liszt writes showy piano music with thunder and sparkle."
+      },
+      {
+        "text": "Dreams, Hungarian fire, bells, and sighs.",
+        "speak": "Dreams, Hungarian fire, bells, and sighs."
+      },
+      {
+        "text": "You picked Liszt.",
+        "speak": "You picked Liszt."
+      },
+      {
+        "text": "Liebestraum No. 3",
+        "speak": "Liebestraum No. 3"
+      },
+      {
+        "text": "A famous love-dream melody.",
+        "speak": "A famous love-dream melody."
+      },
+      {
+        "text": "Franz Liszt made Liebestraum No. 3.",
+        "speak": "Franz Liszt made Liebestraum No. 3."
+      },
+      {
+        "text": "Hungarian Rhapsody No. 2",
+        "speak": "Hungarian Rhapsody No. 2"
+      },
+      {
+        "text": "A proud opening that turns into a dance.",
+        "speak": "A proud opening that turns into a dance."
+      },
+      {
+        "text": "Franz Liszt made Hungarian Rhapsody No. 2.",
+        "speak": "Franz Liszt made Hungarian Rhapsody No. 2."
+      },
+      {
+        "text": "La Campanella",
+        "speak": "La Campanella"
+      },
+      {
+        "text": "High piano notes like little bells.",
+        "speak": "High piano notes like little bells."
+      },
+      {
+        "text": "Franz Liszt made La Campanella.",
+        "speak": "Franz Liszt made La Campanella."
+      },
+      {
+        "text": "Un Sospiro",
+        "speak": "Un Sospiro"
+      },
+      {
+        "text": "A sighing piano song.",
+        "speak": "A sighing piano song."
+      },
+      {
+        "text": "Franz Liszt made Un Sospiro.",
+        "speak": "Franz Liszt made Un Sospiro."
+      },
+      {
+        "text": "Meet Giuseppe Verdi.",
+        "speak": "Meet Giuseppe Verdi."
+      },
+      {
+        "text": "Verdi",
+        "speak": "Verdi"
+      },
+      {
+        "text": "Verdi writes big opera tunes you can remember after one listen.",
+        "speak": "Verdi writes big opera tunes you can remember after one listen."
+      },
+      {
+        "text": "Triumph, work songs, charm, and longing.",
+        "speak": "Triumph, work songs, charm, and longing."
+      },
+      {
+        "text": "You picked Verdi.",
+        "speak": "You picked Verdi."
+      },
+      {
+        "text": "Triumphal March from Aida",
+        "speak": "Triumphal March from Aida"
+      },
+      {
+        "text": "A grand parade with trumpets.",
+        "speak": "A grand parade with trumpets."
+      },
+      {
+        "text": "Giuseppe Verdi made Triumphal March from Aida.",
+        "speak": "Giuseppe Verdi made Triumphal March from Aida."
+      },
+      {
+        "text": "Anvil Chorus",
+        "speak": "Anvil Chorus"
+      },
+      {
+        "text": "Singers keeping time like hammers.",
+        "speak": "Singers keeping time like hammers."
+      },
+      {
+        "text": "Giuseppe Verdi made Anvil Chorus.",
+        "speak": "Giuseppe Verdi made Anvil Chorus."
+      },
+      {
+        "text": "La donna \u00e8 mobile",
+        "speak": "La donna \u00e8 mobile"
+      },
+      {
+        "text": "A light, catchy opera song.",
+        "speak": "A light, catchy opera song."
+      },
+      {
+        "text": "Giuseppe Verdi made La donna \u00e8 mobile.",
+        "speak": "Giuseppe Verdi made La donna \u00e8 mobile."
+      },
+      {
+        "text": "Va, pensiero",
+        "speak": "Va, pensiero"
+      },
+      {
+        "text": "A chorus remembering home.",
+        "speak": "A chorus remembering home."
+      },
+      {
+        "text": "Giuseppe Verdi made Va, pensiero.",
+        "speak": "Giuseppe Verdi made Va, pensiero."
+      },
+      {
+        "text": "Meet Richard Wagner.",
+        "speak": "Meet Richard Wagner."
+      },
+      {
+        "text": "Wagner",
+        "speak": "Wagner"
+      },
+      {
+        "text": "Wagner writes huge orchestral waves and famous opera themes.",
+        "speak": "Wagner writes huge orchestral waves and famous opera themes."
+      },
+      {
+        "text": "Heroic rides, weddings, and shining preludes.",
+        "speak": "Heroic rides, weddings, and shining preludes."
+      },
+      {
+        "text": "You picked Wagner.",
+        "speak": "You picked Wagner."
+      },
+      {
+        "text": "Ride of the Valkyries",
+        "speak": "Ride of the Valkyries"
+      },
+      {
+        "text": "A galloping ride through the sky.",
+        "speak": "A galloping ride through the sky."
+      },
+      {
+        "text": "Richard Wagner made Ride of the Valkyries.",
+        "speak": "Richard Wagner made Ride of the Valkyries."
+      },
+      {
+        "text": "Bridal Chorus",
+        "speak": "Bridal Chorus"
+      },
+      {
+        "text": "The famous here-comes-the-bride tune.",
+        "speak": "The famous here-comes-the-bride tune."
+      },
+      {
+        "text": "Richard Wagner made Bridal Chorus.",
+        "speak": "Richard Wagner made Bridal Chorus."
+      },
+      {
+        "text": "Tannh\u00e4user Overture",
+        "speak": "Tannh\u00e4user Overture"
+      },
+      {
+        "text": "A solemn pilgrims' song that grows grand.",
+        "speak": "A solemn pilgrims' song that grows grand."
+      },
+      {
+        "text": "Richard Wagner made Tannh\u00e4user Overture.",
+        "speak": "Richard Wagner made Tannh\u00e4user Overture."
+      },
+      {
+        "text": "Die Meistersinger Prelude",
+        "speak": "Die Meistersinger Prelude"
+      },
+      {
+        "text": "A bright, proud orchestral opening.",
+        "speak": "A bright, proud orchestral opening."
+      },
+      {
+        "text": "Richard Wagner made Die Meistersinger Prelude.",
+        "speak": "Richard Wagner made Die Meistersinger Prelude."
+      },
+      {
+        "text": "Meet Johannes Brahms.",
+        "speak": "Meet Johannes Brahms."
+      },
+      {
+        "text": "Brahms",
+        "speak": "Brahms"
+      },
+      {
+        "text": "Brahms writes warm, hearty tunes with a folk-song heart.",
+        "speak": "Brahms writes warm, hearty tunes with a folk-song heart."
+      },
+      {
+        "text": "Hungarian fire, bedtime, waltz, and autumn song.",
+        "speak": "Hungarian fire, bedtime, waltz, and autumn song."
+      },
+      {
+        "text": "You picked Brahms.",
+        "speak": "You picked Brahms."
+      },
+      {
+        "text": "Hungarian Dance No. 5",
+        "speak": "Hungarian Dance No. 5"
+      },
+      {
+        "text": "A fiery dance everyone knows.",
+        "speak": "A fiery dance everyone knows."
+      },
+      {
+        "text": "Johannes Brahms made Hungarian Dance No. 5.",
+        "speak": "Johannes Brahms made Hungarian Dance No. 5."
+      },
+      {
+        "text": "Lullaby (Wiegenlied)",
+        "speak": "Lullaby (Wiegenlied)"
+      },
+      {
+        "text": "A gentle good-night song.",
+        "speak": "A gentle good-night song."
+      },
+      {
+        "text": "Johannes Brahms made Lullaby (Wiegenlied).",
+        "speak": "Johannes Brahms made Lullaby (Wiegenlied)."
+      },
+      {
+        "text": "Waltz in A-flat",
+        "speak": "Waltz in A-flat"
+      },
+      {
+        "text": "A sweet piano waltz.",
+        "speak": "A sweet piano waltz."
+      },
+      {
+        "text": "Johannes Brahms made Waltz in A-flat.",
+        "speak": "Johannes Brahms made Waltz in A-flat."
+      },
+      {
+        "text": "Symphony No. 3, third movement",
+        "speak": "Symphony No. 3, third movement"
+      },
+      {
+        "text": "A warm orchestral song.",
+        "speak": "A warm orchestral song."
+      },
+      {
+        "text": "Johannes Brahms made Symphony No. 3, third movement.",
+        "speak": "Johannes Brahms made Symphony No. 3, third movement."
+      },
+      {
+        "text": "Meet Camille Saint-Sa\u00ebns.",
+        "speak": "Meet Camille Saint-Sa\u00ebns."
+      },
+      {
+        "text": "Saint-Sa\u00ebns",
+        "speak": "Saint-Sa\u00ebns"
+      },
+      {
+        "text": "Saint-Sa\u00ebns writes animal pictures in music, plus a spooky dance.",
+        "speak": "Saint-Sa\u00ebns writes animal pictures in music, plus a spooky dance."
+      },
+      {
+        "text": "Swans, fish tanks, fossils, and midnight fun.",
+        "speak": "Swans, fish tanks, fossils, and midnight fun."
+      },
+      {
+        "text": "You picked Saint-Sa\u00ebns.",
+        "speak": "You picked Saint-Sa\u00ebns."
+      },
+      {
+        "text": "The Swan",
+        "speak": "The Swan"
+      },
+      {
+        "text": "A cello gliding like a swan.",
+        "speak": "A cello gliding like a swan."
+      },
+      {
+        "text": "Camille Saint-Sa\u00ebns made The Swan.",
+        "speak": "Camille Saint-Sa\u00ebns made The Swan."
+      },
+      {
+        "text": "Aquarium",
+        "speak": "Aquarium"
+      },
+      {
+        "text": "Shimmering notes like fish in water.",
+        "speak": "Shimmering notes like fish in water."
+      },
+      {
+        "text": "Camille Saint-Sa\u00ebns made Aquarium.",
+        "speak": "Camille Saint-Sa\u00ebns made Aquarium."
+      },
+      {
+        "text": "Fossils",
+        "speak": "Fossils"
+      },
+      {
+        "text": "Clacking bones and a xylophone.",
+        "speak": "Clacking bones and a xylophone."
+      },
+      {
+        "text": "Camille Saint-Sa\u00ebns made Fossils.",
+        "speak": "Camille Saint-Sa\u00ebns made Fossils."
+      },
+      {
+        "text": "Danse Macabre",
+        "speak": "Danse Macabre"
+      },
+      {
+        "text": "A midnight violin dance.",
+        "speak": "A midnight violin dance."
+      },
+      {
+        "text": "Camille Saint-Sa\u00ebns made Danse Macabre.",
+        "speak": "Camille Saint-Sa\u00ebns made Danse Macabre."
+      },
+      {
+        "text": "Meet Modest Mussorgsky.",
+        "speak": "Meet Modest Mussorgsky."
+      },
+      {
+        "text": "Mussorgsky",
+        "speak": "Mussorgsky"
+      },
+      {
+        "text": "Mussorgsky writes musical pictures of walks, chicks, gates, and night.",
+        "speak": "Mussorgsky writes musical pictures of walks, chicks, gates, and night."
+      },
+      {
+        "text": "Gallery walks, tiny chicks, great gates, and wild night.",
+        "speak": "Gallery walks, tiny chicks, great gates, and wild night."
+      },
+      {
+        "text": "You picked Mussorgsky.",
+        "speak": "You picked Mussorgsky."
+      },
+      {
+        "text": "Promenade",
+        "speak": "Promenade"
+      },
+      {
+        "text": "A walking theme through a picture gallery.",
+        "speak": "A walking theme through a picture gallery."
+      },
+      {
+        "text": "Modest Mussorgsky made Promenade.",
+        "speak": "Modest Mussorgsky made Promenade."
+      },
+      {
+        "text": "Ballet of the Unhatched Chicks",
+        "speak": "Ballet of the Unhatched Chicks"
+      },
+      {
+        "text": "Tiny pecking notes like chicks.",
+        "speak": "Tiny pecking notes like chicks."
+      },
+      {
+        "text": "Modest Mussorgsky made Ballet of the Unhatched Chicks.",
+        "speak": "Modest Mussorgsky made Ballet of the Unhatched Chicks."
+      },
+      {
+        "text": "The Great Gate of Kiev",
+        "speak": "The Great Gate of Kiev"
+      },
+      {
+        "text": "A huge, proud gate in music.",
+        "speak": "A huge, proud gate in music."
+      },
+      {
+        "text": "Modest Mussorgsky made The Great Gate of Kiev.",
+        "speak": "Modest Mussorgsky made The Great Gate of Kiev."
+      },
+      {
+        "text": "Night on Bald Mountain",
+        "speak": "Night on Bald Mountain"
+      },
+      {
+        "text": "A wild night storm of sound.",
+        "speak": "A wild night storm of sound."
+      },
+      {
+        "text": "Modest Mussorgsky made Night on Bald Mountain.",
+        "speak": "Modest Mussorgsky made Night on Bald Mountain."
+      },
+      {
+        "text": "Meet Anton\u00edn Dvo\u0159\u00e1k.",
+        "speak": "Meet Anton\u00edn Dvo\u0159\u00e1k."
+      },
+      {
+        "text": "Dvo\u0159\u00e1k",
+        "speak": "Dvo\u0159\u00e1k"
+      },
+      {
+        "text": "Dvo\u0159\u00e1k writes folk-like tunes with a New World longing.",
+        "speak": "Dvo\u0159\u00e1k writes folk-like tunes with a New World longing."
+      },
+      {
+        "text": "Homesick song, triumph, humor, and village dance.",
+        "speak": "Homesick song, triumph, humor, and village dance."
+      },
+      {
+        "text": "You picked Dvo\u0159\u00e1k.",
+        "speak": "You picked Dvo\u0159\u00e1k."
+      },
+      {
+        "text": "New World Symphony, Largo",
+        "speak": "New World Symphony, Largo"
+      },
+      {
+        "text": "The famous going-home song.",
+        "speak": "The famous going-home song."
+      },
+      {
+        "text": "Anton\u00edn Dvo\u0159\u00e1k made New World Symphony, Largo.",
+        "speak": "Anton\u00edn Dvo\u0159\u00e1k made New World Symphony, Largo."
+      },
+      {
+        "text": "New World Symphony, Finale",
+        "speak": "New World Symphony, Finale"
+      },
+      {
+        "text": "A bold orchestral ending.",
+        "speak": "A bold orchestral ending."
+      },
+      {
+        "text": "Anton\u00edn Dvo\u0159\u00e1k made New World Symphony, Finale.",
+        "speak": "Anton\u00edn Dvo\u0159\u00e1k made New World Symphony, Finale."
+      },
+      {
+        "text": "Humoresque",
+        "speak": "Humoresque"
+      },
+      {
+        "text": "A smiling, bouncing tune.",
+        "speak": "A smiling, bouncing tune."
+      },
+      {
+        "text": "Anton\u00edn Dvo\u0159\u00e1k made Humoresque.",
+        "speak": "Anton\u00edn Dvo\u0159\u00e1k made Humoresque."
+      },
+      {
+        "text": "Slavonic Dance No. 2",
+        "speak": "Slavonic Dance No. 2"
+      },
+      {
+        "text": "A lively village dance.",
+        "speak": "A lively village dance."
+      },
+      {
+        "text": "Anton\u00edn Dvo\u0159\u00e1k made Slavonic Dance No. 2.",
+        "speak": "Anton\u00edn Dvo\u0159\u00e1k made Slavonic Dance No. 2."
+      },
+      {
+        "text": "Meet Edvard Grieg.",
+        "speak": "Meet Edvard Grieg."
+      },
+      {
+        "text": "Grieg",
+        "speak": "Grieg"
+      },
+      {
+        "text": "Grieg writes northern pictures: morning, caves, dances, and piano storms.",
+        "speak": "Grieg writes northern pictures: morning, caves, dances, and piano storms."
+      },
+      {
+        "text": "Sunrise, mountain halls, gentle dance, and piano thunder.",
+        "speak": "Sunrise, mountain halls, gentle dance, and piano thunder."
+      },
+      {
+        "text": "You picked Grieg.",
+        "speak": "You picked Grieg."
+      },
+      {
+        "text": "Morning Mood",
+        "speak": "Morning Mood"
+      },
+      {
+        "text": "Sunrise music from Peer Gynt.",
+        "speak": "Sunrise music from Peer Gynt."
+      },
+      {
+        "text": "Edvard Grieg made Morning Mood.",
+        "speak": "Edvard Grieg made Morning Mood."
+      },
+      {
+        "text": "In the Hall of the Mountain King",
+        "speak": "In the Hall of the Mountain King"
+      },
+      {
+        "text": "A sneaky theme that grows faster and louder.",
+        "speak": "A sneaky theme that grows faster and louder."
+      },
+      {
+        "text": "Edvard Grieg made In the Hall of the Mountain King.",
+        "speak": "Edvard Grieg made In the Hall of the Mountain King."
+      },
+      {
+        "text": "Anitra's Dance",
+        "speak": "Anitra's Dance"
+      },
+      {
+        "text": "A light, swaying dance.",
+        "speak": "A light, swaying dance."
+      },
+      {
+        "text": "Edvard Grieg made Anitra's Dance.",
+        "speak": "Edvard Grieg made Anitra's Dance."
+      },
+      {
+        "text": "Piano Concerto in A minor",
+        "speak": "Piano Concerto in A minor"
+      },
+      {
+        "text": "A famous piano-and-orchestra opening.",
+        "speak": "A famous piano-and-orchestra opening."
+      },
+      {
+        "text": "Edvard Grieg made Piano Concerto in A minor.",
+        "speak": "Edvard Grieg made Piano Concerto in A minor."
+      },
+      {
+        "text": "Meet Sergei Rachmaninoff.",
+        "speak": "Meet Sergei Rachmaninoff."
+      },
+      {
+        "text": "Rachmaninoff",
+        "speak": "Rachmaninoff"
+      },
+      {
+        "text": "Rachmaninoff writes big piano chords and long, singing melodies.",
+        "speak": "Rachmaninoff writes big piano chords and long, singing melodies."
+      },
+      {
+        "text": "Bells, passion, dark preludes, and wordless song.",
+        "speak": "Bells, passion, dark preludes, and wordless song."
+      },
+      {
+        "text": "Late Romantic",
+        "speak": "Late Romantic"
+      },
+      {
+        "text": "It is from the Late Romantic.",
+        "speak": "It is from the Late Romantic."
+      },
+      {
+        "text": "You picked Late Romantic.",
+        "speak": "You picked Late Romantic."
+      },
+      {
+        "text": "You picked Rachmaninoff.",
+        "speak": "You picked Rachmaninoff."
+      },
+      {
+        "text": "Piano Concerto No. 2",
+        "speak": "Piano Concerto No. 2"
+      },
+      {
+        "text": "Deep piano bells, then a huge theme.",
+        "speak": "Deep piano bells, then a huge theme."
+      },
+      {
+        "text": "Sergei Rachmaninoff made Piano Concerto No. 2.",
+        "speak": "Sergei Rachmaninoff made Piano Concerto No. 2."
+      },
+      {
+        "text": "Prelude in C-sharp minor",
+        "speak": "Prelude in C-sharp minor"
+      },
+      {
+        "text": "Three heavy chords like bells.",
+        "speak": "Three heavy chords like bells."
+      },
+      {
+        "text": "Sergei Rachmaninoff made Prelude in C-sharp minor.",
+        "speak": "Sergei Rachmaninoff made Prelude in C-sharp minor."
+      },
+      {
+        "text": "Vocalise",
+        "speak": "Vocalise"
+      },
+      {
+        "text": "A wordless song on violin.",
+        "speak": "A wordless song on violin."
+      },
+      {
+        "text": "Sergei Rachmaninoff made Vocalise.",
+        "speak": "Sergei Rachmaninoff made Vocalise."
+      },
+      {
+        "text": "Piano Concerto No. 1",
+        "speak": "Piano Concerto No. 1"
+      },
+      {
+        "text": "A bold piano-and-orchestra opening.",
+        "speak": "A bold piano-and-orchestra opening."
+      },
+      {
+        "text": "Sergei Rachmaninoff made Piano Concerto No. 1.",
+        "speak": "Sergei Rachmaninoff made Piano Concerto No. 1."
+      },
+      {
+        "text": "Meet Maurice Ravel.",
+        "speak": "Meet Maurice Ravel."
+      },
+      {
+        "text": "Ravel",
+        "speak": "Ravel"
+      },
+      {
+        "text": "Ravel writes shimmering color, a growing snare drum, and fairy tales.",
+        "speak": "Ravel writes shimmering color, a growing snare drum, and fairy tales."
+      },
+      {
+        "text": "Bol\u00e9ro rhythm, quiet pavane, bedtime tales, and fountains.",
+        "speak": "Bol\u00e9ro rhythm, quiet pavane, bedtime tales, and fountains."
+      },
+      {
+        "text": "You picked Ravel.",
+        "speak": "You picked Ravel."
+      },
+      {
+        "text": "Bol\u00e9ro",
+        "speak": "Bol\u00e9ro"
+      },
+      {
+        "text": "A snare drum that never stops.",
+        "speak": "A snare drum that never stops."
+      },
+      {
+        "text": "Maurice Ravel made Bol\u00e9ro.",
+        "speak": "Maurice Ravel made Bol\u00e9ro."
+      },
+      {
+        "text": "Pavane for a Dead Princess",
+        "speak": "Pavane for a Dead Princess"
+      },
+      {
+        "text": "A slow, noble dance.",
+        "speak": "A slow, noble dance."
+      },
+      {
+        "text": "Maurice Ravel made Pavane for a Dead Princess.",
+        "speak": "Maurice Ravel made Pavane for a Dead Princess."
+      },
+      {
+        "text": "Mother Goose Suite",
+        "speak": "Mother Goose Suite"
+      },
+      {
+        "text": "A gentle fairy-tale pavane.",
+        "speak": "A gentle fairy-tale pavane."
+      },
+      {
+        "text": "Maurice Ravel made Mother Goose Suite.",
+        "speak": "Maurice Ravel made Mother Goose Suite."
+      },
+      {
+        "text": "Jeux d'eau",
+        "speak": "Jeux d'eau"
+      },
+      {
+        "text": "Piano notes like splashing water.",
+        "speak": "Piano notes like splashing water."
+      },
+      {
+        "text": "Maurice Ravel made Jeux d'eau.",
+        "speak": "Maurice Ravel made Jeux d'eau."
+      },
+      {
+        "text": "You found 0 of 6.",
+        "speak": "You found 0 of 6."
+      },
+      {
+        "text": "You found 1 of 6.",
+        "speak": "You found 1 of 6."
+      },
+      {
+        "text": "You found 2 of 6.",
+        "speak": "You found 2 of 6."
+      },
+      {
+        "text": "You found 3 of 6.",
+        "speak": "You found 3 of 6."
+      },
+      {
+        "text": "You found 4 of 6.",
+        "speak": "You found 4 of 6."
+      },
+      {
+        "text": "You found 5 of 6.",
+        "speak": "You found 5 of 6."
+      },
+      {
+        "text": "You found 6 of 6.",
+        "speak": "You found 6 of 6."
+      },
+      {
+        "text": "You found 0 of 7.",
+        "speak": "You found 0 of 7."
+      },
+      {
+        "text": "You found 1 of 7.",
+        "speak": "You found 1 of 7."
+      },
+      {
+        "text": "You found 2 of 7.",
+        "speak": "You found 2 of 7."
+      },
+      {
+        "text": "You found 3 of 7.",
+        "speak": "You found 3 of 7."
+      },
+      {
+        "text": "You found 4 of 7.",
+        "speak": "You found 4 of 7."
+      },
+      {
+        "text": "You found 5 of 7.",
+        "speak": "You found 5 of 7."
+      },
+      {
+        "text": "You found 6 of 7.",
+        "speak": "You found 6 of 7."
+      },
+      {
+        "text": "You found 7 of 7.",
+        "speak": "You found 7 of 7."
+      },
+      {
+        "text": "You found 0 of 8.",
+        "speak": "You found 0 of 8."
+      },
+      {
+        "text": "You found 1 of 8.",
+        "speak": "You found 1 of 8."
+      },
+      {
+        "text": "You found 2 of 8.",
+        "speak": "You found 2 of 8."
+      },
+      {
+        "text": "You found 3 of 8.",
+        "speak": "You found 3 of 8."
+      },
+      {
+        "text": "You found 4 of 8.",
+        "speak": "You found 4 of 8."
+      },
+      {
+        "text": "You found 5 of 8.",
+        "speak": "You found 5 of 8."
+      },
+      {
+        "text": "You found 6 of 8.",
+        "speak": "You found 6 of 8."
+      },
+      {
+        "text": "You found 7 of 8.",
+        "speak": "You found 7 of 8."
+      },
+      {
+        "text": "You found 8 of 8.",
+        "speak": "You found 8 of 8."
+      }
+    ]
+  }
+}

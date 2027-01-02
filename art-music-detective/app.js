@@ -175,7 +175,10 @@
   }
 
   function narrate(text, done) {
-    const line = String(text || "").replace(/\s+/g, " ").trim();
+    const parts = Array.isArray(text)
+      ? text.map(function (part) { return String(part || "").replace(/\s+/g, " ").trim(); }).filter(Boolean)
+      : [String(text || "").replace(/\s+/g, " ").trim()].filter(Boolean);
+    const line = parts.join(" ");
     setCurrentSay(line);
     updateVoiceChrome();
     if (!line) {
@@ -194,7 +197,7 @@
       resumeHeldMusic();
       if (typeof done === "function") done();
     }
-    SPEECH.speak(line, finish);
+    SPEECH.speak(parts, finish);
     setTimeout(finish, Math.max(4500, line.length * 90));
   }
 
@@ -426,11 +429,11 @@
     if (introImg) introImg.addEventListener("load", fitSession);
     fitSession();
     const look = state.mode === "art" ? (work.look || "") : (work.listen || "");
-    let line = "Meet " + maker.name + ". " + maker.sayClue + " " + work.title + ". " + look;
+    let line = ["Meet " + maker.name + ".", maker.sayClue, work.title, look];
     if (state.pendingLevelSay) {
       const info = levelInfo();
       const kind = state.mode === "art" ? "Art" : "Music";
-      line = kind + ". " + ((info && info.say) || "") + " " + line;
+      line = [kind + ".", (info && info.say) || ""].concat(line);
       state.pendingLevelSay = false;
     }
     const introAt = state.introIndex;
@@ -572,18 +575,17 @@
     const makerOk = state.picked === maker.id;
     const periodOk = !info.periods || state.pickedPeriod === maker.period;
     const ok = makerOk && periodOk;
-    let line = ok ? "Yes! " : "Look again. ";
-    line += maker.name + " made " + q.work.title + ".";
+    const parts = [ok ? "Yes!" : "Look again.", maker.name + " made " + q.work.title + "."];
     if (info.periods) {
-      line += " It is from the " + maker.period + ".";
+      parts.push("It is from the " + maker.period + ".");
       if (state.pickedPeriod && state.pickedPeriod !== maker.period) {
-        line += " You picked " + state.pickedPeriod + ".";
+        parts.push("You picked " + state.pickedPeriod + ".");
       }
     }
     const pickedMaker = makerById(state.picked);
-    if (pickedMaker && state.picked !== maker.id) line += " You picked " + pickedMaker.short + ".";
-    line += " " + (maker.sayClue || maker.clue);
-    return line;
+    if (pickedMaker && state.picked !== maker.id) parts.push("You picked " + pickedMaker.short + ".");
+    parts.push(maker.sayClue || maker.clue);
+    return parts;
   }
 
   function maybePlayQuizClip(q, qAt) {
@@ -599,7 +601,7 @@
       return;
     }
     if (periodStep) {
-      narrate("Which period? " + state.periodIds.join(", ") + ".");
+      narrate(["Which period?"].concat(state.periodIds));
       return;
     }
     if (state.justOpenedClue) {
@@ -607,10 +609,10 @@
       narrateThen(maker.sayClue || maker.clue, function () { maybePlayQuizClip(q, qAt); });
       return;
     }
-    let line = ask;
+    const line = [ask];
     const clue = clueSpeech(maker, info);
-    if (clue) line += " " + clue;
-    line += " " + choiceSpeech(choices);
+    if (clue) line.push(clue);
+    choices.forEach(function (ch) { line.push(ch.short); });
     narrateThen(line, function () { maybePlayQuizClip(q, qAt); });
   }
 
@@ -653,7 +655,7 @@
       "</div>";
     sfxGood();
     const total = state.asked || state.questions.length;
-    narrate("You finished. You found " + state.score + " of " + total + ". Play again, or choose something new.");
+    narrate(["You finished.", "You found " + state.score + " of " + total + ".", "Play again, or choose something new."]);
   }
 
   function renderLook() {
