@@ -92,6 +92,72 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "paris-builders",
+      "slug": "paris-builders/",
+      "title": "Build the Eiffel Tower & Notre-Dame",
+      "summary": "Snap iron lattice to raise the Eiffel Tower, fill Notre-Dame's rose window with colored glass, and notice how both landmarks are symmetrical.",
+      "month": 5,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "month",
+      "strand": "France",
+      "addedOrder": 49,
+      "added": "2027-01-02",
+      "icon": "🗼",
+      "img": "paris-builders/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "paris-builders/"
+    },
+    {
+      "id": "st-lawrence-canoe",
+      "slug": "st-lawrence-canoe/",
+      "title": "Canoe the St. Lawrence",
+      "summary": "Pack a birchbark canoe, paddle with Cartier and Champlain, spot beavers, moose, loons, and maples, and travel the river through the seasons.",
+      "month": 5,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "month",
+      "strand": "Canada",
+      "addedOrder": 48,
+      "added": "2027-01-02",
+      "icon": "🛶",
+      "img": "st-lawrence-canoe/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "st-lawrence-canoe/"
+    },
+    {
+      "id": "swiss-alps",
+      "slug": "swiss-alps/",
+      "title": "The Swiss Alps & William Tell",
+      "summary": "Explore alpine valleys, hear alphorn echoes, meet the cantons of 1291, and play the gentle legend of William Tell.",
+      "month": 5,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "month",
+      "strand": "Switzerland",
+      "addedOrder": 47,
+      "added": "2027-01-02",
+      "icon": "🏔️",
+      "img": "swiss-alps/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "swiss-alps/"
+    },
+    {
       "id": "paul-revere",
       "slug": "paul-revere/",
       "title": "Paul Revere's Midnight Ride",
