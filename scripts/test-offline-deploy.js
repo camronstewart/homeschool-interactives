@@ -211,6 +211,7 @@ async function main() {
       assert(pack.files.indexOf(file) !== -1, item.id + " deployment list omitted " + file);
     }
     assert(pack.files.indexOf("site-home.js") !== -1, item.id + " omitted shared site-home.js");
+    assert(pack.files.indexOf("native-speech.js") !== -1, item.id + " omitted shared native-speech.js");
   }
   for (const item of catalog.printables) {
     assert(manifest.items[item.id].files.indexOf(item.href) !== -1, item.id + " omitted its PDF");
@@ -246,7 +247,7 @@ async function main() {
     assert(state && state.status === "complete", "novel-lab download did not complete");
     for (const file of needed) {
       const cached = await page.evaluate(async (path) => {
-        const cache = await caches.open("shr-files-v1");
+        const cache = await caches.open("shr-files-v2");
         const hit = await cache.match(new URL(path, location.href).href);
         return !!(hit && hit.ok);
       }, file);

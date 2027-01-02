@@ -5,7 +5,8 @@
   "scripts": {
     "build:offline-manifest": "node scripts/build-offline-manifest.js",
     "test:offline": "node scripts/test-offline-downloads.js",
-    "test:deploy": "node scripts/test-offline-deploy.js"
+    "test:deploy": "node scripts/test-offline-deploy.js",
+    "test:speech": "node scripts/test-native-speech.js"
   },
   "devDependencies": {
     "puppeteer-core": "^24.15.0"

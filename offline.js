@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  const FILE_CACHE = "shr-files-v1";
-  const SHELL_CACHE = "shr-shell-v1";
+  const FILE_CACHE = "shr-files-v2";
+  const SHELL_CACHE = "shr-shell-v2";
   const STATE_KEY = "shr-offline-packs";
   const CONCURRENCY = 3;
 

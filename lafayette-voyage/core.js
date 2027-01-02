@@ -4,16 +4,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 function onTap(el, fn) {
-  if (!el) return;
-  let sx = 0, sy = 0, id = null;
-  el.addEventListener('pointerdown', e => { id = e.pointerId; sx = e.clientX; sy = e.clientY; });
-  el.addEventListener('pointerup', e => {
-    if (e.pointerId !== id) return;
-    id = null;
-    if (Math.hypot(e.clientX - sx, e.clientY - sy) < 16) { unlockAudio(); fn(e); }
-  });
-  el.addEventListener('pointercancel', () => { id = null; });
-  el.addEventListener('click', e => { if (e.detail === 0) { unlockAudio(); fn(e); } });
+  if (!window.SHRSpeech) return;
+  SHRSpeech.onTap(el, e => { unlockAudio(); fn(e); });
 }
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
@@ -32,10 +24,7 @@ function ac() {
   return AC;
 }
 function unlockAudio() {
-  if (!unlockAudio.sp && 'speechSynthesis' in window) {
-    unlockAudio.sp = true;
-    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
-  }
+  if (window.SHRSpeech) SHRSpeech.unlock();
   const c = ac();
   if (c && !unlockAudio.done) {
     const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();
@@ -87,45 +76,25 @@ const SFX = {
   sail() { noise({ dur: 1.1, type: 'bandpass', f: 500, f2: 1400, q: 1, vol: .24, a: .3 }); }
 };
 
-let VOICE = null;
-function voiceScore(v) {
-  const name = v.name || '', lang = v.lang || '';
-  let s = 0;
-  if (/^en[-_]US/i.test(lang)) s += 50;
-  else if (/^en/i.test(lang)) s += 20;
-  if (/enhanced|premium|natural|neural|siri/i.test(name)) s += 40;
-  if (/samantha|ava|allison|nicky|google us english|siri/i.test(name)) s += 25;
-  if (v.localService) s += 5;
-  return s;
-}
-function pickVoice() {
-  if (!('speechSynthesis' in window)) return;
-  const list = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang || ''));
-  VOICE = list.sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
-}
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-
 let speakBtn = null, lastSay = '';
 function stopSpeak() {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (window.SHRSpeech) SHRSpeech.stop();
   if (speakBtn) { speakBtn.classList.remove('speaking'); speakBtn = null; }
 }
 function speak(text, btn) {
   lastSay = text || lastSay;
   if (!text) return;
   if (MUTED) { toast('Sound is muted. The words are on the screen.'); return; }
-  if (!('speechSynthesis' in window)) { toast(text); return; }
-  if (btn && btn === speakBtn && speechSynthesis.speaking) { stopSpeak(); return; }
-  stopSpeak();
-  const u = new SpeechSynthesisUtterance(text);
-  if (VOICE) u.voice = VOICE;
-  u.rate = EASY ? 0.86 : 0.92;
-  u.pitch = 1.02;
-  if (btn) {
-    btn.classList.add('speaking'); speakBtn = btn;
-    u.onend = u.onerror = () => { btn.classList.remove('speaking'); if (speakBtn === btn) speakBtn = null; };
-  }
-  speechSynthesis.speak(u);
+  if (!window.SHRSpeech || !SHRSpeech.supported) { toast(text); return; }
+  if (btn && btn === speakBtn && SHRSpeech.isSpeaking()) { stopSpeak(); return; }
+  if (speakBtn) { speakBtn.classList.remove('speaking'); speakBtn = null; }
+  if (btn) { btn.classList.add('speaking'); speakBtn = btn; }
+  SHRSpeech.speak(text, {
+    rate: EASY ? 0.86 : 0.92,
+    pitch: 1.02,
+    onend: () => { if (btn) btn.classList.remove('speaking'); if (speakBtn === btn) speakBtn = null; },
+    onerror: () => { if (btn) btn.classList.remove('speaking'); if (speakBtn === btn) speakBtn = null; }
+  });
 }
 function speakBtnHTML() { return `<button class="mini-speak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`; }
 
