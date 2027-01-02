@@ -94,6 +94,19 @@ html[data-shr-app="valley-forge"] .credits-link{
   right:auto !important;
   bottom:auto !important;
 }
+html[data-shr-app="paul-revere"] .topbar,
+html[data-shr-app="lafayette-voyage"] .topbar{
+  padding-left:max(220px, calc(210px + env(safe-area-inset-left, 0px))) !important;
+}
+@media (max-width:720px){
+  html[data-shr-app="paul-revere"] .topbar,
+  html[data-shr-app="lafayette-voyage"] .topbar{
+    padding-top:58px !important;
+    height:auto !important;
+    min-height:64px !important;
+    padding-left:12px !important;
+  }
+}
 
 /* Per-activity offline save control. Sits beside Home, never over activity controls. */
 .shr-offline{
