@@ -92,6 +92,50 @@ window.SHR_CATALOG = {
   ],
   "apps": [
     {
+      "id": "paul-revere",
+      "slug": "paul-revere/",
+      "title": "Paul Revere's Midnight Ride",
+      "summary": "Hang one or two lanterns in the Old North Church, ride from Charlestown to Lexington with Dawes and Prescott, and tap the galloping beat of Longfellow's poem.",
+      "month": 5,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "month",
+      "strand": "American Revolution",
+      "addedOrder": 46,
+      "added": "2027-01-02",
+      "icon": "🏮",
+      "img": "paul-revere/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "paul-revere/"
+    },
+    {
+      "id": "lafayette-voyage",
+      "slug": "lafayette-voyage/",
+      "title": "Lafayette's Voyage to America",
+      "summary": "Follow 19-year-old Lafayette as he buys La Victoire, sails to America in 1777, meets Washington, and becomes the hero of two worlds.",
+      "month": 5,
+      "type": "app",
+      "ages": [
+        "age8",
+        "age6",
+        "age4",
+        "family"
+      ],
+      "category": "month",
+      "strand": "American Revolution",
+      "addedOrder": 45,
+      "added": "2027-01-02",
+      "icon": "⛵",
+      "img": "lafayette-voyage/screenshot.jpg",
+      "alsoChristmas": false,
+      "href": "lafayette-voyage/"
+    },
+    {
       "id": "art-music-detective",
       "slug": "art-music-detective/",
       "title": "Art & Music Detective",

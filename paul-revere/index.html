@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Stewart Homeschool">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1730">
+<title>Paul Revere's Midnight Ride — Stewart Homeschooling Resources</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" type="image/webp">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site-home.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M12 2v3M8 6h8l1 3H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="7" y="9" width="10" height="10" rx="1.5" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-horse" viewBox="0 0 24 24"><path d="M5 22v-6c0-3 1-5 3-6.5L7 5l3 2.5 2-4 1 4c3 1 6 3 7.5 6l-2 1.5-3-2.5-1 3.5V22h-2.5v-5.5H8V22z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c3.5-1.5 7-1.2 10 1v14c-3-2.2-6.5-2.5-10-1zM22 5c-3.5-1.5-7-1.2-10 1v14c3-2.2 6.5-2.5 10-1z" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <header class="topbar" id="topbar">
+    <button class="tb-btn home" id="homeBtn" aria-label="Cover"><svg><use href="#i-home"/></svg></button>
+    <div class="tb-title"><svg class="tb-ico"><use href="#i-lantern"/></svg><span id="tbTitle">Paul Revere's Midnight Ride</span></div>
+    <button class="tb-btn" id="easyBtn" aria-pressed="false" aria-label="Easy tap mode">Easy</button>
+    <button class="tb-btn" id="muteBtn" aria-label="Mute narration">Mute</button>
+    <button class="tb-btn" id="helpBtn" aria-label="Replay narration"><svg><use href="#i-speak"/></svg></button>
+  </header>
+
+  <main class="view on" id="v-home">
+    <div class="hero" style="background-image:url(img/hero.webp)"></div>
+    <div class="stars" id="homeStars" aria-hidden="true"></div>
+    <div class="home-inner">
+      <div class="kicker">April 18, 1775 · American Revolution</div>
+      <div class="home-head">
+        <h1>Paul Revere's Midnight Ride</h1>
+        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+      </div>
+      <p class="home-sub">Hang the lanterns, ride the night road, and tap the galloping poem.</p>
+      <div class="home-actions">
+        <button class="go-btn" id="startBtn">Begin the night</button>
+        <button class="ghost-btn" id="homeEasy" aria-pressed="false">Easy tap for little hands</button>
+      </div>
+      <p class="home-note">Narration uses this device's own voice. Poetry Corner already has the first stanzas of Longfellow's poem.</p>
+      <button class="credits-link" id="creditsBtn">About this story</button>
+    </div>
+  </main>
+
+  <main class="view" id="v-play">
+    <section class="stage" id="stage">
+      <div class="scene-bg" id="sceneBg"></div>
+      <div class="scene-art" id="sceneArt"></div>
+      <div class="atmos" id="atmos" aria-hidden="true"></div>
+      <div class="hotspots" id="hotspots"></div>
+      <div class="caption" id="caption"></div>
+    </section>
+    <nav class="scene-nav">
+      <button class="nav-btn" id="prevBtn" aria-label="Back"><svg><use href="#i-left"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+    </nav>
+  </main>
+
+  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../site-home.js" defer></script>
+</body>
+</html>
