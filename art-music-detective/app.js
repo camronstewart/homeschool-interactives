@@ -187,10 +187,15 @@
       return;
     }
     pauseMusicForSpeech();
-    SPEECH.speak(line, function () {
+    let finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
       resumeHeldMusic();
       if (typeof done === "function") done();
-    });
+    }
+    SPEECH.speak(line, finish);
+    setTimeout(finish, Math.max(4500, line.length * 90));
   }
 
   function narrateThen(text, after) {
@@ -260,7 +265,10 @@
     }
     hushSpeech();
     stopMusic();
+    if (window.SHRSpeech) SHRSpeech.unlockPlayback();
     const audio = new Audio(audioSrc(file));
+    audio.playsInline = true;
+    audio.setAttribute("playsinline", "");
     state.audio = audio;
     if (btn) { btn.classList.add("playing"); btn.textContent = "❚❚"; }
     audio.addEventListener("ended", stopMusic);
@@ -689,11 +697,13 @@
   }
 
   function unlockSpeech() {
+    if (window.SHRSpeech) SHRSpeech.unlockPlayback();
     if (SPEECH) SPEECH.unlock();
     audioCtx();
   }
 
-  document.addEventListener("pointerdown", unlockSpeech, true);
+  document.addEventListener("pointerdown", function () { audioCtx(); if (window.SHRSpeech) SHRSpeech.setPlaybackSession(); }, true);
+  document.addEventListener("touchend", unlockSpeech, true);
   document.addEventListener("keydown", unlockSpeech, true);
 
   document.addEventListener("click", function (ev) {

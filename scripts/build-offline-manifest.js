@@ -45,6 +45,7 @@ const SHELL_FILES = [
 const SHARED_APP_FILES = [
   "site-home.css",
   "site-home.js",
+  "native-speech.js",
   "catalog.js",
   "offline.js",
   "pwa.js",

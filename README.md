@@ -21,6 +21,8 @@ Month numbers: 1 September, 2 October, 3 November, 4 December, 5 January … 12 
 
 Every app should keep the shared `← Home` pill by including `../site-home.css` and `../site-home.js`.
 
+Pages that read aloud with the device voice should load [`native-speech.js`](native-speech.js) and speak through `SHRSpeech`. That helper keeps narration working on iPhone, iPad, and desktop: tap-tied `speak()`, a short gap after `cancel()`, a default-voice retry if a listed voice stays silent, and `navigator.audioSession.type = "playback"` when Safari exposes it. The same helper starts a quiet looping audio element on the first tap so Web Audio sound effects still play when an iPhone is on silent.
+
 ## Home Screen app
 
 The whole site is one installable app named **Stewart Homeschooling Resources**. Installing from Home or from any activity adds a single icon that opens the main Home page. Keep each activity linked to `../manifest.webmanifest`, with `apple-mobile-web-app-title` set to `Stewart Homeschool`. Do not give an activity its own manifest or Home Screen name.
