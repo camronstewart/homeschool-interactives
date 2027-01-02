@@ -46,28 +46,20 @@
         <h1>The Swiss Alps & William Tell</h1>
         <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
       </div>
+      <p class="home-lead">Climb a goat path, echo the alphorn, herd cows by their bells, aim at an apple on a post, and join the cantons of 1291.</p>
       <div class="modes" id="modePick">
-        <button data-mode="easy">Easy tap</button>
-        <button data-mode="play" class="on">Play</button>
-        <button data-mode="challenge">Story challenge</button>
+        <button data-mode="easy">Easy · Luke</button>
+        <button data-mode="play" class="on">Normal · Ian</button>
+        <button data-mode="challenge">Challenge · Eliza</button>
       </div>
-      <div class="tiles">
-        <button class="tile" data-go="map"><span class="tile-img" style="background-image:url(img/map.webp)"></span><b>Find Switzerland</b></button>
-        <button class="tile" data-go="valley"><span class="tile-img" style="background-image:url(img/chalet.webp)"></span><b>Alpine Valley</b></button>
-        <button class="tile" data-go="tell"><span class="tile-img" style="background-image:url(img/tell.webp)"></span><b>William Tell</b></button>
-        <button class="tile" data-go="review"><span class="tile-img" style="background-image:url(img/cantons.webp)"></span><b>Remember</b></button>
-      </div>
+      <button class="start-btn" id="startBtn">Start the alpine adventure</button>
       <button class="credits-link" id="creditsBtn">Picture credits</button>
     </div>
   </main>
   <main class="view" id="v-play">
     <section class="scene">
+      <div class="hud"><span id="hudStage">Stage 1</span><span id="hudStars">Stars 0</span></div>
       <div class="stage" id="stage"></div>
-      <nav class="tray">
-        <button class="nav-btn ghost" id="backBtn">Back</button>
-        <div class="dots" id="dots"></div>
-        <button class="nav-btn" id="nextBtn">Next</button>
-      </nav>
     </section>
   </main>
   <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>

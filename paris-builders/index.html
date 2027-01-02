@@ -46,28 +46,20 @@
         <h1>Build the Eiffel Tower & Notre-Dame</h1>
         <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
       </div>
+      <p class="home-lead">Steer the Seine, balance the iron tower, catch hot rivets, paint a rose window, and hunt gargoyles with Pip the pigeon.</p>
       <div class="modes" id="modePick">
-        <button data-mode="easy">Easy tap</button>
-        <button data-mode="play" class="on">Play</button>
-        <button data-mode="challenge">Symmetry challenge</button>
+        <button data-mode="easy">Easy · Luke</button>
+        <button data-mode="play" class="on">Normal · Ian</button>
+        <button data-mode="challenge">Challenge · Eliza</button>
       </div>
-      <div class="tiles">
-        <button class="tile" data-go="map"><span class="tile-img" style="background-image:url(img/map.webp)"></span><b>Find France</b></button>
-        <button class="tile" data-go="tower"><span class="tile-img" style="background-image:url(img/eiffel-build.webp)"></span><b>Raise the Tower</b></button>
-        <button class="tile" data-go="glass"><span class="tile-img" style="background-image:url(img/notredame.webp)"></span><b>Notre-Dame Glass</b></button>
-        <button class="tile" data-go="review"><span class="tile-img" style="background-image:url(img/rose.webp)"></span><b>Remember</b></button>
-      </div>
+      <button class="start-btn" id="startBtn">Start the Paris adventure</button>
       <button class="credits-link" id="creditsBtn">Picture credits</button>
     </div>
   </main>
   <main class="view" id="v-play">
     <section class="scene">
+      <div class="hud"><span id="hudStage">Stage 1</span><span id="hudStars">Stars 0</span></div>
       <div class="stage" id="stage"></div>
-      <nav class="tray">
-        <button class="nav-btn ghost" id="backBtn">Back</button>
-        <div class="dots" id="dots"></div>
-        <button class="nav-btn" id="nextBtn">Next</button>
-      </nav>
     </section>
   </main>
   <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>

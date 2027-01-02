@@ -95,7 +95,7 @@ window.SHR_CATALOG = {
       "id": "paris-builders",
       "slug": "paris-builders/",
       "title": "Build the Eiffel Tower & Notre-Dame",
-      "summary": "Snap iron lattice to raise the Eiffel Tower, fill Notre-Dame's rose window with colored glass, and notice how both landmarks are symmetrical.",
+      "summary": "Steer the Seine, balance iron girders, catch hot rivets, paint a mirrored rose window, and hunt gargoyles with Pip the pigeon.",
       "month": 5,
       "type": "app",
       "ages": [
@@ -117,7 +117,7 @@ window.SHR_CATALOG = {
       "id": "st-lawrence-canoe",
       "slug": "st-lawrence-canoe/",
       "title": "Canoe the St. Lawrence",
-      "summary": "Pack a birchbark canoe, paddle with Cartier and Champlain, spot beavers, moose, loons, and maples, and travel the river through the seasons.",
+      "summary": "Pack a birchbark canoe, steer the Saint Lawrence, meet Cartier and Champlain, trade furs, snap wildlife photos, and snowshoe across the frozen river.",
       "month": 5,
       "type": "app",
       "ages": [
@@ -139,7 +139,7 @@ window.SHR_CATALOG = {
       "id": "swiss-alps",
       "slug": "swiss-alps/",
       "title": "The Swiss Alps & William Tell",
-      "summary": "Explore alpine valleys, hear alphorn echoes, meet the cantons of 1291, and play the gentle legend of William Tell.",
+      "summary": "Climb a goat path, echo the alphorn, herd cows by their bells, aim at an apple on a post, and join the cantons of 1291.",
       "month": 5,
       "type": "app",
       "ages": [

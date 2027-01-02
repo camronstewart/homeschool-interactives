@@ -42,32 +42,24 @@
     <div class="hero" style="background-image:url(img/hero.webp)"></div>
     <div class="home-inner">
       <div class="home-head">
-        <div class="kicker">Canada · St. Lawrence River</div>
+        <div class="kicker">Canada · Saint Lawrence River</div>
         <h1>Canoe the St. Lawrence</h1>
         <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
       </div>
+      <p class="home-lead">Pack a birchbark canoe, steer the river, meet Cartier and Champlain, trade furs, snap wildlife photos, and snowshoe when winter freezes the water.</p>
       <div class="modes" id="modePick">
-        <button data-mode="easy">Easy tap</button>
-        <button data-mode="play" class="on">Play</button>
-        <button data-mode="challenge">Explorer challenge</button>
+        <button data-mode="easy">Easy · Luke</button>
+        <button data-mode="play" class="on">Normal · Ian</button>
+        <button data-mode="challenge">Challenge · Eliza</button>
       </div>
-      <div class="tiles">
-        <button class="tile" data-go="map"><span class="tile-img" style="background-image:url(img/map.webp)"></span><b>Find Canada</b></button>
-        <button class="tile" data-go="pack"><span class="tile-img" style="background-image:url(img/hero.webp)"></span><b>Pack the Canoe</b></button>
-        <button class="tile" data-go="river"><span class="tile-img" style="background-image:url(img/wildlife.webp)"></span><b>Paddle and Spot</b></button>
-        <button class="tile" data-go="review"><span class="tile-img" style="background-image:url(img/quebec.webp)"></span><b>Remember</b></button>
-      </div>
+      <button class="start-btn" id="startBtn">Start the river trip</button>
       <button class="credits-link" id="creditsBtn">Picture credits</button>
     </div>
   </main>
   <main class="view" id="v-play">
     <section class="scene">
+      <div class="hud"><span id="hudStage">Stage 1</span><span id="hudStars">Stars 0</span></div>
       <div class="stage" id="stage"></div>
-      <nav class="tray">
-        <button class="nav-btn ghost" id="backBtn">Back</button>
-        <div class="dots" id="dots"></div>
-        <button class="nav-btn" id="nextBtn">Next</button>
-      </nav>
     </section>
   </main>
   <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>

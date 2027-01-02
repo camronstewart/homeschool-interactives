@@ -1,144 +1,204 @@
 'use strict';
-let MODE='play';
-let PATH='map';
-let STEP=0;
-const HOME_HELP='Welcome to Switzerland. We will find Switzerland in the Alps, visit a valley with cows and chalets, blow an alphorn and hear the echo, learn how the cantons joined in 1291, and hear the legend of William Tell.';
-
-const PATHS={
-  map:[
-    {bg:'img/map.webp',say:'Switzerland is a small mountain country in the middle of Europe. The Alps are high, snowy mountains. Tap Switzerland.',need:'swiss',
-      spots:[{id:'swiss',label:'Switzerland',x:50,y:48}]},
-    {bg:'img/hero.webp',say:'The Alps have steep peaks, green valleys, and villages. Tap the snowy peaks, then the valley.',need:'both',
-      spots:[{id:'peaks',label:'Alps',x:52,y:28},{id:'valley',label:'Valley',x:40,y:62}]}]
-  ,
-  valley:[
-    {bg:'img/chalet.webp',say:'A chalet is a wooden mountain house. Cows wear bells so herders can find them. Tap the chalet and a cow.',need:'farm',
-      spots:[{id:'chalet',label:'Chalet',x:22,y:32},{id:'cow',label:'Cow',x:64,y:52}]},
-    {bg:'img/alphorn.webp',say:'An alphorn is a long wooden horn. Its call echoes from the mountains. Tap Blow the alphorn, then tap the echo.',horn:true},
-    {bg:'img/cantons.webp',say:'In 1291 three forest cantons, Uri, Schwyz, and Unterwalden, joined together and promised to help one another. This was a beginning of Switzerland and a stand for liberty. Tap all three names.',need:'cantons',
-      spots:[{id:'uri',label:'Uri',x:28,y:62},{id:'schwyz',label:'Schwyz',x:50,y:70},{id:'unter',label:'Unterwalden',x:72,y:62}]}]
-  ,
-  tell:[
-    {bg:'img/tell.webp',legend:true,say:'This is a legend. William Tell would not bow to a harsh ruler, who ordered him to shoot an apple. In our gentle story the apple sits on a post, and the child stands safely beside it. Tap the apple.',need:'apple',
-      spots:[{id:'apple',label:'Apple',x:68,y:52}]},
-    {bg:'img/tell.webp',legend:true,say:'Tell hit the apple. The story says he loved liberty and would not be bullied. Remember: this is a legend, not a proven history page. Tap Tell to finish the story.',need:'tell',
-      spots:[{id:'tell',label:'William Tell',x:50,y:52}]}]
-  ,
-  review:[
-    {review:true,q:'Where is Switzerland?',a:['In the Alps in Europe','On the Saint Lawrence River','In Paris'],ok:0,say:'Where is Switzerland?'},
-    {review:true,q:'What are the Alps?',a:['High mountains','A kind of canoe','A rose window'],ok:0,say:'What are the Alps?'},
-    {review:true,q:'What is a chalet?',a:['A wooden mountain house','An iron tower','A birchbark boat'],ok:0,say:'What is a chalet?'},
-    {review:true,q:'When did the forest cantons join together?',a:['1291','1889','1608'],ok:0,say:'When did the forest cantons join together?'},
-    {review:true,q:'William Tell is...',a:['A legend','The builder of the Eiffel Tower','A Canadian explorer'],ok:0,say:'William Tell is a legend.'},
-    {review:true,q:'An alphorn call...',a:['Echoes in the mountains','Builds a beaver lodge','Fills a rose window'],ok:0,say:'An alphorn call echoes in the mountains.'}
-  ]
-};
-
-let found=new Set();
-let horn=0;
-let reviewI=0;
-function currentList(){return PATHS[PATH]}
-function scene(){return currentList()[STEP]}
+let MODE='play',STAGE=0,STARS=0,STAMPS=[],raf=0;
+const HOME='Glockli the goat here. Climb the goat path, echo the alphorn, find cows by their bells, aim at an apple on a post, and join the cantons of 1291. The William Tell story is a legend.';
+const FACTS=[
+  {q:'Where is Switzerland?',a:['In the Alps in Europe','On the Saint Lawrence River','In Paris'],ok:0},
+  {q:'What are the Alps?',a:['High mountains','A kind of canoe','A rose window'],ok:0},
+  {q:'What is a chalet?',a:['A wooden mountain house','An iron tower','A birchbark boat'],ok:0},
+  {q:'When did the forest cantons join together?',a:['1291','1889','1608'],ok:0},
+  {q:'William Tell is...',a:['A legend','The builder of the Eiffel Tower','A Canadian explorer'],ok:0}
+];
+const STAGES=['Goat path','Alphorn echo','Cow bells','Apple shot','1291 oath','Remember'];
+function pace(){return MODE==='easy'?{spd:.72}:MODE==='challenge'?{spd:1.28}:{spd:1}}
 function setMode(m){MODE=m;document.body.dataset.mode=m;$$('#modePick button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));SFX.tap()}
 $$('#modePick button').forEach(b=>onTap(b,()=>setMode(b.dataset.mode)));
-$$('.tile').forEach(t=>onTap(t,()=>{SFX.tap();startPath(t.dataset.go)}));
-onTap($('#homeSpeak'),()=>speak(HOME_HELP,$('#homeSpeak')));
-onTap($('#helpBtn'),()=>{const s=scene();const card=$('.card p');speak(card?card.textContent:(s?(s.say||s.q):HOME_HELP),$('#helpBtn'))});
-onTap($('#backBtn'),()=>{SFX.tap();if(STEP>0){STEP--;render()}else go('home')});
-onTap($('#nextBtn'),()=>{SFX.tap();advance()});
-
-function startPath(id){PATH=id;STEP=0;found=new Set();horn=0;reviewI=0;go('play');render();speak(scene().say||scene().q,$('#helpBtn'))}
-function advance(){
-  const list=currentList();
-  if(STEP<list.length-1){STEP++;found=new Set();horn=0;render();speak(scene().say||scene().q,$('#helpBtn'))}
-  else{SFX.cheer();confetti();toast('You finished this path!');go('home')}
-}
-
-function alphorn(){
-  tone({f:146,dur:1.1,type:'sawtooth',vol:.12,a:.08});
-  tone({t:.18,f:220,dur:1,type:'triangle',vol:.08});
-  setTimeout(()=>{tone({f:146,dur:1.2,type:'sawtooth',vol:.06,a:.1});tone({t:.2,f:220,dur:1,type:'triangle',vol:.04})},900);
-}
-
-function render(){
-  const s=scene();
-  $('#tbTitle').textContent=PATH==='map'?'Find Switzerland':PATH==='valley'?'Alpine Valley':PATH==='tell'?'William Tell':'Remember';
-  $('#dots').innerHTML=currentList().map((_,i)=>`<i class="${i===STEP?'on':''}"></i>`).join('');
+onTap($('#homeSpeak'),()=>speak(HOME,$('#homeSpeak')));
+onTap($('#startBtn'),()=>{SFX.tap();begin()});
+onTap($('#helpBtn'),()=>speak(LAST||HOME,$('#helpBtn')));
+function hud(){$('#hudStage').textContent=STAGES[STAGE]||'Alps';$('#hudStars').textContent='Stars '+STARS}
+function say(text){const p=$('#cardText');if(p)p.textContent=text;speak(text)}
+function guide(text){const g=$('#guideLine');if(g)g.textContent=text}
+function shell(bg,line){
+  cancelAnimationFrame(raf);
   const stage=$('#stage');
-  if(s.review){renderReview(stage);return}
-  const say=s.need==='cantons'&&MODE==='challenge'?'In 1291 the forest cantons joined for liberty. Tap them in order: Uri, then Schwyz, then Unterwalden.':s.say;
-  stage.innerHTML=`<div class="stage-bg" style="background-image:url(${s.bg})"></div><div class="hotspots" id="hots"></div><div class="card">${s.legend?'<div class="legend-banner">Legend, not proven history</div>':''}<p>${say}</p><button class="mini-speak" id="cardSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button></div>`;
-  onTap($('#cardSpeak'),()=>speak(say,$('#cardSpeak')));
-  if(s.horn)renderHorn();
-  else renderSpots(s);
+  stage.innerHTML=`<div class="stage-bg" style="background-image:url(${bg})"></div>
+    <div class="guide"><div class="face" aria-hidden="true">🐐</div><div class="bubble" id="guideLine">Glockli</div></div>
+    <div class="card"><p id="cardText">${line}</p><button class="mini-speak" id="cardSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button></div>`;
+  onTap($('#cardSpeak'),()=>speak($('#cardText').textContent,$('#cardSpeak')));
+  hud();return stage;
+}
+function award(stamp){STARS++;if(stamp&&!STAMPS.includes(stamp))STAMPS.push(stamp);SFX.cheer();confetti(32);hud()}
+function begin(){STAGE=0;STARS=0;STAMPS=[];go('play');startAmbient('wind');run()}
+function next(){STAGE++;if(STAGE>=STAGES.length)finish();else run()}
+function run(){if(STAGE===0)climb();else if(STAGE===1)echo();else if(STAGE===2)cows();else if(STAGE===3)tell();else if(STAGE===4)oath();else quiz()}
+function alphorn(f){tone({f:f||146,dur:.7,type:'sawtooth',vol:.1,a:.05});setTimeout(()=>tone({f:f||146,dur:.8,type:'sawtooth',vol:.05,a:.08}),700)}
+
+function climb(){
+  const stage=shell('img/hero.webp','Climb the goat path. Tap a foothold when it glows. Switzerland is in the Alps, high mountains with green valleys. Wind can wobble you.');
+  const canvas=document.createElement('canvas');canvas.className='game';stage.appendChild(canvas);
+  const ctx=canvas.getContext('2d');
+  let w=0,h=0,step=0,t=0,weather=0;
+  const need=MODE==='easy'?10:MODE==='challenge'?22:16;
+  function size(){const r=stage.getBoundingClientRect();w=canvas.width=r.width;h=canvas.height=r.height}
+  size();
+  canvas.addEventListener('pointerdown',e=>{
+    const glow=Math.sin(t*2.2)>.35;
+    if(!glow){SFX.oops();guide('The hold is icy. Wait for the glow.');return}
+    step++;SFX.tap();
+    if(step===4){weather=1;guide('A cow photobombed the path. Keep climbing!');say('Cows wear bells in the high meadows.')}
+    if(step>=need){award('Climb');say('You reached the valley. The Alps are high mountains, often snowy on top.');setTimeout(next,700)}
+  });
+  say('Climb the goat path. Tap a foothold when it glows. Switzerland is in the Alps, high mountains with green valleys. Wind can wobble you.');
+  function loop(){
+    t+=0.016*pace().spd;
+    ctx.clearRect(0,0,w,h);
+    const glow=Math.sin(t*2.2)>.35;
+    for(let i=0;i<5;i++){
+      ctx.fillStyle=i===step%5&&glow?'#e0b15a':'#f4efe4';
+      ctx.strokeStyle='#1c3328';ctx.lineWidth=3;
+      ctx.beginPath();ctx.ellipse(w*(.3+i*.1),h*(.7-i*.08),26,14,0,0,7);ctx.fill();ctx.stroke();
+    }
+    if(weather){ctx.font='36px serif';ctx.fillText('🐄',w*.7,h*.4)}
+    ctx.fillStyle='#fff';ctx.font='bold 16px Nunito';ctx.fillText('Steps '+step+' / '+need,16,28);
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+  window.AlpGame={skip(){award('Climb');next()}};
 }
 
-function renderSpots(s){
-  const box=$('#hots');
-  const spots=s.spots||[];
-  const stacked=spots.length>1 && window.innerWidth<=720;
-  box.classList.toggle('many', stacked);
-  spots.forEach(sp=>{
-    const b=document.createElement('button');
-    b.className='hot'+(found.has(sp.id)?' found':'');
-    b.textContent=sp.label;
+function echo(){
+  const stage=shell('img/alphorn.webp','Listen to the alphorn, then tap the same calls back. An alphorn call echoes in the mountains. The song gets longer.');
+  const notes=[{n:'Low',f:146},{n:'Mid',f:196},{n:'High',f:247}];
+  let seq=[],input=[],round=0;
+  const rounds=MODE==='easy'?3:MODE==='challenge'?6:5;
+  const tray=document.createElement('div');tray.className='tray';
+  notes.forEach(note=>{
+    const b=document.createElement('button');b.className='pad';b.textContent=note.n;
     onTap(b,()=>{
-      if(MODE==='challenge'&&s.need==='cantons'&&!found.has(sp.id)){
-        const order=['uri','schwyz','unter'];
-        if(sp.id!==order[found.size]){SFX.oops();speak('Tap the cantons in order: Uri, then Schwyz, then Unterwalden.');return}
+      alphorn(note.f);input.push(note.n);
+      const i=input.length-1;
+      if(input[i]!==seq[i]){SFX.oops();guide('The echo got mixed up. Listen again.');input=[];playSeq();return}
+      if(input.length===seq.length){
+        round++;SFX.chime();
+        if(round>=rounds){award('Echo');say('You echoed the alphorn. Its call comes back from the mountains.');setTimeout(next,700);return}
+        input=[];nextRound();
       }
-      SFX.tap();found.add(sp.id);b.classList.add('found');
-      speak(fact(sp.id));
-      const need=s.need;
-      let ok=found.has(need);
-      if(need==='both')ok=found.has('peaks')&&found.has('valley');
-      if(need==='farm')ok=found.has('chalet')&&found.has('cow');
-      if(need==='cantons')ok=found.has('uri')&&found.has('schwyz')&&found.has('unter');
-      if(ok){SFX.chime();setTimeout(advance,700)}
+    });
+    tray.appendChild(b);
+  });
+  stage.appendChild(tray);
+  function nextRound(){seq.push(notes[Math.floor(Math.random()*notes.length)].n);input=[];playSeq();say('Listen, then tap the alphorn calls in order.')}
+  function playSeq(){seq.forEach((name,i)=>setTimeout(()=>{const note=notes.find(n=>n.n===name);alphorn(note.f);guide('Hear '+name)},i*700))}
+  nextRound();
+  window.AlpGame={skip(){award('Echo');next()}};
+}
+
+function cows(){
+  const stage=shell('img/chalet.webp','Find the cows by their bells. Tap the meadow that just rang. Then herd them to the chalet, a wooden mountain house.');
+  let heard=0,target=0;
+  const need=MODE==='easy'?3:MODE==='challenge'?6:4;
+  const tray=document.createElement('div');tray.className='tray';
+  ['Left meadow','Middle meadow','Right meadow'].forEach((name,i)=>{
+    const b=document.createElement('button');b.className='pad';b.textContent=name;
+    onTap(b,()=>{
+      if(i===target){heard++;SFX.chime();tone({f:880,dur:.2,vol:.12});
+        if(heard>=need){award('Cows');say('The cows are home. A chalet is a wooden house in the mountains.');setTimeout(next,700);return}
+        ring();
+      }else{SFX.oops();guide('That meadow is quiet. Listen for the bell.')}
+    });
+    tray.appendChild(b);
+  });
+  stage.appendChild(tray);
+  function ring(){target=Math.floor(Math.random()*3);setTimeout(()=>{tone({f:740+target*80,dur:.25,vol:.16});guide('A bell rang. Find that meadow.')},400)}
+  ring();
+  say('Find the cows by their bells. Tap the meadow that just rang. Then herd them to the chalet, a wooden mountain house.');
+  window.AlpGame={skip(){award('Cows');next()}};
+}
+
+function tell(){
+  const stage=shell('img/tell.webp','This is a legend. Aim the crossbow at the apple on the post. The child stands safely beside it. Wind can push the arrow, and silly targets bounce it away.');
+  const banner=document.createElement('div');banner.className='guide';banner.style.top='84px';banner.innerHTML='<div class="bubble">Legend, not proven history</div>';stage.appendChild(banner);
+  const canvas=document.createElement('canvas');canvas.className='game';stage.appendChild(canvas);
+  const ctx=canvas.getContext('2d');
+  let w=0,h=0,aim=.5,wind=0,hits=0,shot=null;
+  const need=MODE==='easy'?3:MODE==='challenge'?6:4;
+  function size(){const r=stage.getBoundingClientRect();w=canvas.width=r.width;h=canvas.height=r.height}
+  size();
+  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();aim=clamp((e.clientX-r.left)/r.width,.15,.85)});
+  canvas.addEventListener('pointerdown',e=>{
+    const r=canvas.getBoundingClientRect();aim=clamp((e.clientX-r.left)/r.width,.15,.85);
+    shot={x:.18,y:.72,vx:.018,vy:-.012};SFX.whoosh();
+  });
+  say('This is a legend. Aim the crossbow at the apple on the post. The child stands safely beside it. Wind can push the arrow, and silly targets bounce it away.');
+  function loop(){
+    wind=Math.sin(performance.now()/900)*(MODE==='challenge'?.004:.002);
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='#c9844a';ctx.fillRect(w*.68,h*.42,10,h*.28);
+    ctx.fillStyle='#d23';ctx.beginPath();ctx.arc(w*.70,h*.40,MODE==='easy'?22:16,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='28px serif';ctx.fillText('🧒',w*.78,h*.68);
+    ctx.fillStyle='#f4efe4';ctx.fillRect(aim*w-8,h*.78,16,28);
+    if(shot){
+      shot.x+=shot.vx;shot.y+=shot.vy;shot.vy+=.0007;shot.x+=wind;
+      ctx.fillStyle='#333';ctx.fillRect(shot.x*w,shot.y*h,16,4);
+      if(Math.hypot(shot.x-.70,shot.y-.40)<(MODE==='easy'?.08:.05)){
+        hits++;shot=null;SFX.chime();guide('The apple pops off the post. No one is hurt.');
+        if(hits>=need){award('Tell');say('Tell hit the apple on the post. William Tell is a legend about courage and liberty.');setTimeout(next,800);return}
+      }else if(shot.y>.9||shot.x>1){shot=null;SFX.bonk();guide('Boing! The arrow bounced off a hay bale. Try again.')}
+    }
+    ctx.fillStyle='#fff';ctx.font='bold 16px Nunito';ctx.fillText('Apples '+hits+' / '+need,16,28);
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+  window.AlpGame={skip(){award('Tell');next()}};
+}
+
+function oath(){
+  const stage=shell('img/cantons.webp','In 1291 the forest cantons joined for liberty. Tap them in order: Uri, then Schwyz, then Unterwalden.');
+  const order=['Uri','Schwyz','Unterwalden'];
+  let i=0;
+  const box=document.createElement('div');box.className='choices';
+  order.slice().sort(()=>Math.random()-.5).forEach(name=>{
+    const b=document.createElement('button');b.className='choice';b.textContent=name;
+    onTap(b,()=>{
+      if(name!==order[i]){SFX.oops();say('Tap the cantons in order: Uri, then Schwyz, then Unterwalden.');return}
+      b.classList.add('good');i++;SFX.tap();
+      say(name==='Uri'?'Uri is one of the three forest cantons.':name==='Schwyz'?'Schwyz gave its name to Switzerland.':'Unterwalden joined Uri and Schwyz in 1291.');
+      if(i===3){award('Oath');setTimeout(next,800)}
     });
     box.appendChild(b);
-    if(!stacked)placeOnImage(b,$('#stage'),box,s.bg,sp.x,sp.y);
   });
-}
-function fact(id){
-  return {
-    swiss:'Switzerland is in the Alps.',
-    peaks:'The Alps are high mountains, often snowy on top.',
-    valley:'Valleys are the green low places between mountains.',
-    chalet:'A chalet is a wooden house in the mountains.',
-    cow:'Swiss cows wear bells in the high meadows.',
-    uri:'Uri is one of the three forest cantons.',
-    schwyz:'Schwyz gave its name to Switzerland.',
-    unter:'Unterwalden joined Uri and Schwyz in 1291.',
-    apple:'The apple pops off the post. No one is hurt.',
-    tell:'William Tell is a legend about courage and liberty.'
-  }[id]||id;
-}
-function renderHorn(){
-  const b=document.createElement('button');
-  b.className='horn-btn';
-  b.textContent=horn?'Hear the echo':'Blow the alphorn';
-  onTap(b,()=>{
-    alphorn();
-    if(horn===0){horn=1;speak('The alphorn sings. Listen for the echo.');b.textContent='Tap the echo';
-      const e=document.createElement('button');e.className='hot';e.textContent='Echo';
-      onTap(e,()=>{alphorn();SFX.chime();speak('The mountains send the song back.');setTimeout(advance,800)});
-      $('#hots').appendChild(e);
-      placeOnImage(e,$('#stage'),$('#hots'),'img/alphorn.webp',72,32);
-      if(MODE==='easy')setTimeout(()=>{if(horn===1){SFX.chime();advance()}},1600);
-    }
-  });
-  $('#stage').appendChild(b);
+  stage.appendChild(box);
+  say('In 1291 the forest cantons joined for liberty. Tap them in order: Uri, then Schwyz, then Unterwalden.');
+  window.AlpGame={skip(){award('Oath');next()}};
 }
 
-function renderReview(stage){
-  const item=PATHS.review[reviewI];
-  const choices=MODE==='easy'?item.a.slice(0,2):item.a;
-  stage.innerHTML=`<div class="stage-bg" style="background-image:url(img/hero.webp)"></div><div class="review"><h2>${item.q}</h2><div class="choices">${choices.map((c,i)=>`<button class="choice" data-i="${i}">${c}</button>`).join('')}</div><div class="card"><p>${item.say}</p><button class="mini-speak" id="cardSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button></div></div>`;
-  onTap($('#cardSpeak'),()=>speak(item.say,$('#cardSpeak')));
-  $$('.choice',stage).forEach(b=>onTap(b,()=>{
-    const i=+b.dataset.i;
-    if(i===item.ok){b.classList.add('good');SFX.chime();speak('Yes. '+item.a[item.ok]);setTimeout(()=>{reviewI++;if(reviewI>=PATHS.review.length){SFX.cheer();confetti();speak('You remembered Switzerland, the Alps, and the legend of William Tell.');setTimeout(()=>go('home'),1400)}else render()},800)}
-    else{b.classList.add('bad');SFX.oops();speak('Try another answer.')}
-  }));
+function quiz(){
+  let i=0,score=0;const order=FACTS.map((_,n)=>n).sort(()=>Math.random()-.5);
+  function show(){
+    const item=FACTS[order[i]];
+    const stage=shell('img/hero.webp',item.q);
+    const box=document.createElement('div');box.className='choices';
+    (MODE==='easy'?item.a.slice(0,2):item.a).forEach((text,idx)=>{
+      const b=document.createElement('button');b.className='choice';b.textContent=text;
+      onTap(b,()=>{
+        if(idx===item.ok){b.classList.add('good');score++;SFX.chime();say('Yes. '+item.a[item.ok]);setTimeout(()=>{i++;if(i>=order.length)finish(score);else show()},700)}
+        else{b.classList.add('bad');SFX.oops();say('Try another answer.')}
+      });
+      box.appendChild(b);
+    });
+    stage.appendChild(box);say(item.q);
+  }
+  show();
+  window.AlpGame={skip(){finish(FACTS.length)}};
 }
+function finish(score){
+  cancelAnimationFrame(raf);stopAmbient();
+  $('#stage').innerHTML=`<div class="stage-bg" style="background-image:url(img/hero.webp)"></div>
+    <div class="end"><h2>Alpine adventure complete</h2><p>Stars ${STARS}. Challenge ${score||0} of ${FACTS.length}.</p>
+    <div class="stamps">${STAMPS.map(s=>'<b>'+s+'</b>').join('')}</div>
+    <button class="primary" id="againBtn">Climb again</button></div>`;
+  onTap($('#againBtn'),()=>begin());
+  speak('You remembered Switzerland, the Alps, and the legend of William Tell.');
+  SFX.cheer();confetti();
+}
+window.AlpGame={skip(){}};
