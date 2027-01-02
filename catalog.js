@@ -138,8 +138,8 @@ window.SHR_CATALOG = {
     {
       "id": "swiss-alps",
       "slug": "swiss-alps/",
-      "title": "The Swiss Alps & William Tell",
-      "summary": "Explore alpine valleys, hear alphorn echoes, meet the cantons of 1291, and play the gentle legend of William Tell.",
+      "title": "Glockli the Goat's Alpine Adventure",
+      "summary": "Climb the Alps with Glockli, echo an alphorn, herd cows by their bells, roll a cheese, play the William Tell legend, and bring the 1291 flags together.",
       "month": 5,
       "type": "app",
       "ages": [
