@@ -82,32 +82,11 @@
     const clip = CLIPS[key];
     if (!clip || token !== seqToken) return Promise.resolve();
     return new Promise(function (resolve) {
-      const audio = new Audio(clip.src);
-      audio.preload = "auto";
-      currentAudio = audio;
-      let done = false;
-      function finish() {
-        if (done) return;
-        done = true;
-        if (currentAudio === audio) currentAudio = null;
-        resolve();
+      if (window.SHRSpeech && SHRSpeech.play) {
+        SHRSpeech.play(clip.src, { text: clip.text, onend: resolve, onerror: resolve });
+        return;
       }
-      audio.addEventListener("ended", finish, { once: true });
-      audio.addEventListener("error", function () {
-        if (done) return;
-        done = true;
-        if (currentAudio === audio) currentAudio = null;
-        fallbackSpeak(clip.text, token).then(resolve);
-      }, { once: true });
-      const p = audio.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(function () {
-          if (done) return;
-          done = true;
-          if (currentAudio === audio) currentAudio = null;
-          fallbackSpeak(clip.text, token).then(resolve);
-        });
-      }
+      fallbackSpeak(clip.text, token).then(resolve);
     });
   }
 

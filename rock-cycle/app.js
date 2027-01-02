@@ -47,8 +47,16 @@ const SND={melt(){nz(1.6,200,1800,.35)},cool(){nz(1.4,6000,1500,.18,'highpass')}
 let voice=null;function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/Samantha|Karen|Moira|Daniel/.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let autoRead=false;
-function speak(text,btn){if(!('speechSynthesis' in window)){toast('Reading aloud is not available here');return}speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.rate=.92;speechSynthesis.speak(u)}
+function speak(text,btn){
+  text=String(text||'').replace(/\s+/g,' ').trim();
+  if(!text)return;
+  if(window.SHRSpeech)SHRSpeech.stop();
+  const clip=(window.SHR_CLIPS||{})[text];
+  const opts={text:text,rate:.92};
+  if(clip&&window.SHRSpeech&&SHRSpeech.play)SHRSpeech.play(clip,opts);
+  else if(window.SHRSpeech&&SHRSpeech.supported)SHRSpeech.speak(text,opts);
+  else toast('Reading aloud is not available here');
+}
 let toastT;function toast(m,ms=2400){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
 /* material rendering */
 const ch=$('#chamber'),img=$('#matImg'),mc=$('#matCv'),mx=mc.getContext('2d'),fc=$('#fxCv'),fx=fc.getContext('2d');
@@ -142,7 +150,7 @@ function act(a,btn){if(busy)return;ac();const r=rule(a,cur);
     if(isNew&&got.size===9)setTimeout(()=>toast('🏆 You made all 9! You are a rock cycle expert!',3500),500);else if(isNew)toast(`New! ${S[r.to].name} ⭐`);
     if(autoRead)speak(r.say);busy=false;$('#app').classList.remove('busy')},1500)}
 $$('.ctl').forEach(b=>onTap(b,()=>act(b.dataset.a,b)));
-onTap($('#readBtn'),()=>{autoRead=!autoRead;$('#readBtn').classList.toggle('speaking',autoRead);if(autoRead){speak(`${S[cur].name}. ${$('#say').textContent}`);toast('I will read each change out loud')}else{if('speechSynthesis' in window)speechSynthesis.cancel();toast('Reading off')}});
+onTap($('#readBtn'),()=>{autoRead=!autoRead;$('#readBtn').classList.toggle('speaking',autoRead);if(autoRead){speak(`${S[cur].name}. ${$('#say').textContent}`);toast('I will read each change out loud')}else{if(window.SHRSpeech)SHRSpeech.stop();else if('speechSynthesis' in window)speechSynthesis.cancel();toast('Reading off')}});
 onTap($('#resetBtn'),()=>{if(busy)return;show('magma');setLabel('Back to magma! '+S.magma.about+' Push a button to see what happens!');updateCycle();updateSlots()});
 onTap($('#creditsBtn'),()=>{$('#card').innerHTML=`<button class="mx" aria-label="Close">×</button><h2>Photo credits</h2><ul>${(window.CREDITS||[]).map(c=>`<li><b>${c.title.replace(/\.(jpe?g|png|tif)$/i,'')}</b> — ${c.artist||'Unknown'}. ${c.license}${c.licurl?` (license)`:''}. Source${c.note?'. '+c.note:''}</li>`).join('')}<li>Magma, sand, shells, and effects are drawn in code. Sounds are made in the browser. Fonts: Fraunces and Nunito (SIL OFL).</li></ul>`;
   $('#modal').classList.add('open');onTap($('.mx',$('#card')),()=>$('#modal').classList.remove('open'))});

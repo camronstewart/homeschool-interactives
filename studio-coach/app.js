@@ -62,19 +62,23 @@ function chime(freq=520, dur=.09){
 
 /* ---------- speech ---------- */
 function stopSpeak(){
-  try { speechSynthesis.cancel(); } catch(e) {}
+  if(window.SHRSpeech) SHRSpeech.stop();
+  else try { speechSynthesis.cancel(); } catch(e) {}
   $('#speakBtn').classList.remove('speaking');
   $('#speakBtn span').textContent = 'Read';
 }
 function speak(text){
   stopSpeak();
-  if(!('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.rate = .94; u.pitch = 1.02;
-  u.onend = u.onerror = () => stopSpeak();
+  text = String(text||'').replace(/\s+/g,' ').trim();
+  if(!text) return;
+  const done = () => stopSpeak();
   $('#speakBtn').classList.add('speaking');
   $('#speakBtn span').textContent = 'Stop';
-  speechSynthesis.speak(u);
+  const clip = (window.SHR_CLIPS||{})[text];
+  const opts = { text:text, rate:.94, pitch:1.02, onend:done, onerror:done };
+  if(clip && window.SHRSpeech && SHRSpeech.play) SHRSpeech.play(clip, opts);
+  else if(window.SHRSpeech && SHRSpeech.supported) SHRSpeech.speak(text, opts);
+  else stopSpeak();
 }
 
 /* ---------- cumulative progressive layer builder ---------- */

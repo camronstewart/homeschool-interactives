@@ -137,7 +137,7 @@ $('#flagQuick').innerHTML=`<button class="fq" data-w="IAN"><svg viewBox="0 0 20 
 function flagUI(){$('#hoistLine').innerHTML=FL.word.map((L,i)=>`<div class="hflag" style="--i:${i}">${flagSVG(L)}</div>`).join('');$('#flagWord').innerHTML=FL.word.map(L=>`<span>${L}</span>`).join('')||'<em>?</em>'}
 function addFlag(L,quiet){if(FL.word.length>=5)FL.word.shift();FL.word.push(L);flagUI();SFX.flutter();if(!quiet)speak(L,null)}
 $$('.fkey').forEach(b=>onTap(b,()=>addFlag(b.dataset.l)));
-function sayFlags(){if(!FL.word.length){speak('Tap the flags to make a message. Each flag is a letter!',$('#fSay'));return}const w=FL.word.join('');speak(FL.word.join(', ')+'. '+(WORDS[w]?`That spells ${WORDS[w]}!`:'That is your flag message!'),$('#fSay'));const h=$('#hoist');h.classList.remove('raise');void h.offsetWidth;h.classList.add('raise')}
+function sayFlags(){if(!FL.word.length){speak('Tap the flags to make a message. Each flag is a letter!',$('#fSay'));return}const w=FL.word.join('');speak(WORDS[w]?(FL.word.join(', ')+'. That spells '+WORDS[w]+'!'):'That is your flag message!',$('#fSay'));const h=$('#hoist');h.classList.remove('raise');void h.offsetWidth;h.classList.add('raise')}
 onTap($('#fSay'),sayFlags);onTap($('#fClear'),()=>{FL.word=[];flagUI();SFX.whoosh()});
 $$('.fq[data-w]').forEach(b=>onTap(b,()=>{FL.word=[];flagUI();b.dataset.w.split('').forEach((L,i)=>setTimeout(()=>addFlag(L,true),i*350));setTimeout(sayFlags,b.dataset.w.length*350+200)}));
 flagUI();

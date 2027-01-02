@@ -102,10 +102,6 @@ window.LSH_AUDIO = (function () {
       return;
     }
     const seq = ++speakSeq;
-    const el = new Audio(entry.file);
-    el.preload = "auto";
-    currentAudio = el;
-
     let finished = false;
     function finish() {
       if (finished) return;
@@ -116,26 +112,12 @@ window.LSH_AUDIO = (function () {
       if (done) done();
     }
 
-    el.addEventListener("ended", finish, { once: true });
-    el.addEventListener("error", function () {
-      if (finished || seq !== speakSeq) return;
-      finished = true;
-      currentAudio = null;
-      fallbackSpeak(entry.text, seq, done);
-    }, { once: true });
-
     setSpeaking(true);
-    const p = el.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(function () {
-        if (finished || seq !== speakSeq) return;
-        finished = true;
-        currentAudio = null;
-        // Browser autoplay policy before first gesture — stay quiet gracefully
-        setSpeaking(false);
-        if (done) done();
-      });
+    if (window.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(entry.file, { text: entry.text, onend: finish, onerror: finish });
+      return;
     }
+    fallbackSpeak(entry.text, seq, done);
   }
 
   /* ===== JOYFUL WEB AUDIO SOUND EFFECTS ===== */

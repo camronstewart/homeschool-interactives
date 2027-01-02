@@ -99,23 +99,11 @@
     const clip = CLIPS[id];
     if (!clip) return;
     stopVoice();
-    try {
-      const a = new Audio(clip.src);
-      a.preload = 'auto';
-      currentAudio = a;
-      const p = a.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          // Only fallback to speechSynthesis on actual load/decode failure, not autoplay block
-          if (a.error) speakFallback(clip.text);
-        });
-      }
-      a.addEventListener('error', () => {
-        if (currentAudio === a) speakFallback(clip.text);
-      }, { once: true });
-    } catch (_) {
-      speakFallback(clip.text);
+    if (window.SHRSpeech && SHRSpeech.play) {
+      SHRSpeech.play(clip.src, { text: clip.text });
+      return;
     }
+    speakFallback(clip.text);
   }
 
   /* ==================== TACTILE WEB AUDIO SFX ==================== */

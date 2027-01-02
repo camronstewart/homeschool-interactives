@@ -17,9 +17,10 @@ Please loudness-normalize to -16 LUFS (for example with
 { "available": [] }
 ```
 
-When someone taps **Listen**, the page reads `manifest.json`. If the poem's
-filename is listed, it plays `audio/<poem-id>.mp3`. Otherwise (or if the MP3
-fails to play) it reads the poem with the browser's `speechSynthesis` voice.
+When someone taps **Listen**, the page plays a prerecorded clip. December and
+January poems keep their existing recordings. The other poems and stanza readings
+use Kokoro `af_heart` clips listed in `audio/clips.js`. Device speech is only a
+last resort if a clip fails to load.
 
 The manifest exists so a missing MP3 never causes a failed network request.
 **After adding an MP3, add its filename to `available`.** A file that is not
@@ -49,10 +50,9 @@ Example once all four are in place:
 
 ## Rest of the rotation (text is ready; recordings are not)
 
-The poem texts for every month are in `../data.js`. Only the four December and
-January files above are listed in `manifest.json`. For the other poems, **Listen**
-uses the browser voice, and a parent may read aloud. Do not add a filename to
-the manifest until that MP3 is actually in this folder.
+The poem texts for every month are in `../data.js`. The four December and
+January files above stay listed in `manifest.json`. Other poems and stanza
+readings play Kokoro clips from `audio/clips.js`. A parent may still read aloud.
 
 | Month | Family Anchor | Little Ears Companion |
 |---|---|---|

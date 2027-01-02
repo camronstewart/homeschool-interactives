@@ -97,12 +97,19 @@ let voice=null;
 function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/Samantha|Karen|Moira|Daniel/.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function speak(text,btn){
-  if(!('speechSynthesis' in window)){toast('Reading aloud is not available here');return}
-  if(speechSynthesis.speaking){speechSynthesis.cancel();$$('.speaking').forEach(b=>b.classList.remove('speaking'));if(btn&&btn._on){btn._on=false;return}}
-  const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));if(voice)u.voice=voice;u.rate=.92;
-  if(btn){btn.classList.add('speaking');btn._on=true;u.onend=u.onerror=()=>{btn.classList.remove('speaking');btn._on=false}}
-  speechSynthesis.speak(u)}
-function hush(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+  text=String(text||'').replace(/\s+/g,' ').trim();
+  if(!text)return;
+  if(btn&&btn._on&&window.SHRSpeech&&SHRSpeech.isSpeaking()){hush();btn.classList.remove('speaking');btn._on=false;return}
+  hush();
+  const done=()=>{if(btn){btn.classList.remove('speaking');btn._on=false}};
+  if(btn){btn.classList.add('speaking');btn._on=true}
+  const clip=(window.SHR_CLIPS||{})[text];
+  const opts={text:text,rate:.92,onend:done,onerror:done};
+  if(clip&&window.SHRSpeech&&SHRSpeech.play)SHRSpeech.play(clip,opts);
+  else if(window.SHRSpeech&&SHRSpeech.supported)SHRSpeech.speak(text,opts);
+  else{toast('Reading aloud is not available here');done()}
+}
+function hush(){if(window.SHRSpeech)SHRSpeech.stop();else if('speechSynthesis' in window)speechSynthesis.cancel();$$('.speaking').forEach(b=>{b.classList.remove('speaking');b._on=false})}
 let toastT;function toast(m,ms=2600){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
 
 /* ---------------- svg helpers ---------------- */

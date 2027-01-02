@@ -61,10 +61,7 @@ function unlockAudio() {
       }
     } catch (e) { AUDIO.muted = false; }
   }
-  if (!unlockAudio.sp && 'speechSynthesis' in window) {
-    unlockAudio.sp = true;
-    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
-  }
+  if (window.SHRSpeech) SHRSpeech.unlockPlayback();
   const c = ac();
   if (c && !unlockAudio.done) {
     const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();
@@ -243,46 +240,37 @@ function speakDevice(text, btn, opts = {}) {
   speechSynthesis.speak(u);
 }
 
-function speak(text, btn, opts = {}) {
-  if (typeof text === 'function') text = text();
-  if (!text) return;
-  const wasSpeaking = audioPlaying || ('speechSynthesis' in window && speechSynthesis.speaking);
-  if (btn && btn === speakBtn && text === speakText && wasSpeaking) { stopSpeak(); return; }
+function speak(text,btn,opts={}){
+  if(typeof text==='function')text=text();
+  if(!text)return;
+  const clean=String(text).replace(/\s+/g,' ').trim();
+  const wasSpeaking=audioPlaying||(window.SHRSpeech&&SHRSpeech.isSpeaking());
+  if(btn&&btn===speakBtn&&clean===speakText&&wasSpeaking){stopSpeak();return}
   stopSpeak();
-  speakText = text;
-  const clips = AUDIO ? resolveAudioClips(text) : null;
-  if (!clips) { speakDevice(text, btn, opts); return; }
-  const myId = ++speakSeqId;
-  if (btn) { btn.classList.add('speaking'); speakBtn = btn; }
-  let idx = 0;
-  const playNext = () => {
-    if (myId !== speakSeqId) return;
-    if (idx >= clips.length) {
-      audioPlaying = false;
-      if (btn) btn.classList.remove('speaking');
-      if (speakBtn === btn) speakBtn = null;
-      return;
+  speakText=clean;
+  text=clean;
+  let clips=AUDIO?resolveAudioClips(clean):null;
+  if((!clips||!clips.length)&&(window.SHR_CLIPS||{})[clean]) clips=[window.SHR_CLIPS[clean]];
+  if(!clips||!clips.length){
+    if(window.SHRSpeech&&SHRSpeech.supported){
+      if(btn){btn.classList.add('speaking');speakBtn=btn}
+      SHRSpeech.speak(clean,{onend:function(){if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null}});
     }
-    const name = clips[idx++];
-    audioPlaying = true;
-    AUDIO.src = 'audio/' + name + '.mp3';
-    AUDIO.onended = () => playNext();
-    AUDIO.onerror = () => {
-      if (myId !== speakSeqId) return;
-      audioPlaying = false;
-      if (btn) btn.classList.remove('speaking');
-      if (speakBtn === btn) speakBtn = null;
-      speakDevice(text, btn, opts);
-    };
-    const p = AUDIO.play();
-    if (p && p.catch) {
-      p.catch(() => {
-        if (myId !== speakSeqId) return;
-        audioPlaying = false;
-        if (btn) btn.classList.remove('speaking');
-        if (speakBtn === btn) speakBtn = null;
-      });
-    }
+    return;
+  }
+  const myId=++speakSeqId;
+  if(btn){btn.classList.add('speaking');speakBtn=btn}
+  const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
+  const list=(clips||[]).map(c=>String(c).indexOf('audio/')===0?c:('audio/'+c+'.mp3'));
+  let idx=0;
+  const playNext=()=>{
+    if(myId!==speakSeqId)return;
+    if(idx>=list.length){finish();return}
+    audioPlaying=true;
+    const src=list[idx++];
+    if(window.SHRSpeech&&SHRSpeech.play){
+      SHRSpeech.play(src,{text:text,onend:playNext,onerror:finish});
+    }else finish();
   };
   playNext();
 }

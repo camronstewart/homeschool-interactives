@@ -19,7 +19,7 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&(t.clientX
 /* ---------- sound (all made in the browser) ---------- */
 let AC=null,MASTER=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MASTER=AC.createGain();MASTER.gain.value=.8;MASTER.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
-function unlockAudio(){if(!unlockAudio.sp&&'speechSynthesis' in window){unlockAudio.sp=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}const c=ac();if(c&&!unlockAudio.done){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(MASTER);s.start(0);unlockAudio.done=true}}
+function unlockAudio(){if(window.SHRSpeech)SHRSpeech.unlockPlayback();const c=ac();if(c&&!unlockAudio.done){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(MASTER);s.start(0);unlockAudio.done=true}}
 let NOISE=null;function noiseBuf(){const c=ac();if(!NOISE){NOISE=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NOISE}
 function env(g,t,a,peak,dec,end=0.0001){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end,t+a+dec)}
 function noise({t=0,dur=.4,type='lowpass',f=1200,f2=null,q=1,vol=.5,a=.01}={}){const c=ac();if(!c)return;const T=c.currentTime+t;const s=c.createBufferSource();s.buffer=noiseBuf();s.loop=true;
@@ -62,12 +62,21 @@ let VOICE=null;
 function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/Samantha|Karen|Moira|Daniel/.test(x.name)&&/^en/.test(x.lang))||v.find(x=>/^en[-_]US/i.test(x.lang)&&/Google|Natural|Enhanced|Premium/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let speakBtn=null;
-function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel();if(speakBtn){speakBtn.classList.remove('speaking');speakBtn=null}}
-function speak(text,btn,opts={}){if(!('speechSynthesis' in window)||!text)return;
-  if(btn&&btn===speakBtn&&speechSynthesis.speaking){stopSpeak();return}
-  stopSpeak();const u=new SpeechSynthesisUtterance(text);if(VOICE)u.voice=VOICE;u.rate=opts.rate||.9;u.pitch=opts.pitch||1.05;
-  if(btn){btn.classList.add('speaking');speakBtn=btn;u.onend=u.onerror=()=>{btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null}}
-  speechSynthesis.speak(u)}
+function stopSpeak(){if(window.SHRSpeech)SHRSpeech.stop();else if('speechSynthesis' in window)speechSynthesis.cancel();if(speakBtn){speakBtn.classList.remove('speaking');speakBtn=null}}
+function speak(text,btn,opts={}){
+  if(typeof text==='function')text=text();
+  text=String(text||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  if(!text)return;
+  if(btn&&btn===speakBtn&&window.SHRSpeech&&SHRSpeech.isSpeaking()){stopSpeak();return}
+  stopSpeak();
+  const done=()=>{if(btn){btn.classList.remove('speaking');btn._on=false}if(speakBtn===btn)speakBtn=null};
+  if(btn){btn.classList.add('speaking');speakBtn=btn;btn._on=true}
+  const clip=(window.SHR_CLIPS||{})[text];
+  const playOpts={text:text,rate:(opts&&opts.rate)||.92,pitch:(opts&&opts.pitch)||1.04,onend:done,onerror:done};
+  if(clip&&window.SHRSpeech&&SHRSpeech.play)SHRSpeech.play(clip,playOpts);
+  else if(window.SHRSpeech&&SHRSpeech.supported)SHRSpeech.speak(text,playOpts);
+  else done();
+}
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 
 /* ---------- views ---------- */

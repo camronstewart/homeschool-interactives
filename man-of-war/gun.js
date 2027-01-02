@@ -133,7 +133,7 @@ async function fire(){if(GSTEPS[GN.step]?.id!=='fire'||GN.busy)return;GN.busy=tr
   const hit=Math.abs(L.x-GN.targetX)<60;splash(L.x,hit);
   if(hit){GN.stars++;SFX.knock();setTimeout(()=>SFX.huzzah(),300);confetti(60);const tg=$('#gTarget .bob');tg.classList.add('hit');setTimeout(()=>tg.classList.remove('hit'),1600);
     if(!GN.best||secs<GN.best){GN.best=secs;localStorage.setItem('mow-gun-best',secs)}
-    speak(`Hit! Huzzah! Your crew took ${secs} seconds. The best crews could fire about once every minute and a half.`,$('#helpBtn'))}
+    speak(secs>=1&&secs<=90?`Hit! Huzzah! Your crew took ${secs} seconds. The best crews could fire about once every minute and a half.`:'Hit! Huzzah! Your crew fired the gun. The best crews could fire about once every minute and a half.',$('#helpBtn'))}
   else speak(L.x<GN.targetX?'Splash! Too short. Aim a little higher next time.':'Splash! Too far. Aim a little lower next time.',$('#helpBtn'));
   starsUI();await wait(2600);
   // reset for the next shot

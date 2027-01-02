@@ -305,7 +305,7 @@ async function download(page, id) {
 
 async function cached(page, file) {
   return page.evaluate(async (path) => {
-    const cache = await caches.open("shr-files-v2");
+    const cache = await caches.open("shr-files-v3");
     const hit = await cache.match(new URL(path, location.href).href);
     return !!(hit && hit.ok);
   }, file);
@@ -362,7 +362,7 @@ async function main() {
       }
     }
     page.off("request", onReq);
-    assert(resolveRequests < 25000, "Discovery used too many requests: " + resolveRequests);
+    assert(resolveRequests < 40000, "Discovery used too many requests: " + resolveRequests);
     results.push("Resolved every catalog item with an empty manifest, including used activity files.");
 
     await page.setBypassServiceWorker(false);

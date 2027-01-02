@@ -25,7 +25,7 @@ if(AUDIO){AUDIO.preload='auto';AUDIO.playsInline=true}
 let audioPlaying=false;
 function unlockAudio(){
   if(AUDIO&&!unlockAudio.el&&!audioPlaying){unlockAudio.el=true;try{AUDIO.muted=true;AUDIO.src=SILENT_WAV;const p=AUDIO.play();if(p&&p.then)p.then(()=>{if(!audioPlaying){AUDIO.pause();AUDIO.currentTime=0}AUDIO.muted=false}).catch(()=>{AUDIO.muted=false})}catch(e){AUDIO.muted=false}}
-  if(!unlockAudio.sp&&'speechSynthesis' in window){unlockAudio.sp=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  if(window.SHRSpeech)SHRSpeech.unlockPlayback();
   const c=ac();if(c&&!unlockAudio.done){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(MASTER);s.start(0);unlockAudio.done=true}
 }
 let NOISE=null;function noiseBuf(){const c=ac();if(!NOISE){NOISE=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NOISE}
@@ -157,35 +157,36 @@ function stopSpeak(){
   speakSeqId++;
   if(AUDIO){AUDIO.onended=null;AUDIO.onerror=null;try{AUDIO.pause();AUDIO.currentTime=0}catch(e){}}
   audioPlaying=false;
-  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(window.SHRSpeech)SHRSpeech.stop();
+  else if('speechSynthesis' in window)speechSynthesis.cancel();
   if(speakBtn){speakBtn.classList.remove('speaking');speakBtn=null}speakText='';
 }
 function speakDevice(text,btn,opts={}){
-  if(!('speechSynthesis' in window)||!text)return;
-  const u=new SpeechSynthesisUtterance(text);if(VOICE)u.voice=VOICE;u.rate=opts.rate||.9;u.pitch=opts.pitch||1.05;
-  if(btn){btn.classList.add('speaking');speakBtn=btn;u.onend=u.onerror=()=>{btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null}}
-  speechSynthesis.speak(u);
+  if(!text)return;
+  const done=()=>{if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
+  if(btn){btn.classList.add('speaking');speakBtn=btn}
+  if(window.SHRSpeech&&SHRSpeech.supported)SHRSpeech.speak(text,{rate:(opts&&opts.rate)||.9,pitch:(opts&&opts.pitch)||1.05,onend:done,onerror:done});
+  else done();
 }
 function speak(text,btn,opts={}){
   if(typeof text==='function')text=text();
   if(!text)return;
-  const wasSpeaking=audioPlaying||('speechSynthesis' in window&&speechSynthesis.speaking);
-  if(btn&&btn===speakBtn&&text===speakText&&wasSpeaking){stopSpeak();return}
+  const clean=String(text).replace(/\s+/g,' ').trim();
+  const wasSpeaking=audioPlaying||(window.SHRSpeech&&SHRSpeech.isSpeaking());
+  if(btn&&btn===speakBtn&&clean===speakText&&wasSpeaking){stopSpeak();return}
   stopSpeak();
-  speakText=text;
-  const id=AUDIO?resolveAudioClip(text):null;
-  if(!id){speakDevice(text,btn,opts);return}
+  speakText=clean;
+  const id=resolveAudioClip(clean);
+  const clip=id?('audio/'+id+'.mp3'):((window.SHR_CLIPS||{})[clean]||null);
   const myId=++speakSeqId;
   if(btn){btn.classList.add('speaking');speakBtn=btn}
   const finish=()=>{if(myId!==speakSeqId)return;audioPlaying=false;if(btn)btn.classList.remove('speaking');if(speakBtn===btn)speakBtn=null};
-  const fallback=()=>{if(myId!==speakSeqId)return;audioPlaying=false;speakDevice(text,btn,opts)};
-  audioPlaying=true;
-  AUDIO.muted=false;
-  AUDIO.onended=finish;
-  AUDIO.onerror=fallback;
-  AUDIO.src='audio/'+id+'.mp3';
-  const p=AUDIO.play();
-  if(p&&p.catch)p.catch(fallback);
+  if(clip&&window.SHRSpeech&&SHRSpeech.play){
+    audioPlaying=true;
+    SHRSpeech.play(clip,{text:clean,rate:(opts&&opts.rate)||.9,pitch:(opts&&opts.pitch)||1.05,onend:finish,onerror:finish});
+    return;
+  }
+  speakDevice(clean,btn,opts);
 }
 function speakBtnHTML(cls='mini-speak'){return `<button class="${cls}" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>`}
 
