@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Stewart Homeschool">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c3328">
+<title>The Swiss Alps & William Tell — Stewart Homeschooling Resources</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🏔️%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" type="image/webp">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site-home.css">
+</head>
+<body data-mode="play">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="currentColor"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-peak" viewBox="0 0 24 24"><path d="M3 20l7-12 3 5 3-7 5 14z" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+<div id="app">
+  <header class="topbar shr-clear-chrome">
+    <button class="tb-btn home" id="homeBtn" aria-label="Home"><svg><use href="#i-home"/></svg></button>
+    <div class="tb-title"><svg class="tb-ico"><use href="#i-peak"/></svg><span id="tbTitle">Swiss Alps</span></div>
+    <div class="tb-extra">
+      <button class="tb-btn mute-btn" id="muteBtn" aria-label="Mute voice"><svg><use href="#i-mute"/></svg></button>
+      <button class="tb-btn speak" id="helpBtn" aria-label="Replay narration"><svg><use href="#i-speak"/></svg></button>
+    </div>
+  </header>
+  <main class="view on" id="v-home">
+    <div class="hero" style="background-image:url(img/hero.webp)"></div>
+    <div class="home-inner">
+      <div class="home-head">
+        <div class="kicker">Switzerland · The Alps</div>
+        <h1>The Swiss Alps & William Tell</h1>
+        <button class="big-speak" id="homeSpeak" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button>
+      </div>
+      <div class="modes" id="modePick">
+        <button data-mode="easy">Easy tap</button>
+        <button data-mode="play" class="on">Play</button>
+        <button data-mode="challenge">Story challenge</button>
+      </div>
+      <div class="tiles">
+        <button class="tile" data-go="map"><span class="tile-img" style="background-image:url(img/map.webp)"></span><b>Find Switzerland</b></button>
+        <button class="tile" data-go="valley"><span class="tile-img" style="background-image:url(img/chalet.webp)"></span><b>Alpine Valley</b></button>
+        <button class="tile" data-go="tell"><span class="tile-img" style="background-image:url(img/tell.webp)"></span><b>William Tell</b></button>
+        <button class="tile" data-go="review"><span class="tile-img" style="background-image:url(img/cantons.webp)"></span><b>Remember</b></button>
+      </div>
+      <button class="credits-link" id="creditsBtn">Picture credits</button>
+    </div>
+  </main>
+  <main class="view" id="v-play">
+    <section class="scene">
+      <div class="stage" id="stage"></div>
+      <nav class="tray">
+        <button class="nav-btn ghost" id="backBtn">Back</button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn" id="nextBtn">Next</button>
+      </nav>
+    </section>
+  </main>
+  <section class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modalCard"></div></section>
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+</div>
+<script src="../native-speech.js"></script>
+<script src="audio/clips.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../site-home.js" defer></script>
+</body>
+</html>

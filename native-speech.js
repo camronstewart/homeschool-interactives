@@ -25,6 +25,7 @@
   var speaking = false;
   var silentLoop = null;
   var silentUrl = "";
+  var clip = null;
 
   function setPlaybackSession() {
     try {
@@ -171,12 +172,21 @@
     try { synth.cancel(); } catch (e) {}
   }
 
+  function stopClip() {
+    if (!clip) return;
+    var current = clip;
+    clip = null;
+    try { current.pause(); } catch (e) {}
+    try { current.removeAttribute("src"); current.load(); } catch (e) {}
+  }
+
   function stop() {
     speakToken += 1;
     speaking = false;
     clearWatchdog();
     clearGap();
     cancelEngine();
+    stopClip();
   }
 
   function utter(text, voice, lang) {
@@ -261,6 +271,7 @@
     unlockPlayback();
     resumeEngine();
     unlocked = true;
+    stopClip();
 
     var needsGap = busy() || speaking;
     speakToken += 1;
@@ -277,6 +288,55 @@
       return;
     }
     speakNow(line, opts, token, false);
+  }
+
+  function play(url, opts) {
+    opts = opts || {};
+    var text = String(opts.text || "").replace(/\s+/g, " ").trim();
+    unlockPlayback();
+    setPlaybackSession();
+    unlocked = true;
+    speakToken += 1;
+    var token = speakToken;
+    clearWatchdog();
+    clearGap();
+    cancelEngine();
+    stopClip();
+
+    function fallback() {
+      if (token !== speakToken) return;
+      speaking = false;
+      clip = null;
+      if (text) speak(text, opts);
+      else if (typeof opts.onerror === "function") opts.onerror();
+      else if (typeof opts.onend === "function") opts.onend();
+    }
+
+    if (!url) {
+      fallback();
+      return;
+    }
+
+    var audio = new global.Audio(url);
+    audio.preload = "auto";
+    audio.playsInline = true;
+    audio.setAttribute("playsinline", "");
+    clip = audio;
+    speaking = true;
+    if (typeof opts.onstart === "function") opts.onstart(audio);
+    audio.onended = function () {
+      if (token !== speakToken) return;
+      speaking = false;
+      if (clip === audio) clip = null;
+      if (typeof opts.onend === "function") opts.onend(audio);
+    };
+    audio.onerror = function () { fallback(); };
+    try {
+      var started = audio.play();
+      if (started && typeof started.catch === "function") started.catch(function () { fallback(); });
+    } catch (e) {
+      fallback();
+    }
   }
 
   function unlock() {
@@ -360,11 +420,12 @@
     unlock: unlock,
     unlockPlayback: unlockPlayback,
     speak: speak,
+    play: play,
     stop: stop,
     onTap: onTap,
     pickVoice: pickVoice,
     isUnlocked: function () { return unlocked; },
-    isSpeaking: function () { return speaking || busy(); },
+    isSpeaking: function () { return speaking || busy() || !!(clip && !clip.paused && !clip.ended); },
     usingDefaultVoice: function () { return forceDefault; },
     setPlaybackSession: setPlaybackSession
   };
